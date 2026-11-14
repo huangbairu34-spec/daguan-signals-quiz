@@ -2,7 +2,7 @@ import { Question, UserQuestionProgress, ExamRecord } from '../types';
 import { initialQuestions } from '../data/initialQuestions';
 
 const STORAGE_KEYS = {
-  QUESTIONS: 'daguan_major_questions_v6',
+  QUESTIONS: 'daguan_major_questions_v7',
   PROGRESS: 'daguan_user_progress_v5',
   EXAM_RECORDS: 'daguan_exam_records_v1',
   THEME: 'daguan_theme_v1'

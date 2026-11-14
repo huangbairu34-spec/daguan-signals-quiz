@@ -286,8 +286,8 @@ Error generating stack: `+s.message+`
    - $f_2(k)$ 的非零点为 $k = 0, 1, 2$，对应数值 $f_2(0)=2, f_2(1)=1, f_2(2)=2$；
 2. **计算 $k = 3$ 处的卷积值**：
    由离散卷积定义公式 $f(3) = \\sum_{m=-\\infty}^\\infty f_1(m)f_2(3 - m)$：
-   - 当 $m = 1$ 时：$f_1(1) f_2(2) = 2 	imes 2 = 4$；
-   - 当 $m = 2$ 时：$f_1(2) f_2(1) = 1 	imes 1 = 1$；
+   - 当 $m = 1$ 时：$f_1(1) f_2(2) = 2 \\times 2 = 4$；
+   - 当 $m = 2$ 时：$f_1(2) f_2(1) = 1 \\times 1 = 1$；
    - 其余各项乘积均为 0；
 3. **求和结果**：
    $$f(3) = 4 + 1 = 5$$
@@ -304,15 +304,14 @@ Error generating stack: `+s.message+`
    - 用 (式 2) 减去 (式 1)：$y_{zs1}(t) = e^{-2t}$；
    - 代入 (式 1) 解得：
      $$y_{zi}(t) = (2e^{-t} + e^{-2t}) - e^{-2t} = 2e^{-t}$$
-故零输入响应为 **A**。`},{id:"ss-c2-03",subject:"广工837/809-信号与系统",chapter:"第二章：系统的时域分析",section:"离散指数卷积和",type:"single",difficulty:3,tags:["2021年837真题","离散卷积公式","等比求和"],source:"广东工业大学2021年837全国统考真题第4题",stem:"计算离散序列卷积和 $[(0.2)^k \varepsilon(k)] * [(0.4)^k \varepsilon(k)]$ 的化简解析式为：",options:[{key:"A",text:"$[2(0.4)^k - (0.2)^k]\varepsilon(k)$"},{key:"B",text:"$[(0.4)^k - (0.2)^k]\varepsilon(k)$"},{key:"C",text:"$[2(0.4)^k - 2(0.2)^k]\varepsilon(k)$"},{key:"D",text:"$5[(0.4)^{k+1} - (0.2)^{k+1}]\varepsilon(k)$"}],answer:"A",analysis:`【核心考点】：单边指数阶跃序列的卷积公式。
+故零输入响应为 **A**。`},{id:"ss-c2-03",subject:"广工837/809-信号与系统",chapter:"第二章：系统的时域分析",section:"离散指数卷积和",type:"single",difficulty:3,tags:["2021年837真题","离散卷积公式","等比求和"],source:"广东工业大学2021年837全国统考真题第4题",stem:"计算离散序列卷积和 $[(0.2)^k \\varepsilon(k)] * [(0.4)^k \\varepsilon(k)]$ 的化简解析式为：",options:[{key:"A",text:"$[2(0.4)^k - (0.2)^k]\\varepsilon(k)$"},{key:"B",text:"$[(0.4)^k - (0.2)^k]\\varepsilon(k)$"},{key:"C",text:"$[2(0.4)^k - 2(0.2)^k]\\varepsilon(k)$"},{key:"D",text:"$5[(0.4)^{k+1} - (0.2)^{k+1}]\\varepsilon(k)$"}],answer:"A",analysis:`【核心考点】：单边指数阶跃序列的卷积公式。
 
-1. 经典离散卷积公式（$a 
-e b$ 时）：
-   $$(a^k \varepsilon[k]) * (b^k \varepsilon[k]) = \frac{a^{k+1} - b^{k+1}}{a - b}\varepsilon[k]$$
+1. 经典离散卷积公式（$a \\ne b$ 时）：
+   $$(a^k \\varepsilon[k]) * (b^k \\varepsilon[k]) = \\frac{a^{k+1} - b^{k+1}}{a - b}\\varepsilon[k]$$
 2. 代入 $a = 0.4, \\, b = 0.2$：
-   $$y(k) = \frac{(0.4)^{k+1} - (0.2)^{k+1}}{0.4 - 0.2}\varepsilon[k] = \frac{0.4(0.4)^k - 0.2(0.2)^k}{0.2}\varepsilon[k]$$
+   $$y(k) = \\frac{(0.4)^{k+1} - (0.2)^{k+1}}{0.4 - 0.2}\\varepsilon[k] = \\frac{0.4(0.4)^k - 0.2(0.2)^k}{0.2}\\varepsilon[k]$$
 3. 提取分母约分：
-   $$y(k) = \\left[ \frac{0.4}{0.2}(0.4)^k - \frac{0.2}{0.2}(0.2)^k \right] \varepsilon[k] = [2(0.4)^k - (0.2)^k]\varepsilon[k]$$
+   $$y(k) = \\left[ \\frac{0.4}{0.2}(0.4)^k - \\frac{0.2}{0.2}(0.2)^k \\right] \\varepsilon[k] = [2(0.4)^k - (0.2)^k]\\varepsilon[k]$$
 故正确答案为 **A**。`},{id:"ss-c2-04",subject:"广工837/809-信号与系统",chapter:"第二章：系统的时域分析",section:"单位样值响应求解",type:"single",difficulty:2,tags:["2025年809真题","离散冲激响应","样值计算"],source:"广东工业大学2025年809全国统考真题第15题",stem:"已知离散系统单位样值响应 $h(n) = \\delta(n) + 2\\delta(n - 1) - \\delta(n - 3)$，输入激励为 $x(n) = 2\\delta(n - 1)$，则系统在 $n = 0$ 和 $n = 2$ 处的响应值 $y(0)$ 与 $y(2)$ 分别为：",options:[{key:"A",text:"$y(0) = 0, \\, y(2) = 4$"},{key:"B",text:"$y(0) = 2, \\, y(2) = 2$"},{key:"C",text:"$y(0) = 0, \\, y(2) = 2$"},{key:"D",text:"$y(0) = 1, \\, y(2) = 4$"}],answer:"A",analysis:`【核心考点】：离散时不变系统的卷积性质。
 
 1. 根据卷积的时移和数乘性质：
@@ -322,30 +321,30 @@ e b$ 时）：
 3. 计算指定点数值：
    - 当 $n = 0$ 时，由于各项冲激位置分别为 $1, 2, 4$，故 $y(0) = 0$；
    - 当 $n = 2$ 时，只有中间项 $4\\delta(n - 2)$ 在 $n = 2$ 处激发出脉冲，故 $y(2) = 4$；
-选 **A**。`},{id:"ss-c2-05",subject:"广工837/809-信号与系统",chapter:"第二章：系统的时域分析",section:"斜坡与阶跃连续卷积",type:"single",difficulty:2,tags:["2018年837真题","连续卷积","积分性质"],source:"广东工业大学2018年837全国统考真题第3题",stem:"计算连续时间卷积积分 $t\varepsilon(t) * \varepsilon(t)$ 的化简结果为：",options:[{key:"A",text:"$\frac{1}{2}t^2 \varepsilon(t)$"},{key:"B",text:"$t^2 \varepsilon(t)$"},{key:"C",text:"$t \varepsilon(t)$"},{key:"D",text:"$\frac{1}{6}t^3 \varepsilon(t)$"}],answer:"A",analysis:`【核心考点】：任意因果信号与单位阶跃信号的卷积积分等价于时域积分。
+选 **A**。`},{id:"ss-c2-05",subject:"广工837/809-信号与系统",chapter:"第二章：系统的时域分析",section:"斜坡与阶跃连续卷积",type:"single",difficulty:2,tags:["2018年837真题","连续卷积","积分性质"],source:"广东工业大学2018年837全国统考真题第3题",stem:"计算连续时间卷积积分 $t\\varepsilon(t) * \\varepsilon(t)$ 的化简结果为：",options:[{key:"A",text:"$\\frac{1}{2}t^2 \\varepsilon(t)$"},{key:"B",text:"$t^2 \\varepsilon(t)$"},{key:"C",text:"$t \\varepsilon(t)$"},{key:"D",text:"$\\frac{1}{6}t^3 \\varepsilon(t)$"}],answer:"A",analysis:`【核心考点】：任意因果信号与单位阶跃信号的卷积积分等价于时域积分。
 
-1. 任何信号 $f(t)$ 与单位阶跃函数 $\varepsilon(t)$ 卷积，其物理实质为其积分运算：
-   $$f(t) * \varepsilon(t) = \\int_{-\\infty}^t f(	au) \\, d	au$$
-2. 本题中 $f(t) = t\varepsilon(t)$ 是因果信号，因此当 $t > 0$ 时：
-   $$y(t) = \\int_0^t 	au \\, d	au = \\left[ \frac{1}{2}	au^2 \right]_0^t = \frac{1}{2}t^2$$
+1. 任何信号 $f(t)$ 与单位阶跃函数 $\\varepsilon(t)$ 卷积，其物理实质为其积分运算：
+   $$f(t) * \\varepsilon(t) = \\int_{-\\infty}^t f(\\tau) \\, d\\tau$$
+2. 本题中 $f(t) = t\\varepsilon(t)$ 是因果信号，因此当 $t > 0$ 时：
+   $$y(t) = \\int_0^t \\tau \\, d\\tau = \\left[ \\frac{1}{2}\\tau^2 \\right]_0^t = \\frac{1}{2}t^2$$
    当 $t < 0$ 时，$y(t) = 0$。
 3. 写作统一因果表达式：
-   $$y(t) = \frac{1}{2}t^2 \varepsilon(t)$$
-故选 **A**。`},{id:"ss-c2-06",subject:"广工837/809-信号与系统",chapter:"第二章：系统的时域分析",section:"时域积分性求零状态响应",type:"single",difficulty:3,tags:["2018年837真题","冲激响应","斜坡响应"],source:"广东工业大学2018年837全国统考真题第2题",stem:"已知某 LTI 系统的冲激响应为 $h(t) = e^{-2t}\varepsilon(t)$，当输入激励为斜坡信号 $f(t) = t\varepsilon(t)$ 时，系统的零状态响应 $y_{zs}(t)$ 为：",options:[{key:"A",text:"$\frac{1}{4}[2t - 1 + e^{-2t}]\varepsilon(t)$"},{key:"B",text:"$\frac{1}{2}[t - e^{-2t}]\varepsilon(t)$"},{key:"C",text:"$\frac{1}{2}[1 - e^{-2t}]\varepsilon(t)$"},{key:"D",text:"$[t e^{-2t}]\varepsilon(t)$"}],answer:"A",analysis:`【核心考点】：阶跃响应与斜坡响应的时域积分关联。
+   $$y(t) = \\frac{1}{2}t^2 \\varepsilon(t)$$
+故选 **A**。`},{id:"ss-c2-06",subject:"广工837/809-信号与系统",chapter:"第二章：系统的时域分析",section:"时域积分性求零状态响应",type:"single",difficulty:3,tags:["2018年837真题","冲激响应","斜坡响应"],source:"广东工业大学2018年837全国统考真题第2题",stem:"已知某 LTI 系统的冲激响应为 $h(t) = e^{-2t}\\varepsilon(t)$，当输入激励为斜坡信号 $f(t) = t\\varepsilon(t)$ 时，系统的零状态响应 $y_{zs}(t)$ 为：",options:[{key:"A",text:"$\\frac{1}{4}[2t - 1 + e^{-2t}]\\varepsilon(t)$"},{key:"B",text:"$\\frac{1}{2}[t - e^{-2t}]\\varepsilon(t)$"},{key:"C",text:"$\\frac{1}{2}[1 - e^{-2t}]\\varepsilon(t)$"},{key:"D",text:"$[t e^{-2t}]\\varepsilon(t)$"}],answer:"A",analysis:`【核心考点】：阶跃响应与斜坡响应的时域积分关联。
 
-1. 当输入为单位阶跃 $\varepsilon(t)$ 时，系统的阶跃响应为：
-   $$g(t) = \\int_0^t h(	au)d	au = \\int_0^t e^{-2	au}d	au = \frac{1}{2}(1 - e^{-2t})\varepsilon(t)$$
-2. 斜坡信号 $t\varepsilon(t)$ 是阶跃信号的时域积分：$t\varepsilon(t) = \\int_0^t \varepsilon(	au)d	au$。
+1. 当输入为单位阶跃 $\\varepsilon(t)$ 时，系统的阶跃响应为：
+   $$g(t) = \\int_0^t h(\\tau)d\\tau = \\int_0^t e^{-2\\tau}d\\tau = \\frac{1}{2}(1 - e^{-2t})\\varepsilon(t)$$
+2. 斜坡信号 $t\\varepsilon(t)$ 是阶跃信号的时域积分：$t\\varepsilon(t) = \\int_0^t \\varepsilon(\\tau)d\\tau$。
 3. 由 LTI 系统的积分性质，零状态响应等于阶跃响应的二次积分：
-   $$y_{zs}(t) = \\int_0^t g(	au)d	au = \\int_0^t \frac{1}{2}(1 - e^{-2	au})d	au = \frac{1}{2}\\left[ 	au + \frac{1}{2}e^{-2	au} \right]_0^t$$
+   $$y_{zs}(t) = \\int_0^t g(\\tau)d\\tau = \\int_0^t \\frac{1}{2}(1 - e^{-2\\tau})d\\tau = \\frac{1}{2}\\left[ \\tau + \\frac{1}{2}e^{-2\\tau} \\right]_0^t$$
 4. 代入限值化简：
-   $$y_{zs}(t) = \frac{1}{2}\\left[ t + \frac{1}{2}e^{-2t} - \frac{1}{2} \right] = \frac{1}{4}(2t - 1 + e^{-2t})\varepsilon(t)$$
+   $$y_{zs}(t) = \\frac{1}{2}\\left[ t + \\frac{1}{2}e^{-2t} - \\frac{1}{2} \\right] = \\frac{1}{4}(2t - 1 + e^{-2t})\\varepsilon(t)$$
 故正确答案为 **A**。`},{id:"ss-c2-07",subject:"广工837/809-信号与系统",chapter:"第二章：系统的时域分析",section:"有限长离散序列全卷积",type:"single",difficulty:2,tags:["2024年809真题","离散卷积","多项式乘法"],source:"广东工业大学2024年809全国统考真题第1题",stem:"已知离散序列 $f_1(n) = [3, 1, 7, 2]$（从 $n = 0$ 开始），$f_2(n) = [2, 3]$（从 $n = 0$ 开始），则卷积和 $f(n) = f_1(n) * f_2(n)$ 的完整序列为：",options:[{key:"A",text:"$[6, 11, 17, 25, 6]$"},{key:"B",text:"$[6, 9, 21, 6, 0]$"},{key:"C",text:"$[6, 11, 14, 23, 6]$"},{key:"D",text:"$[5, 4, 10, 5, 0]$"}],answer:"A",analysis:`【核心考点】：离散有限长序列卷积（对角线多项式乘法）。
 
 1. 序列长度：$N_1 = 4, N_2 = 2$，卷积后序列长度为 $L = N_1 + N_2 - 1 = 5$；
 2. 采用列竖式多项式乘法：
-   - 乘以 2：$2 	imes [3, 1, 7, 2] = [6, 2, 14, 4]$
-   - 乘以 3（错开 1 位）：$3 	imes [3, 1, 7, 2] = [0, 9, 3, 21, 6]$
+   - 乘以 2：$2 \\times [3, 1, 7, 2] = [6, 2, 14, 4]$
+   - 乘以 3（错开 1 位）：$3 \\times [3, 1, 7, 2] = [0, 9, 3, 21, 6]$
 3. 同位相加：
    - $n = 0$: $6$
    - $n = 1$: $2 + 9 = 11$
@@ -359,7 +358,7 @@ e b$ 时）：
    因此原式化简为：
    $$s(t) = f(t + 1) * g(t)$$
 2. 根据卷积的微分性质：
-   $$\frac{d^2}{dt^2}[x(t) * y(t)] = x''(t) * y(t) = x(t) * y''(t) = x'(t) * y'(t)$$
+   $$\\frac{d^2}{dt^2}[x(t) * y(t)] = x''(t) * y(t) = x(t) * y''(t) = x'(t) * y'(t)$$
 3. 将二阶微分作用于 $g(t)$ 上：
    $$s''(t) = f(t + 1) * g''(t) = g''(t) * f(t + 1)$$
 选 **A**。`},{id:"ss-c2-09",subject:"广工837/809-信号与系统",chapter:"第二章：系统的时域分析",section:"离散序列抽样卷积和",type:"single",difficulty:2,tags:["2018年837真题","离散卷积","序列值"],source:"广东工业大学2018年837全国统考真题第4题",stem:"已知序列 $f_1(k) = \\{\\mathbf{1}_{k=0}, 2, 3\\}$，$f_2(k) = \\{\\mathbf{1}_{k=0}, 1, 1, 1\\}$，令 $f(k) = f_1(k) * f_2(k)$，则 $f(2)$ 的数值为：",options:[{key:"A",text:"3"},{key:"B",text:"6"},{key:"C",text:"5"},{key:"D",text:"1"}],answer:"B",analysis:`【核心考点】：离散卷积单点数值的定义求法。
@@ -367,42 +366,42 @@ e b$ 时）：
 1. 根据卷积和公式：
    $$f(2) = \\sum_{m=0}^2 f_1(m) f_2(2 - m)$$
 2. 展开各项相加：
-   - $m = 0$: $f_1(0)f_2(2) = 1 	imes 1 = 1$
-   - $m = 1$: $f_1(1)f_2(1) = 2 	imes 1 = 2$
-   - $m = 2$: $f_1(2)f_2(0) = 3 	imes 1 = 3$
+   - $m = 0$: $f_1(0)f_2(2) = 1 \\times 1 = 1$
+   - $m = 1$: $f_1(1)f_2(1) = 2 \\times 1 = 2$
+   - $m = 2$: $f_1(2)f_2(0) = 3 \\times 1 = 3$
 3. 累加得：
    $$f(2) = 1 + 2 + 3 = 6$$
-故正确答案为 **B**。`},{id:"ss-c2-10",subject:"广工837/809-信号与系统",chapter:"第二章：系统的时域分析",section:"时移连续卷积积分",type:"single",difficulty:2,tags:["2019年837真题","时移卷积","解析推导"],source:"广东工业大学2019年837全国统考真题第2题",stem:"计算连续卷积表达式 $t\varepsilon(t) * \varepsilon(t - 1)$ 的化简结果为：",options:[{key:"A",text:"$\frac{1}{2}(t - 1)^2 \varepsilon(t - 1)$"},{key:"B",text:"$\frac{1}{2}t^2 \varepsilon(t - 1)$"},{key:"C",text:"$(t - 1)\varepsilon(t - 1)$"},{key:"D",text:"$\frac{1}{2}(t^2 - 1)\varepsilon(t - 1)$"}],answer:"A",analysis:`【核心考点】：连续卷积的时移性质 $x(t) * y(t - t_0) = [x * y](t - t_0)$。
+故正确答案为 **B**。`},{id:"ss-c2-10",subject:"广工837/809-信号与系统",chapter:"第二章：系统的时域分析",section:"时移连续卷积积分",type:"single",difficulty:2,tags:["2019年837真题","时移卷积","解析推导"],source:"广东工业大学2019年837全国统考真题第2题",stem:"计算连续卷积表达式 $t\\varepsilon(t) * \\varepsilon(t - 1)$ 的化简结果为：",options:[{key:"A",text:"$\\frac{1}{2}(t - 1)^2 \\varepsilon(t - 1)$"},{key:"B",text:"$\\frac{1}{2}t^2 \\varepsilon(t - 1)$"},{key:"C",text:"$(t - 1)\\varepsilon(t - 1)$"},{key:"D",text:"$\\frac{1}{2}(t^2 - 1)\\varepsilon(t - 1)$"}],answer:"A",analysis:`【核心考点】：连续卷积的时移性质 $x(t) * y(t - t_0) = [x * y](t - t_0)$。
 
 1. 已知基础卷积：
-   $$t\varepsilon(t) * \varepsilon(t) = \frac{1}{2}t^2 \varepsilon(t)$$
-2. 由于第二个信号为时移信号 $\varepsilon(t - 1)$，时延 $t_0 = 1$；
+   $$t\\varepsilon(t) * \\varepsilon(t) = \\frac{1}{2}t^2 \\varepsilon(t)$$
+2. 由于第二个信号为时移信号 $\\varepsilon(t - 1)$，时延 $t_0 = 1$；
 3. 根据时不变系统的时移性质，总输出结果只需在基础卷积结果上整体右移 1：
-   $$t\varepsilon(t) * \varepsilon(t - 1) = \\left[ \frac{1}{2}t^2 \varepsilon(t) \right]_{t 	o t-1} = \frac{1}{2}(t - 1)^2 \varepsilon(t - 1)$$
-故正确答案选 **A**。`},{id:"ss-c2-11",subject:"广工837/809-信号与系统",chapter:"第二章：系统的时域分析",section:"门函数自卷积三角波",type:"single",difficulty:3,tags:["经典真题","门函数","三角脉冲"],source:"广东工业大学837历年真题核心考点",stem:"宽度为 $	au$、高度为 1 的对称门函数 $f(t) = 	ext{rect}(t/	au)$（即 $-\frac{	au}{2} \\le t \\le \frac{	au}{2}$ 时为 1），其自身卷积 $f(t) * f(t)$ 的波形是：",options:[{key:"A",text:"底宽为 $2	au$、峰值为 $	au$ 的对称三角脉冲"},{key:"B",text:"底宽为 $	au$、峰值为 1 的对称三角脉冲"},{key:"C",text:"宽度为 $2	au$、高度为 1 的矩形脉冲"},{key:"D",text:"宽度为 $2	au$、高度为 $	au$ 的梯形脉冲"}],answer:"A",analysis:`【核心考点】：矩形脉冲时域自卷积的几何特性。
+   $$t\\varepsilon(t) * \\varepsilon(t - 1) = \\left[ \\frac{1}{2}t^2 \\varepsilon(t) \\right]_{t \\to t-1} = \\frac{1}{2}(t - 1)^2 \\varepsilon(t - 1)$$
+故正确答案选 **A**。`},{id:"ss-c2-11",subject:"广工837/809-信号与系统",chapter:"第二章：系统的时域分析",section:"门函数自卷积三角波",type:"single",difficulty:3,tags:["经典真题","门函数","三角脉冲"],source:"广东工业大学837历年真题核心考点",stem:"宽度为 $\\tau$、高度为 1 的对称门函数 $f(t) = \\text{rect}(t/\\tau)$（即 $-\\frac{\\tau}{2} \\le t \\le \\frac{\\tau}{2}$ 时为 1），其自身卷积 $f(t) * f(t)$ 的波形是：",options:[{key:"A",text:"底宽为 $2\\tau$、峰值为 $\\tau$ 的对称三角脉冲"},{key:"B",text:"底宽为 $\\tau$、峰值为 1 的对称三角脉冲"},{key:"C",text:"宽度为 $2\\tau$、高度为 1 的矩形脉冲"},{key:"D",text:"宽度为 $2\\tau$、高度为 $\\tau$ 的梯形脉冲"}],answer:"A",analysis:`【核心考点】：矩形脉冲时域自卷积的几何特性。
 
-1. 时长叠加法则：两个时长均为 $	au$ 的时间有限信号做卷积，卷积结果的时长严格为 $	au + 	au = 2	au$，非零区间为 $[-	au, 	au]$；
-2. 几何图解：两个高度为 1、宽度为 $	au$ 的矩形在相对滑动时，重叠面积随移动距离 $|t|$ 呈线性增减：
-   $$[f * f](t) = (	au - |t|), \\quad |t| \\le 	au$$
-3. 在 $t = 0$ 处重叠面积达到最大值，即峰值为 $	au$；
-4. 因此卷积波形为底宽 $2	au$、高度为 $	au$ 的等腰三角脉冲。
-选 **A**。`},{id:"ss-c2-12",subject:"广工837/809-信号与系统",chapter:"第二章：系统的时域分析",section:"差分方程全响应求解",type:"single",difficulty:3,tags:["2023年837真题","差分方程","齐次特解"],source:"广东工业大学2023年837全国统考真题第4题",stem:"已知离散系统满足差分方程 $y(k) - 0.5y(k - 1) = \varepsilon(k)$，初始状态 $y(-1) = 2$，则系统的全响应 $y(k)\\,(k \\ge 0)$ 为：",options:[{key:"A",text:"$[2 - (0.5)^k]\varepsilon(k)$"},{key:"B",text:"$2\varepsilon(k)$"},{key:"C",text:"$[1 + (0.5)^k]\varepsilon(k)$"},{key:"D",text:"$[(0.5)^k]\varepsilon(k)$"}],answer:"B",analysis:`【核心考点】：一阶差分方程时域古典法求解（零输入 + 零状态响应）。
+1. 时长叠加法则：两个时长均为 $\\tau$ 的时间有限信号做卷积，卷积结果的时长严格为 $\\tau + \\tau = 2\\tau$，非零区间为 $[-\\tau, \\tau]$；
+2. 几何图解：两个高度为 1、宽度为 $\\tau$ 的矩形在相对滑动时，重叠面积随移动距离 $|t|$ 呈线性增减：
+   $$[f * f](t) = (\\tau - |t|), \\quad |t| \\le \\tau$$
+3. 在 $t = 0$ 处重叠面积达到最大值，即峰值为 $\\tau$；
+4. 因此卷积波形为底宽 $2\\tau$、高度为 $\\tau$ 的等腰三角脉冲。
+选 **A**。`},{id:"ss-c2-12",subject:"广工837/809-信号与系统",chapter:"第二章：系统的时域分析",section:"差分方程全响应求解",type:"single",difficulty:3,tags:["2023年837真题","差分方程","齐次特解"],source:"广东工业大学2023年837全国统考真题第4题",stem:"已知离散系统满足差分方程 $y(k) - 0.5y(k - 1) = \\varepsilon(k)$，初始状态 $y(-1) = 2$，则系统的全响应 $y(k)\\,(k \\ge 0)$ 为：",options:[{key:"A",text:"$[2 - (0.5)^k]\\varepsilon(k)$"},{key:"B",text:"$2\\varepsilon(k)$"},{key:"C",text:"$[1 + (0.5)^k]\\varepsilon(k)$"},{key:"D",text:"$[(0.5)^k]\\varepsilon(k)$"}],answer:"B",analysis:`【核心考点】：一阶差分方程时域古典法求解（零输入 + 零状态响应）。
 
 1. **求特征根与齐次解形式**：
-   特征方程 $\x07lpha - 0.5 = 0 \\implies \x07lpha = 0.5$；
+   特征方程 $\\alpha - 0.5 = 0 \\implies \\alpha = 0.5$；
    齐次解形式为 $C (0.5)^k$；
 2. **零输入响应 $y_{zi}(k)$**：
    由无激励方程 $y(k) - 0.5y(k-1) = 0$：
-   当 $k = 0$ 时，$y_{zi}(0) = 0.5 y(-1) = 0.5 	imes 2 = 1$；
-   由于 $y_{zi}(k) = C_{zi}(0.5)^k$，故 $C_{zi} = 1 \\implies y_{zi}(k) = (0.5)^k \varepsilon(k)$；
+   当 $k = 0$ 时，$y_{zi}(0) = 0.5 y(-1) = 0.5 \\times 2 = 1$；
+   由于 $y_{zi}(k) = C_{zi}(0.5)^k$，故 $C_{zi} = 1 \\implies y_{zi}(k) = (0.5)^k \\varepsilon(k)$；
 3. **零状态响应 $y_{zs}(k)$**：
    特解设为常数 $K$：$K - 0.5K = 1 \\implies K = 2$；
    全零状态解 $y_{zs}(k) = 2 + C_{zs}(0.5)^k$；
    因零状态条件 $y_{zs}(-1) = 0 \\implies y_{zs}(0) = 0.5(0) + 1 = 1$；
    代入 $k = 0$：$2 + C_{zs} = 1 \\implies C_{zs} = -1$；
-   $$y_{zs}(k) = [2 - (0.5)^k]\varepsilon(k)$$
+   $$y_{zs}(k) = [2 - (0.5)^k]\\varepsilon(k)$$
 4. **全响应叠加**：
-   $$y(k) = y_{zi}(k) + y_{zs}(k) = (0.5)^k + 2 - (0.5)^k = 2\varepsilon(k)$$
+   $$y(k) = y_{zi}(k) + y_{zs}(k) = (0.5)^k + 2 - (0.5)^k = 2\\varepsilon(k)$$
 故正确答案为 **B**。`},{id:"ss-c2-13",subject:"广工837/809-信号与系统",chapter:"第二章：系统的时域分析",section:"矩形窗与阶跃卷积和",type:"single",difficulty:2,tags:["2025年809真题","离散卷积","矩形序列"],source:"广东工业大学2025年809全国统考真题第5题",stem:"已知离散单位样值响应 $h(n) = u(n) - u(n - 3)$，输入序列为 $x(n) = u(n)$，则卷积输出 $y(n) = h(n) * x(n)$ 在 $n \\ge 2$ 时的稳态数值恒为：",options:[{key:"A",text:"3"},{key:"B",text:"2"},{key:"C",text:"1"},{key:"D",text:"$n + 1$"}],answer:"A",analysis:`【核心考点】：有限长矩形窗序列与单位阶跃序列的时域卷积。
 
 1. 单位样值响应 $h(n) = u(n) - u(n - 3) = \\delta(n) + \\delta(n - 1) + \\delta(n - 2)$，非零样值点只有 3 个，且幅度均为 1；
@@ -425,7 +424,7 @@ e b$ 时）：
 3. **关键关系**：
    - 零输入响应 $y_{zi}(t)$ 完全由特征根组成，全属于自然响应；
    - 但**零状态响应 $y_{zs}(t)$ 同样同时包含自然响应分量与强迫响应分量**！只有在初始状态为零且外加特征根激励的极端特殊情况下才会全部合并。
-   - 正常情况下，$y_{zs}(t) = y_{zs, 	ext{nat}} + y_{zs, 	ext{forced}}$。
+   - 正常情况下，$y_{zs}(t) = y_{zs, \\text{nat}} + y_{zs, \\text{forced}}$。
 故题中陈述“零状态响应必定只包含强迫响应”是错误的。选 **B**。`},{id:"ss-c2-obh-01",subject:"广工837/809-信号与系统",chapter:"第二章：系统的时域分析",section:"时移因果指数时域卷积积分",type:"single",difficulty:3,tags:["奥本海姆经典","连续卷积","分段积分"],source:"奥本海姆《信号与系统》(第2版)课后习题2.21",stem:"计算连续时间卷积积分 $y(t) = [e^{-2t}u(t)] * u(t - 2)$ 的闭式解析表达式为：",options:[{key:"A",text:"$\\frac{1}{2}[1 - e^{-2(t - 2)}]u(t - 2)$"},{key:"B",text:"$\\frac{1}{2}[1 - e^{-2t}]u(t - 2)$"},{key:"C",text:"$[1 - e^{-2(t - 2)}]u(t - 2)$"},{key:"D",text:"$\\frac{1}{2}[1 - e^{-2(t - 2)}]u(t)$"}],answer:"A",analysis:`【核心考点】：时移阶跃信号的卷积积分与时不变平移性质。
 
 1. **法一：先算基准卷积再时移**：
@@ -468,53 +467,53 @@ e b$ 时）：
    $$g'(t) = \\frac{d}{dt}[2 - 3e^{-t} + e^{-2t}] = 3e^{-t} - 2e^{-2t}$$
 4. 综合得到：
    $$h(t) = [3e^{-t} - 2e^{-2t}]\\varepsilon(t)$$
-选 **A**。`},{id:"ss-c3-01",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"实信号基波频率与傅里叶级数",type:"single",difficulty:3,tags:["2024年837真题","傅氏级数","基波角频率"],source:"广东工业大学2024年837全国统考真题第4题",stem:"已知实信号 $f(t) = 5 - 6\\cos\\left(t - \frac{\\pi}{6}\right) + 4\\sin\\left(\frac{3}{2}t + \frac{\\pi}{4}\right)$，则该信号的基波角频率 $\\omega_0$ 为：",options:[{key:"A",text:"$0.5	ext{ rad/s}$"},{key:"B",text:"$1.0	ext{ rad/s}$"},{key:"C",text:"$1.5	ext{ rad/s}$"},{key:"D",text:"$2.0	ext{ rad/s}$"}],answer:"A",analysis:`【核心考点】：复合周期信号的基波角频率求解（最大公约数法）。
+选 **A**。`},{id:"ss-c3-01",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"实信号基波频率与傅里叶级数",type:"single",difficulty:3,tags:["2024年837真题","傅氏级数","基波角频率"],source:"广东工业大学2024年837全国统考真题第4题",stem:"已知实信号 $f(t) = 5 - 6\\cos\\left(t - \\frac{\\pi}{6}\\right) + 4\\sin\\left(\\frac{3}{2}t + \\frac{\\pi}{4}\\right)$，则该信号的基波角频率 $\\omega_0$ 为：",options:[{key:"A",text:"$0.5\\text{ rad/s}$"},{key:"B",text:"$1.0\\text{ rad/s}$"},{key:"C",text:"$1.5\\text{ rad/s}$"},{key:"D",text:"$2.0\\text{ rad/s}$"}],answer:"A",analysis:`【核心考点】：复合周期信号的基波角频率求解（最大公约数法）。
 
 1. 信号中包含两个非直流正弦分量：
-   - 第一个交流分量角频率：$\\omega_1 = 1	ext{ rad/s}$；
-   - 第二个交流分量角频率：$\\omega_2 = \frac{3}{2} = 1.5	ext{ rad/s}$；
+   - 第一个交流分量角频率：$\\omega_1 = 1\\text{ rad/s}$；
+   - 第二个交流分量角频率：$\\omega_2 = \\frac{3}{2} = 1.5\\text{ rad/s}$；
 2. 连续复合周期信号的基波角频率 $\\omega_0$ 是各分量角频率的最大公约数：
-   $$\\omega_0 = \\gcd\\left(1, \frac{3}{2}\right) = \\gcd\\left(\frac{2}{2}, \frac{3}{2}\right) = \frac{\\gcd(2, 3)}{2} = \frac{1}{2} = 0.5	ext{ rad/s}$$
+   $$\\omega_0 = \\gcd\\left(1, \\frac{3}{2}\\right) = \\gcd\\left(\\frac{2}{2}, \\frac{3}{2}\\right) = \\frac{\\gcd(2, 3)}{2} = \\frac{1}{2} = 0.5\\text{ rad/s}$$
 3. 验证谐波次数：
    - $\\omega_1 = 2\\omega_0$（2次谐波）；
    - $\\omega_2 = 3\\omega_0$（3次谐波）；
 故基波角频率为 **0.5 rad/s**。选 **A**。`},{id:"ss-c3-02",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"LTI系统稳态响应映射",type:"single",difficulty:3,tags:["2024年837真题","频率响应","稳态正弦"],source:"广东工业大学2024年837全国统考真题第6题",stem:"已知某稳定连续 LTI 系统，当输入 $f(t) = e^{j 5t}$ 时，稳态响应为 $y(t) = e^{j 3t}$；当输入 $f(t) = e^{-j 5t}$ 时，稳态响应为 $y(t) = e^{-j 3t}$。若输入信号为 $f(t) = \\cos(5t - 2)$，则系统的稳态输出 $y(t)$ 为：",options:[{key:"A",text:"$\\cos(3t - 2)$"},{key:"B",text:"$\\cos(5t - 2)$"},{key:"C",text:"$\\sin(3t - 2)$"},{key:"D",text:"$e^{j(3t - 2)}$"}],answer:"A",analysis:`【核心考点】：连续线性系统的频域特征映射与欧拉公式分解。
 
 1. 由欧拉公式展开实余弦激励信号：
-   $$f(t) = \\cos(5t - 2) = \frac{1}{2}e^{j(5t - 2)} + \frac{1}{2}e^{-j(5t - 2)} = \frac{1}{2}e^{-j 2} \\cdot e^{j 5t} + \frac{1}{2}e^{j 2} \\cdot e^{-j 5t}$$
+   $$f(t) = \\cos(5t - 2) = \\frac{1}{2}e^{j(5t - 2)} + \\frac{1}{2}e^{-j(5t - 2)} = \\frac{1}{2}e^{-j 2} \\cdot e^{j 5t} + \\frac{1}{2}e^{j 2} \\cdot e^{-j 5t}$$
 2. 由题意，系统对基底虚指数信号的频域映射关系为：
-   - $e^{j 5t} 	o e^{j 3t}$
-   - $e^{-j 5t} 	o e^{-j 3t}$
+   - $e^{j 5t} \\to e^{j 3t}$
+   - $e^{-j 5t} \\to e^{-j 3t}$
 3. 由线性系统的齐次性与可加性，稳态响应为：
-   $$y(t) = \frac{1}{2}e^{-j 2} \\cdot e^{j 3t} + \frac{1}{2}e^{j 2} \\cdot e^{-j 3t} = \frac{1}{2}e^{j(3t - 2)} + \frac{1}{2}e^{-j(3t - 2)} = \\cos(3t - 2)$$
-故正确答案为 **A**。`},{id:"ss-c3-03",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"傅里叶对偶性变换",type:"single",difficulty:3,tags:["2024年837真题","对偶性质","双边指数"],source:"广东工业大学2024年837全国统考真题第5题",stem:"信号 $f(t) = \frac{1}{t^2 + 1}$ 的傅里叶变换 $F(j\\omega)$ 为：",options:[{key:"A",text:"$\\pi e^{-|\\omega|}$"},{key:"B",text:"$2\\pi e^{-|\\omega|}$"},{key:"C",text:"$\frac{1}{2}\\pi e^{-|\\omega|}$"},{key:"D",text:"$e^{-|\\omega|}$"}],answer:"A",analysis:`【核心考点】：傅里叶变换的对称性质（对偶性 Duality Property）。
+   $$y(t) = \\frac{1}{2}e^{-j 2} \\cdot e^{j 3t} + \\frac{1}{2}e^{j 2} \\cdot e^{-j 3t} = \\frac{1}{2}e^{j(3t - 2)} + \\frac{1}{2}e^{-j(3t - 2)} = \\cos(3t - 2)$$
+故正确答案为 **A**。`},{id:"ss-c3-03",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"傅里叶对偶性变换",type:"single",difficulty:3,tags:["2024年837真题","对偶性质","双边指数"],source:"广东工业大学2024年837全国统考真题第5题",stem:"信号 $f(t) = \\frac{1}{t^2 + 1}$ 的傅里叶变换 $F(j\\omega)$ 为：",options:[{key:"A",text:"$\\pi e^{-|\\omega|}$"},{key:"B",text:"$2\\pi e^{-|\\omega|}$"},{key:"C",text:"$\\frac{1}{2}\\pi e^{-|\\omega|}$"},{key:"D",text:"$e^{-|\\omega|}$"}],answer:"A",analysis:`【核心考点】：傅里叶变换的对称性质（对偶性 Duality Property）。
 
 1. 熟知基本双边实指数信号的傅里叶变换对：
-   $$e^{-a |t|} \\stackrel{\\mathcal{F}}{\\longleftrightarrow} \frac{2a}{\\omega^2 + a^2}$$
+   $$e^{-a |t|} \\stackrel{\\mathcal{F}}{\\longleftrightarrow} \\frac{2a}{\\omega^2 + a^2}$$
    当 $a = 1$ 时：
-   $$e^{-|t|} \\stackrel{\\mathcal{F}}{\\longleftrightarrow} \frac{2}{\\omega^2 + 1}$$
+   $$e^{-|t|} \\stackrel{\\mathcal{F}}{\\longleftrightarrow} \\frac{2}{\\omega^2 + 1}$$
 2. 根据傅里叶变换的对偶性原理：若 $f(t) \\leftrightarrow F(\\omega)$，则 $F(t) \\leftrightarrow 2\\pi f(-\\omega)$：
-   $$\frac{2}{t^2 + 1} \\stackrel{\\mathcal{F}}{\\longleftrightarrow} 2\\pi e^{-|-\\omega|} = 2\\pi e^{-|\\omega|}$$
+   $$\\frac{2}{t^2 + 1} \\stackrel{\\mathcal{F}}{\\longleftrightarrow} 2\\pi e^{-|-\\omega|} = 2\\pi e^{-|\\omega|}$$
 3. 两边同除以 2 得到：
-   $$\frac{1}{t^2 + 1} \\stackrel{\\mathcal{F}}{\\longleftrightarrow} \\pi e^{-|\\omega|}$$
-故正确答案为 **A**。`},{id:"ss-c3-04",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"稳态正弦响应幅频相频",type:"single",difficulty:2,tags:["2024年837真题","频率响应","幅相特性"],source:"广东工业大学2024年837全国统考真题第7题",stem:"已知某稳定连续 LTI 系统的频率响应为 $H(j\\omega) = \frac{1}{1 + j\\omega}$，当输入激励为 $f(t) = \\cos(t)$ 时，系统的稳态响应 $y_{ss}(t)$ 为：",options:[{key:"A",text:"$\frac{1}{\\sqrt{2}}\\cos\\left(t - \frac{\\pi}{4}\right)$"},{key:"B",text:"$\frac{1}{\\sqrt{2}}\\cos\\left(t + \frac{\\pi}{4}\right)$"},{key:"C",text:"$\\cos\\left(t - \frac{\\pi}{4}\right)$"},{key:"D",text:"$\frac{1}{2}\\cos(t)$"}],answer:"A",analysis:`【核心考点】：稳定 LTI 系统的稳态正弦响应计算。
+   $$\\frac{1}{t^2 + 1} \\stackrel{\\mathcal{F}}{\\longleftrightarrow} \\pi e^{-|\\omega|}$$
+故正确答案为 **A**。`},{id:"ss-c3-04",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"稳态正弦响应幅频相频",type:"single",difficulty:2,tags:["2024年837真题","频率响应","幅相特性"],source:"广东工业大学2024年837全国统考真题第7题",stem:"已知某稳定连续 LTI 系统的频率响应为 $H(j\\omega) = \\frac{1}{1 + j\\omega}$，当输入激励为 $f(t) = \\cos(t)$ 时，系统的稳态响应 $y_{ss}(t)$ 为：",options:[{key:"A",text:"$\\frac{1}{\\sqrt{2}}\\cos\\left(t - \\frac{\\pi}{4}\\right)$"},{key:"B",text:"$\\frac{1}{\\sqrt{2}}\\cos\\left(t + \\frac{\\pi}{4}\\right)$"},{key:"C",text:"$\\cos\\left(t - \\frac{\\pi}{4}\\right)$"},{key:"D",text:"$\\frac{1}{2}\\cos(t)$"}],answer:"A",analysis:`【核心考点】：稳定 LTI 系统的稳态正弦响应计算。
 
-1. 输入信号频率为 $\\omega_0 = 1	ext{ rad/s}$；
+1. 输入信号频率为 $\\omega_0 = 1\\text{ rad/s}$；
 2. 计算系统在 $\\omega_0 = 1$ 处的频率响应复数值：
-   $$H(j 1) = \frac{1}{1 + j 1} = \frac{1}{\\sqrt{2}}e^{-j \frac{\\pi}{4}}$$
-   - 幅度增益：$|H(j 1)| = \frac{1}{\\sqrt{1^2 + 1^2}} = \frac{1}{\\sqrt{2}}$；
-   - 相位滞后：$	heta(1) = -\x07rctan(1) = -\frac{\\pi}{4}$；
+   $$H(j 1) = \\frac{1}{1 + j 1} = \\frac{1}{\\sqrt{2}}e^{-j \\frac{\\pi}{4}}$$
+   - 幅度增益：$|H(j 1)| = \\frac{1}{\\sqrt{1^2 + 1^2}} = \\frac{1}{\\sqrt{2}}$；
+   - 相位滞后：$\\theta(1) = -\\arctan(1) = -\\frac{\\pi}{4}$；
 3. 稳态输出响应为：
-   $$y_{ss}(t) = |H(j 1)| \\cos(t + 	heta(1)) = \frac{1}{\\sqrt{2}}\\cos\\left(t - \frac{\\pi}{4}\right)$$
-故选 **A**。`},{id:"ss-c3-05",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"无失真传输充要条件",type:"single",difficulty:2,tags:["2024年837真题","无失真传输","群延时"],source:"广东工业大学2024年837全国统考真题第8题",stem:"一个连续 LTI 系统若要实现信号的无失真传输（Distortionless Transmission），其系统频率响应 $H(j\\omega)$ 必须满足的条件是：",options:[{key:"A",text:"$|H(j\\omega)| = K$（常数），且 $	heta(\\omega) = -\\omega t_d$（线性相位）"},{key:"B",text:"$|H(j\\omega)| = K\\omega$，且 $	heta(\\omega) = 0$"},{key:"C",text:"$|H(j\\omega)| = 1$，且 $	heta(\\omega) = -\\omega^2 t_d$"},{key:"D",text:"$H(j\\omega) = \\delta(\\omega - \\omega_0)$"}],answer:"A",analysis:`【核心考点】：无失真传输系统的时域波形与频域幅相要求。
+   $$y_{ss}(t) = |H(j 1)| \\cos(t + \\theta(1)) = \\frac{1}{\\sqrt{2}}\\cos\\left(t - \\frac{\\pi}{4}\\right)$$
+故选 **A**。`},{id:"ss-c3-05",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"无失真传输充要条件",type:"single",difficulty:2,tags:["2024年837真题","无失真传输","群延时"],source:"广东工业大学2024年837全国统考真题第8题",stem:"一个连续 LTI 系统若要实现信号的无失真传输（Distortionless Transmission），其系统频率响应 $H(j\\omega)$ 必须满足的条件是：",options:[{key:"A",text:"$|H(j\\omega)| = K$（常数），且 $\\theta(\\omega) = -\\omega t_d$（线性相位）"},{key:"B",text:"$|H(j\\omega)| = K\\omega$，且 $\\theta(\\omega) = 0$"},{key:"C",text:"$|H(j\\omega)| = 1$，且 $\\theta(\\omega) = -\\omega^2 t_d$"},{key:"D",text:"$H(j\\omega) = \\delta(\\omega - \\omega_0)$"}],answer:"A",analysis:`【核心考点】：无失真传输系统的时域波形与频域幅相要求。
 
 1. **时域定义**：输出响应波形仅允许发生幅度比例缩放 $K$ 和恒定时延 $t_d$，波形形状严格不变：
    $$y(t) = K f(t - t_d)$$
 2. **频域推导**：对时域关系进行傅里叶变换：
-   $$Y(j\\omega) = K e^{-j\\omega t_d} F(j\\omega) \\implies H(j\\omega) = \frac{Y(j\\omega)}{F(j\\omega)} = K e^{-j\\omega t_d}$$
+   $$Y(j\\omega) = K e^{-j\\omega t_d} F(j\\omega) \\implies H(j\\omega) = \\frac{Y(j\\omega)}{F(j\\omega)} = K e^{-j\\omega t_d}$$
 3. **两个核心条件**：
    - **幅频特性恒定**：$|H(j\\omega)| = K$（避免各频率分量增益不一导致的幅度失真）；
-   - **相频特性线性**：$	heta(\\omega) = -\\omega t_d$（群时延 $	au_g(\\omega) = -\frac{d	heta}{d\\omega} = t_d$ 为常数，避免各频率到达时间不一导致的相位失真）。
+   - **相频特性线性**：$\\theta(\\omega) = -\\omega t_d$（群时延 $\\tau_g(\\omega) = -\\frac{d\\theta}{d\\omega} = t_d$ 为常数，避免各频率到达时间不一导致的相位失真）。
 故选 **A**。`},{id:"ss-c3-06",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"傅里叶变换对称性",type:"single",difficulty:2,tags:["经典概念","实偶信号","频域特性"],source:"广东工业大学837核心题库与绝杀32专题",stem:"若连续时间信号 $f(t)$ 为实偶信号（即 $f^*(t) = f(t)$ 且 $f(-t) = f(t)$），则其傅里叶变换 $F(j\\omega)$ 必定是：",options:[{key:"A",text:"实偶函数"},{key:"B",text:"虚奇函数"},{key:"C",text:"实奇函数"},{key:"D",text:"虚偶函数"}],answer:"A",analysis:`【核心考点】：傅里叶变换的时域奇偶性与频域对称性对应表。
 
 1. 连续傅里叶变换定义：$F(j\\omega) = \\int_{-\\infty}^\\infty f(t) e^{-j\\omega t} dt = \\int_{-\\infty}^\\infty f(t)[\\cos(\\omega t) - j\\sin(\\omega t)] dt$；
@@ -525,110 +524,108 @@ e b$ 时）：
 口诀记忆：
 - 实偶对实偶
 - 实奇对虚奇
-选 **A**。`},{id:"ss-c3-07",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"符号函数傅里叶变换",type:"single",difficulty:2,tags:["高频变换对","符号函数","奇异信号"],source:"广东工业大学837/809真题高频题",stem:"符号函数 $f(t) = 	ext{sgn}(t)$ 的傅里叶变换 $F(j\\omega)$ 为：",options:[{key:"A",text:"$\frac{2}{j\\omega}$"},{key:"B",text:"$\frac{1}{j\\omega}$"},{key:"C",text:"$\\pi\\delta(\\omega) + \frac{1}{j\\omega}$"},{key:"D",text:"$-\frac{2}{j\\omega}$"}],answer:"A",analysis:`【核心考点】：符号函数 $	ext{sgn}(t)$ 的标准傅里叶变换对。
+选 **A**。`},{id:"ss-c3-07",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"符号函数傅里叶变换",type:"single",difficulty:2,tags:["高频变换对","符号函数","奇异信号"],source:"广东工业大学837/809真题高频题",stem:"符号函数 $f(t) = \\text{sgn}(t)$ 的傅里叶变换 $F(j\\omega)$ 为：",options:[{key:"A",text:"$\\frac{2}{j\\omega}$"},{key:"B",text:"$\\frac{1}{j\\omega}$"},{key:"C",text:"$\\pi\\delta(\\omega) + \\frac{1}{j\\omega}$"},{key:"D",text:"$-\\frac{2}{j\\omega}$"}],answer:"A",analysis:`【核心考点】：符号函数 $\\text{sgn}(t)$ 的标准傅里叶变换对。
 
 1. 符号函数定义：
-   $$	ext{sgn}(t) = \begin{cases} 1, & t > 0 \\ -1, & t < 0 \\end{cases} = \\lim_{\x07lpha 	o 0} [e^{-\x07lpha t}\varepsilon(t) - e^{\x07lpha t}\varepsilon(-t)]$$
+   $$\\text{sgn}(t) = \\begin{cases} 1, & t > 0 \\ -1, & t < 0 \\end{cases} = \\lim_{\\alpha \\to 0} [e^{-\\alpha t}\\varepsilon(t) - e^{\\alpha t}\\varepsilon(-t)]$$
 2. 利用频域极限变换：
-   $$F(j\\omega) = \\lim_{\x07lpha 	o 0} \\left( \frac{1}{\x07lpha + j\\omega} - \frac{1}{\x07lpha - j\\omega} \right) = \\lim_{\x07lpha 	o 0} \frac{-2j\\omega}{\x07lpha^2 + \\omega^2} = \frac{2}{j\\omega}$$
-3. 符号函数是实奇信号，其频谱为纯虚奇函数，完全吻合 $\frac{2}{j\\omega} = -j \frac{2}{\\omega}$。
-故选 **A**。`},{id:"ss-c3-08",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"单位阶跃傅里叶变换",type:"single",difficulty:2,tags:["考研必考","阶跃函数","直流分量"],source:"广东工业大学837/809经典考题",stem:"单位阶跃信号 $\varepsilon(t)$ 的傅里叶变换为：",options:[{key:"A",text:"$\\pi\\delta(\\omega) + \frac{1}{j\\omega}$"},{key:"B",text:"$\frac{1}{j\\omega}$"},{key:"C",text:"$2\\pi\\delta(\\omega) + \frac{1}{j\\omega}$"},{key:"D",text:"$\frac{1}{s}$"}],answer:"A",analysis:`【核心考点】：单位阶跃函数的奇偶分解法求傅里叶变换。
+   $$F(j\\omega) = \\lim_{\\alpha \\to 0} \\left( \\frac{1}{\\alpha + j\\omega} - \\frac{1}{\\alpha - j\\omega} \\right) = \\lim_{\\alpha \\to 0} \\frac{-2j\\omega}{\\alpha^2 + \\omega^2} = \\frac{2}{j\\omega}$$
+3. 符号函数是实奇信号，其频谱为纯虚奇函数，完全吻合 $\\frac{2}{j\\omega} = -j \\frac{2}{\\omega}$。
+故选 **A**。`},{id:"ss-c3-08",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"单位阶跃傅里叶变换",type:"single",difficulty:2,tags:["考研必考","阶跃函数","直流分量"],source:"广东工业大学837/809经典考题",stem:"单位阶跃信号 $\\varepsilon(t)$ 的傅里叶变换为：",options:[{key:"A",text:"$\\pi\\delta(\\omega) + \\frac{1}{j\\omega}$"},{key:"B",text:"$\\frac{1}{j\\omega}$"},{key:"C",text:"$2\\pi\\delta(\\omega) + \\frac{1}{j\\omega}$"},{key:"D",text:"$\\frac{1}{s}$"}],answer:"A",analysis:`【核心考点】：单位阶跃函数的奇偶分解法求傅里叶变换。
 
 1. 将单位阶跃分解为直流直流直流分量与奇信号（符号函数）之和：
-   $$\varepsilon(t) = \frac{1}{2} + \frac{1}{2}	ext{sgn}(t)$$
+   $$\\varepsilon(t) = \\frac{1}{2} + \\frac{1}{2}\\text{sgn}(t)$$
 2. 逐项应用常用傅里叶变换对：
-   - 直流常数信号：$\frac{1}{2} \\leftrightarrow \frac{1}{2} 	imes 2\\pi \\delta(\\omega) = \\pi \\delta(\\omega)$
-   - 符号函数：$\frac{1}{2}	ext{sgn}(t) \\leftrightarrow \frac{1}{2} 	imes \frac{2}{j\\omega} = \frac{1}{j\\omega}$
+   - 直流常数信号：$\\frac{1}{2} \\leftrightarrow \\frac{1}{2} \\times 2\\pi \\delta(\\omega) = \\pi \\delta(\\omega)$
+   - 符号函数：$\\frac{1}{2}\\text{sgn}(t) \\leftrightarrow \\frac{1}{2} \\times \\frac{2}{j\\omega} = \\frac{1}{j\\omega}$
 3. 叠加得到：
-   $$\varepsilon(t) \\stackrel{\\mathcal{F}}{\\longleftrightarrow} \\pi\\delta(\\omega) + \frac{1}{j\\omega}$$
-选 **A**。`},{id:"ss-c3-09",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"正弦平方信号傅里叶变换",type:"single",difficulty:3,tags:["2025年809真题","降幂公式","频移冲激"],source:"广东工业大学2025年809全国统考真题第8题",stem:"计算正弦平方信号 $f(t) = \\sin^2(t)$ 的傅里叶变换 $F(j\\omega)$ 为：",options:[{key:"A",text:"$\\pi\\delta(\\omega) - \frac{\\pi}{2}[\\delta(\\omega - 2) + \\delta(\\omega + 2)]$"},{key:"B",text:"$\\pi\\delta(\\omega) + \frac{\\pi}{2}[\\delta(\\omega - 2) + \\delta(\\omega + 2)]$"},{key:"C",text:"$2\\pi\\delta(\\omega) - \\pi\\delta(\\omega - 2)$"},{key:"D",text:"$\frac{\\pi}{2}[\\delta(\\omega - 1) + \\delta(\\omega + 1)]$"}],answer:"A",analysis:`【核心考点】：三角恒等变换与余弦信号的傅里叶变换对。
+   $$\\varepsilon(t) \\stackrel{\\mathcal{F}}{\\longleftrightarrow} \\pi\\delta(\\omega) + \\frac{1}{j\\omega}$$
+选 **A**。`},{id:"ss-c3-09",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"正弦平方信号傅里叶变换",type:"single",difficulty:3,tags:["2025年809真题","降幂公式","频移冲激"],source:"广东工业大学2025年809全国统考真题第8题",stem:"计算正弦平方信号 $f(t) = \\sin^2(t)$ 的傅里叶变换 $F(j\\omega)$ 为：",options:[{key:"A",text:"$\\pi\\delta(\\omega) - \\frac{\\pi}{2}[\\delta(\\omega - 2) + \\delta(\\omega + 2)]$"},{key:"B",text:"$\\pi\\delta(\\omega) + \\frac{\\pi}{2}[\\delta(\\omega - 2) + \\delta(\\omega + 2)]$"},{key:"C",text:"$2\\pi\\delta(\\omega) - \\pi\\delta(\\omega - 2)$"},{key:"D",text:"$\\frac{\\pi}{2}[\\delta(\\omega - 1) + \\delta(\\omega + 1)]$"}],answer:"A",analysis:`【核心考点】：三角恒等变换与余弦信号的傅里叶变换对。
 
 1. 利用三角降幂公式将平方展开：
-   $$\\sin^2(t) = \frac{1 - \\cos(2t)}{2} = \frac{1}{2} - \frac{1}{2}\\cos(2t)$$
+   $$\\sin^2(t) = \\frac{1 - \\cos(2t)}{2} = \\frac{1}{2} - \\frac{1}{2}\\cos(2t)$$
 2. 分别求两项的傅里叶变换：
-   - 直流常数项：$\frac{1}{2} \\leftrightarrow \frac{1}{2} 	imes 2\\pi \\delta(\\omega) = \\pi \\delta(\\omega)$；
-   - 余弦交流项：$\\cos(2t) \\leftrightarrow \\pi[\\delta(\\omega - 2) + \\delta(\\omega + 2)]$，带入系数 $-\frac{1}{2}$；
+   - 直流常数项：$\\frac{1}{2} \\leftrightarrow \\frac{1}{2} \\times 2\\pi \\delta(\\omega) = \\pi \\delta(\\omega)$；
+   - 余弦交流项：$\\cos(2t) \\leftrightarrow \\pi[\\delta(\\omega - 2) + \\delta(\\omega + 2)]$，带入系数 $-\\frac{1}{2}$；
 3. 合并得：
-   $$F(j\\omega) = \\pi\\delta(\\omega) - \frac{\\pi}{2}[\\delta(\\omega - 2) + \\delta(\\omega + 2)]$$
-故选 **A**。`},{id:"ss-c3-10",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"频域符号逆变换",type:"single",difficulty:3,tags:["2025年809真题","对偶变换","符号谱"],source:"广东工业大学2025年809全国统考真题第9题",stem:"已知频谱函数 $F(\\omega) = 	ext{sgn}(\\omega)$，则其对应的原时域信号 $f(t)$ 为：",options:[{key:"A",text:"$\frac{j}{\\pi t}$"},{key:"B",text:"$-\frac{j}{\\pi t}$"},{key:"C",text:"$\frac{1}{\\pi t}$"},{key:"D",text:"$\frac{2}{j t}$"}],answer:"A",analysis:`【核心考点】：傅里叶变换对偶性质对奇异信号的运用。
+   $$F(j\\omega) = \\pi\\delta(\\omega) - \\frac{\\pi}{2}[\\delta(\\omega - 2) + \\delta(\\omega + 2)]$$
+故选 **A**。`},{id:"ss-c3-10",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"频域符号逆变换",type:"single",difficulty:3,tags:["2025年809真题","对偶变换","符号谱"],source:"广东工业大学2025年809全国统考真题第9题",stem:"已知频谱函数 $F(\\omega) = \\text{sgn}(\\omega)$，则其对应的原时域信号 $f(t)$ 为：",options:[{key:"A",text:"$\\frac{j}{\\pi t}$"},{key:"B",text:"$-\\frac{j}{\\pi t}$"},{key:"C",text:"$\\frac{1}{\\pi t}$"},{key:"D",text:"$\\frac{2}{j t}$"}],answer:"A",analysis:`【核心考点】：傅里叶变换对偶性质对奇异信号的运用。
 
 1. 熟知基础变换对：
-   $$	ext{sgn}(t) \\stackrel{\\mathcal{F}}{\\longleftrightarrow} \frac{2}{j\\omega} = -j \frac{2}{\\omega}$$
+   $$\\text{sgn}(t) \\stackrel{\\mathcal{F}}{\\longleftrightarrow} \\frac{2}{j\\omega} = -j \\frac{2}{\\omega}$$
 2. 由对偶性质：若 $x(t) \\leftrightarrow X(\\omega)$，则 $X(t) \\leftrightarrow 2\\pi x(-\\omega)$：
-   $$-j \frac{2}{t} \\stackrel{\\mathcal{F}}{\\longleftrightarrow} 2\\pi 	ext{sgn}(-\\omega) = -2\\pi 	ext{sgn}(\\omega)$$
-3. 两边同乘以 $-\frac{1}{2\\pi}$：
-   $$	ext{sgn}(\\omega) \\stackrel{\\mathcal{F}^{-1}}{\\longleftrightarrow} \\left(-\frac{1}{2\\pi}\right) \\left(-j \frac{2}{t}\right) = \frac{j}{\\pi t}$$
-故逆变换结果为 **A**。`},{id:"ss-c3-11",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"双频连续系统稳态响应",type:"single",difficulty:3,tags:["2025年809真题","稳态响应","频响增益"],source:"广东工业大学2025年809全国统考真题第10题",stem:"连续系统频响为 $H(j\\omega) = \frac{1}{1 + j\\omega}$，当输入为 $f(t) = \\sin(2t)$ 时，其稳态响应 $y_{ss}(t)$ 为：",options:[{key:"A",text:"$\frac{1}{\\sqrt{5}}\\sin(2t - \x07rctan 2)$"},{key:"B",text:"$\frac{1}{\\sqrt{5}}\\sin(2t + \x07rctan 2)$"},{key:"C",text:"$\frac{1}{3}\\sin(2t)$"},{key:"D",text:"$\frac{1}{\\sqrt{5}}\\cos(2t - \x07rctan 2)$"}],answer:"A",analysis:`【核心考点】：稳态正弦响应的模值与相位角计算。
+   $$-j \\frac{2}{t} \\stackrel{\\mathcal{F}}{\\longleftrightarrow} 2\\pi \\text{sgn}(-\\omega) = -2\\pi \\text{sgn}(\\omega)$$
+3. 两边同乘以 $-\\frac{1}{2\\pi}$：
+   $$\\text{sgn}(\\omega) \\stackrel{\\mathcal{F}^{-1}}{\\longleftrightarrow} \\left(-\\frac{1}{2\\pi}\\right) \\left(-j \\frac{2}{t}\\right) = \\frac{j}{\\pi t}$$
+故逆变换结果为 **A**。`},{id:"ss-c3-11",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"双频连续系统稳态响应",type:"single",difficulty:3,tags:["2025年809真题","稳态响应","频响增益"],source:"广东工业大学2025年809全国统考真题第10题",stem:"连续系统频响为 $H(j\\omega) = \\frac{1}{1 + j\\omega}$，当输入为 $f(t) = \\sin(2t)$ 时，其稳态响应 $y_{ss}(t)$ 为：",options:[{key:"A",text:"$\\frac{1}{\\sqrt{5}}\\sin(2t - \\arctan 2)$"},{key:"B",text:"$\\frac{1}{\\sqrt{5}}\\sin(2t + \\arctan 2)$"},{key:"C",text:"$\\frac{1}{3}\\sin(2t)$"},{key:"D",text:"$\\frac{1}{\\sqrt{5}}\\cos(2t - \\arctan 2)$"}],answer:"A",analysis:`【核心考点】：稳态正弦响应的模值与相位角计算。
 
-1. 正弦激励信号角频率 $\\omega_0 = 2	ext{ rad/s}$；
+1. 正弦激励信号角频率 $\\omega_0 = 2\\text{ rad/s}$；
 2. 计算系统在 $\\omega_0 = 2$ 处的频响：
-   $$H(j 2) = \frac{1}{1 + j 2}$$
-   - 幅频特性：$|H(j 2)| = \frac{1}{\\sqrt{1^2 + 2^2}} = \frac{1}{\\sqrt{5}}$；
-   - 相频特性：$	heta(2) = -\x07rctan(2)$；
+   $$H(j 2) = \\frac{1}{1 + j 2}$$
+   - 幅频特性：$|H(j 2)| = \\frac{1}{\\sqrt{1^2 + 2^2}} = \\frac{1}{\\sqrt{5}}$；
+   - 相频特性：$\\theta(2) = -\\arctan(2)$；
 3. 输出为同频正弦波，幅度乘模长，初相加相位偏移：
-   $$y_{ss}(t) = \frac{1}{\\sqrt{5}}\\sin(2t - \x07rctan 2)$$
-选 **A**。`},{id:"ss-c3-12",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"理想带通滤波器滤波输出",type:"single",difficulty:3,tags:["2021年837真题","带通滤波","频率选择"],source:"广东工业大学2021年837全国统考真题第7题",stem:"某理想带通滤波器的通带频率范围为 $2 \\le |\\omega| \\le 7	ext{ rad/s}$，在此区间内增益为 1，其余频率增益为 0。若输入信号为 $f(t) = 2 + 3\\cos(3t) - 5\\sin(6t - 30^\\circ) + 4\\sin(13t - 20^\\circ)$，则滤波器的稳态输出响应 $y(t)$ 为：",options:[{key:"A",text:"$3\\cos(3t) - 5\\sin(6t - 30^\\circ)$"},{key:"B",text:"$2 + 3\\cos(3t) - 5\\sin(6t - 30^\\circ)$"},{key:"C",text:"$4\\sin(13t - 20^\\circ)$"},{key:"D",text:"0"}],answer:"A",analysis:`【核心考点】：频带选择滤波器的各频率分量判别。
+   $$y_{ss}(t) = \\frac{1}{\\sqrt{5}}\\sin(2t - \\arctan 2)$$
+选 **A**。`},{id:"ss-c3-12",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"理想带通滤波器滤波输出",type:"single",difficulty:3,tags:["2021年837真题","带通滤波","频率选择"],source:"广东工业大学2021年837全国统考真题第7题",stem:"某理想带通滤波器的通带频率范围为 $2 \\le |\\omega| \\le 7\\text{ rad/s}$，在此区间内增益为 1，其余频率增益为 0。若输入信号为 $f(t) = 2 + 3\\cos(3t) - 5\\sin(6t - 30^\\circ) + 4\\sin(13t - 20^\\circ)$，则滤波器的稳态输出响应 $y(t)$ 为：",options:[{key:"A",text:"$3\\cos(3t) - 5\\sin(6t - 30^\\circ)$"},{key:"B",text:"$2 + 3\\cos(3t) - 5\\sin(6t - 30^\\circ)$"},{key:"C",text:"$4\\sin(13t - 20^\\circ)$"},{key:"D",text:"0"}],answer:"A",analysis:`【核心考点】：频带选择滤波器的各频率分量判别。
 
 1. 逐个分析输入信号各分量的角频率：
-   - 直流分量：$2$，对应频率 $\\omega = 0 
-otin [2, 7]$，被完全滤除（增益为 0）；
+   - 直流分量：$2$，对应频率 $\\omega = 0 \\notin [2, 7]$，被完全滤除（增益为 0）；
    - 第二项：$3\\cos(3t)$，对应频率 $\\omega = 3 \\in [2, 7]$，落在通带内，无衰减通过；
    - 第三项：$-5\\sin(6t - 30^\\circ)$，对应频率 $\\omega = 6 \\in [2, 7]$，落在通带内，无衰减通过；
-   - 第四项：$4\\sin(13t - 20^\\circ)$，对应频率 $\\omega = 13 
-otin [2, 7]$，被完全滤除（增益为 0）；
+   - 第四项：$4\\sin(13t - 20^\\circ)$，对应频率 $\\omega = 13 \\notin [2, 7]$，被完全滤除（增益为 0）；
 2. 线性叠加通带内分量：
    $$y(t) = 3\\cos(3t) - 5\\sin(6t - 30^\\circ)$$
-选 **A**。`},{id:"ss-c3-13",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"频域模长逆变换",type:"single",difficulty:3,tags:["2021年837真题","对偶性质","二阶导数"],source:"广东工业大学2021年837全国统考真题第6题",stem:"计算频谱函数 $F(\\omega) = -\\pi |\\omega|$ 的傅里叶逆变换 $f(t)$ 为：",options:[{key:"A",text:"$\frac{1}{t^2}$"},{key:"B",text:"$-\frac{1}{t^2}$"},{key:"C",text:"$\frac{1}{t}$"},{key:"D",text:"$\frac{2}{t^2}$"}],answer:"A",analysis:`【核心考点】：傅里叶变换的频域微分与时域对偶性质。
+选 **A**。`},{id:"ss-c3-13",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"频域模长逆变换",type:"single",difficulty:3,tags:["2021年837真题","对偶性质","二阶导数"],source:"广东工业大学2021年837全国统考真题第6题",stem:"计算频谱函数 $F(\\omega) = -\\pi |\\omega|$ 的傅里叶逆变换 $f(t)$ 为：",options:[{key:"A",text:"$\\frac{1}{t^2}$"},{key:"B",text:"$-\\frac{1}{t^2}$"},{key:"C",text:"$\\frac{1}{t}$"},{key:"D",text:"$\\frac{2}{t^2}$"}],answer:"A",analysis:`【核心考点】：傅里叶变换的频域微分与时域对偶性质。
 
-1. 已知基础对：$t 	ext{sgn}(t) = |t|$，其傅里叶变换为：
-   $$|t| \\stackrel{\\mathcal{F}}{\\longleftrightarrow} -\frac{2}{\\omega^2}$$
+1. 已知基础对：$t \\text{sgn}(t) = |t|$，其傅里叶变换为：
+   $$|t| \\stackrel{\\mathcal{F}}{\\longleftrightarrow} -\\frac{2}{\\omega^2}$$
 2. 根据对偶性：若 $x(t) \\leftrightarrow X(\\omega)$，则 $X(t) \\leftrightarrow 2\\pi x(-\\omega)$：
-   $$-\frac{2}{t^2} \\stackrel{\\mathcal{F}}{\\longleftrightarrow} 2\\pi |-\\omega| = 2\\pi |\\omega|$$
+   $$-\\frac{2}{t^2} \\stackrel{\\mathcal{F}}{\\longleftrightarrow} 2\\pi |-\\omega| = 2\\pi |\\omega|$$
 3. 两边同除以 $-2$：
-   $$\frac{1}{t^2} \\stackrel{\\mathcal{F}}{\\longleftrightarrow} -\\pi |\\omega|$$
-故频谱 $F(\\omega) = -\\pi |\\omega|$ 对应的时域信号为 $\frac{1}{t^2}$。选 **A**。`},{id:"ss-c3-14",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"时频测不准原理",type:"single",difficulty:1,tags:["2024年809真题","时宽频宽","测不准原理"],source:"广东工业大学2024年809全国统考真题第6题",stem:"根据傅里叶变换的尺度变换性质，若一个脉冲信号的时域持续时间（脉冲宽度）越大，则其频带宽度将：",options:[{key:"A",text:"越小（反比压缩）"},{key:"B",text:"越大（正比扩展）"},{key:"C",text:"保持不变"},{key:"D",text:"与脉冲宽度呈平方正比"}],answer:"A",analysis:`【核心考点】：时频测不准原理（Time-Bandwidth Product）。
+   $$\\frac{1}{t^2} \\stackrel{\\mathcal{F}}{\\longleftrightarrow} -\\pi |\\omega|$$
+故频谱 $F(\\omega) = -\\pi |\\omega|$ 对应的时域信号为 $\\frac{1}{t^2}$。选 **A**。`},{id:"ss-c3-14",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"时频测不准原理",type:"single",difficulty:1,tags:["2024年809真题","时宽频宽","测不准原理"],source:"广东工业大学2024年809全国统考真题第6题",stem:"根据傅里叶变换的尺度变换性质，若一个脉冲信号的时域持续时间（脉冲宽度）越大，则其频带宽度将：",options:[{key:"A",text:"越小（反比压缩）"},{key:"B",text:"越大（正比扩展）"},{key:"C",text:"保持不变"},{key:"D",text:"与脉冲宽度呈平方正比"}],answer:"A",analysis:`【核心考点】：时频测不准原理（Time-Bandwidth Product）。
 
 1. 傅里叶变换尺度变换性质公式：
-   $$f(at) \\stackrel{\\mathcal{F}}{\\longleftrightarrow} \frac{1}{|a|} F\\left(\frac{\\omega}{a}\right)$$
+   $$f(at) \\stackrel{\\mathcal{F}}{\\longleftrightarrow} \\frac{1}{|a|} F\\left(\\frac{\\omega}{a}\\right)$$
 2. 当时域波形在时间轴上展宽时（$|a| < 1$），频域自变量将被压缩除以 $a$，频带变窄；
 3. 时域脉冲持续有效宽度 $\\Delta t$ 与频域有效带宽 $\\Delta \\omega$ 满足乘积下界约束：
-   $$\\Delta t \\cdot \\Delta \\omega \\ge 	ext{Const}$$
+   $$\\Delta t \\cdot \\Delta \\omega \\ge \\text{Const}$$
 4. 因此脉冲宽度越大，频带宽度必定越小。
-选 **A**。`},{id:"ss-c3-15",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"奇谐函数傅氏级数性质",type:"single",difficulty:2,tags:["经典真题","奇谐函数","半波对称"],source:"广东工业大学837/809历年期末及考研真题",stem:"周期为 $T$ 的连续信号满足半波对称关系 $f(t) = -f(t \\pm \frac{T}{2})$（奇谐函数），则其傅里叶级数展开式中：",options:[{key:"A",text:"只包含奇次谐波分量（$n = 1, 3, 5, \\dots$），直流与偶次谐波为 0"},{key:"B",text:"只包含偶次谐波分量（$n = 2, 4, 6, \\dots$）"},{key:"C",text:"只包含正弦项，余弦项全部为 0"},{key:"D",text:"所有谐波分量系数均不为 0"}],answer:"A",analysis:`【核心考点】：半波对称波形（奇谐函数）的频域级数特征。
+选 **A**。`},{id:"ss-c3-15",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"奇谐函数傅氏级数性质",type:"single",difficulty:2,tags:["经典真题","奇谐函数","半波对称"],source:"广东工业大学837/809历年期末及考研真题",stem:"周期为 $T$ 的连续信号满足半波对称关系 $f(t) = -f(t \\pm \\frac{T}{2})$（奇谐函数），则其傅里叶级数展开式中：",options:[{key:"A",text:"只包含奇次谐波分量（$n = 1, 3, 5, \\dots$），直流与偶次谐波为 0"},{key:"B",text:"只包含偶次谐波分量（$n = 2, 4, 6, \\dots$）"},{key:"C",text:"只包含正弦项，余弦项全部为 0"},{key:"D",text:"所有谐波分量系数均不为 0"}],answer:"A",analysis:`【核心考点】：半波对称波形（奇谐函数）的频域级数特征。
 
-1. 半波奇对称数学定义：$f(t) = -f(t - \frac{T}{2})$；
+1. 半波奇对称数学定义：$f(t) = -f(t - \\frac{T}{2})$；
 2. 计算其指数形式傅里叶级数系数 $F_n$：
-   $$F_n = \frac{1}{T}\\int_0^T f(t)e^{-jn\\omega_0 t}dt = \frac{1}{T}\\left[ \\int_0^{T/2} f(t)e^{-jn\\omega_0 t}dt + \\int_{T/2}^T f(t)e^{-jn\\omega_0 t}dt \right]$$
-3. 对后半周做换元 $	au = t - \frac{T}{2}$：
-   $$F_n = \frac{1}{T}\\int_0^{T/2} f(t)e^{-jn\\omega_0 t}[1 - e^{-jn\\pi}]dt = \frac{1 - (-1)^n}{T}\\int_0^{T/2} f(t)e^{-jn\\omega_0 t}dt$$
+   $$F_n = \\frac{1}{T}\\int_0^T f(t)e^{-jn\\omega_0 t}dt = \\frac{1}{T}\\left[ \\int_0^{T/2} f(t)e^{-jn\\omega_0 t}dt + \\int_{T/2}^T f(t)e^{-jn\\omega_0 t}dt \\right]$$
+3. 对后半周做换元 $\\tau = t - \\frac{T}{2}$：
+   $$F_n = \\frac{1}{T}\\int_0^{T/2} f(t)e^{-jn\\omega_0 t}[1 - e^{-jn\\pi}]dt = \\frac{1 - (-1)^n}{T}\\int_0^{T/2} f(t)e^{-jn\\omega_0 t}dt$$
 4. 显然：
    - 当 $n$ 为偶数时（包括 $n = 0$ 直流项），$1 - (-1)^n = 0$，系数恒为 0；
    - 当 $n$ 为奇数时，$1 - (-1)^n = 2$；
-故奇谐函数**只含奇次谐波**。选 **A**。`},{id:"ss-c3-16",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"帕塞瓦尔能量守恒定理",type:"single",difficulty:2,tags:["核心定理","能量守恒","帕塞瓦尔"],source:"广东工业大学837核心考点专题",stem:"连续能量信号 $f(t)$ 的傅里叶变换为 $F(j\\omega)$，根据帕塞瓦尔定理（Parseval's Theorem），时域总能量与频域能量谱密度的定量关系为：",options:[{key:"A",text:"$\\int_{-\\infty}^\\infty |f(t)|^2 dt = \frac{1}{2\\pi}\\int_{-\\infty}^\\infty |F(j\\omega)|^2 d\\omega$"},{key:"B",text:"$\\int_{-\\infty}^\\infty |f(t)|^2 dt = \\int_{-\\infty}^\\infty |F(j\\omega)|^2 d\\omega$"},{key:"C",text:"$\\int_{-\\infty}^\\infty |f(t)|^2 dt = 2\\pi\\int_{-\\infty}^\\infty |F(j\\omega)|^2 d\\omega$"},{key:"D",text:"$\\int_{-\\infty}^\\infty |f(t)|^2 dt = \frac{1}{\\pi}\\int_{-\\infty}^\\infty |F(j\\omega)|^2 d\\omega$"}],answer:"A",analysis:`【核心考点】：帕塞瓦尔能量守恒定理标准数学公式。
+故奇谐函数**只含奇次谐波**。选 **A**。`},{id:"ss-c3-16",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"帕塞瓦尔能量守恒定理",type:"single",difficulty:2,tags:["核心定理","能量守恒","帕塞瓦尔"],source:"广东工业大学837核心考点专题",stem:"连续能量信号 $f(t)$ 的傅里叶变换为 $F(j\\omega)$，根据帕塞瓦尔定理（Parseval's Theorem），时域总能量与频域能量谱密度的定量关系为：",options:[{key:"A",text:"$\\int_{-\\infty}^\\infty |f(t)|^2 dt = \\frac{1}{2\\pi}\\int_{-\\infty}^\\infty |F(j\\omega)|^2 d\\omega$"},{key:"B",text:"$\\int_{-\\infty}^\\infty |f(t)|^2 dt = \\int_{-\\infty}^\\infty |F(j\\omega)|^2 d\\omega$"},{key:"C",text:"$\\int_{-\\infty}^\\infty |f(t)|^2 dt = 2\\pi\\int_{-\\infty}^\\infty |F(j\\omega)|^2 d\\omega$"},{key:"D",text:"$\\int_{-\\infty}^\\infty |f(t)|^2 dt = \\frac{1}{\\pi}\\int_{-\\infty}^\\infty |F(j\\omega)|^2 d\\omega$"}],answer:"A",analysis:`【核心考点】：帕塞瓦尔能量守恒定理标准数学公式。
 
 1. 物理本质：信号在时域的总能量与在频域全频带范围积分的总能量严格守恒；
 2. 标准公式：
-   $$E = \\int_{-\\infty}^{+\\infty} |f(t)|^2 dt = \frac{1}{2\\pi}\\int_{-\\infty}^{+\\infty} |F(j\\omega)|^2 d\\omega = \\int_{-\\infty}^{+\\infty} |F(j 2\\pi f)|^2 df$$
-   注意当对角频率 $\\omega$ 积分时，公式前必须带系数 $\frac{1}{2\\pi}$。
+   $$E = \\int_{-\\infty}^{+\\infty} |f(t)|^2 dt = \\frac{1}{2\\pi}\\int_{-\\infty}^{+\\infty} |F(j\\omega)|^2 d\\omega = \\int_{-\\infty}^{+\\infty} |F(j 2\\pi f)|^2 df$$
+   注意当对角频率 $\\omega$ 积分时，公式前必须带系数 $\\frac{1}{2\\pi}$。
 选 **A**。`},{id:"ss-c3-17",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"时域正余弦调幅频移",type:"single",difficulty:2,tags:["通信原理","正弦调制","频谱搬移"],source:"广东工业大学837历年真题",stem:"基带信号 $f(t)$ 的最高截止角频率为 $\\omega_m$。经载波调制后得到信号 $y(t) = f(t)\\cos(\\omega_c t)$（其中 $\\omega_c \\gg \\omega_m$），则已调信号 $y(t)$ 的频谱范围为：",options:[{key:"A",text:"$[\\omega_c - \\omega_m, \\, \\omega_c + \\omega_m]$ 与 $[-\\omega_c - \\omega_m, \\, -\\omega_c + \\omega_m]$"},{key:"B",text:"$[-\\omega_m, \\, \\omega_m]$"},{key:"C",text:"$[0, \\, \\omega_c + \\omega_m]$"},{key:"D",text:"$[2\\omega_c - \\omega_m, \\, 2\\omega_c + \\omega_m]$"}],answer:"A",analysis:`【核心考点】：频移特性与正弦调幅频谱搬移。
 
 1. 傅里叶变换的频移定理：
    $$f(t)e^{\\pm j\\omega_c t} \\stackrel{\\mathcal{F}}{\\longleftrightarrow} F(j(\\omega \\mp \\omega_c))$$
 2. 利用欧拉公式展开载波：
-   $$y(t) = f(t) \\left[ \frac{e^{j\\omega_c t} + e^{-j\\omega_c t}}{2} \right] = \frac{1}{2}f(t)e^{j\\omega_c t} + \frac{1}{2}f(t)e^{-j\\omega_c t}$$
+   $$y(t) = f(t) \\left[ \\frac{e^{j\\omega_c t} + e^{-j\\omega_c t}}{2} \\right] = \\frac{1}{2}f(t)e^{j\\omega_c t} + \\frac{1}{2}f(t)e^{-j\\omega_c t}$$
 3. 对应的频谱为：
-   $$Y(j\\omega) = \frac{1}{2}F(j(\\omega - \\omega_c)) + \frac{1}{2}F(j(\\omega + \\omega_c))$$
+   $$Y(j\\omega) = \\frac{1}{2}F(j(\\omega - \\omega_c)) + \\frac{1}{2}F(j(\\omega + \\omega_c))$$
 4. 原信号频谱集中在 $[-\\omega_m, \\omega_m]$，调制后被分别搬移至正负载频 $\\pm \\omega_c$ 处，正频带范围为 $[\\omega_c - \\omega_m, \\omega_c + \\omega_m]$，带宽加倍为 $2\\omega_m$。
-选 **A**。`},{id:"ss-c3-18",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"频域微分性质计算",type:"single",difficulty:3,tags:["核心性质","频域微分","衰减斜坡"],source:"广东工业大学837核心考点",stem:"信号 $f(t) = t e^{-a t}\varepsilon(t)\\, (a > 0)$ 的傅里叶变换 $F(j\\omega)$ 为：",options:[{key:"A",text:"$\frac{1}{(a + j\\omega)^2}$"},{key:"B",text:"$\frac{j\\omega}{(a + j\\omega)^2}$"},{key:"C",text:"$\frac{1}{a^2 + \\omega^2}$"},{key:"D",text:"$\frac{a}{(a + j\\omega)^2}$"}],answer:"A",analysis:`【核心考点】：时域乘以自变量 $t$ 对应的频域微分性质。
+选 **A**。`},{id:"ss-c3-18",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"频域微分性质计算",type:"single",difficulty:3,tags:["核心性质","频域微分","衰减斜坡"],source:"广东工业大学837核心考点",stem:"信号 $f(t) = t e^{-a t}\\varepsilon(t)\\, (a > 0)$ 的傅里叶变换 $F(j\\omega)$ 为：",options:[{key:"A",text:"$\\frac{1}{(a + j\\omega)^2}$"},{key:"B",text:"$\\frac{j\\omega}{(a + j\\omega)^2}$"},{key:"C",text:"$\\frac{1}{a^2 + \\omega^2}$"},{key:"D",text:"$\\frac{a}{(a + j\\omega)^2}$"}],answer:"A",analysis:`【核心考点】：时域乘以自变量 $t$ 对应的频域微分性质。
 
 1. 频域微分性质公式：
-   $$t f(t) \\stackrel{\\mathcal{F}}{\\longleftrightarrow} j \frac{d}{d\\omega} F(j\\omega)$$
+   $$t f(t) \\stackrel{\\mathcal{F}}{\\longleftrightarrow} j \\frac{d}{d\\omega} F(j\\omega)$$
 2. 基础单边指数变换对：
-   $$e^{-a t}\varepsilon(t) \\stackrel{\\mathcal{F}}{\\longleftrightarrow} \frac{1}{a + j\\omega}$$
+   $$e^{-a t}\\varepsilon(t) \\stackrel{\\mathcal{F}}{\\longleftrightarrow} \\frac{1}{a + j\\omega}$$
 3. 对频域表达式关于 $\\omega$ 求导：
-   $$\frac{d}{d\\omega}\\left[ \frac{1}{a + j\\omega} \right] = -\frac{j}{(a + j\\omega)^2}$$
+   $$\\frac{d}{d\\omega}\\left[ \\frac{1}{a + j\\omega} \\right] = -\\frac{j}{(a + j\\omega)^2}$$
 4. 代入公式乘以虚数单位 $j$：
-   $$j \\left( -\frac{j}{(a + j\\omega)^2} \right) = -j^2 \frac{1}{(a + j\\omega)^2} = \frac{1}{(a + j\\omega)^2}$$
+   $$j \\left( -\\frac{j}{(a + j\\omega)^2} \\right) = -j^2 \\frac{1}{(a + j\\omega)^2} = \\frac{1}{(a + j\\omega)^2}$$
 故选 **A**。`},{id:"ss-c3-obh-01",subject:"广工837/809-信号与系统",chapter:"第三章：频域分析与傅里叶变换",section:"周期对称方波傅氏级数系数",type:"single",difficulty:2,tags:["奥本海姆经典","傅里叶级数","指数形式"],source:"奥本海姆《信号与系统》(第2版)课后习题3.22",stem:"周期为 $T$、基波角频率 $\\omega_0 = \\frac{2\\pi}{T}$ 的周期矩形脉冲信号，在单个周期内定义为：当 $|t| \\le T_1$（其中 $T_1 < \\frac{T}{2}$）时 $f(t) = 1$，其余时间为 0。则其指数形式傅里叶级数系数 $a_k$ 为：",options:[{key:"A",text:"$\\frac{\\sin(k\\omega_0 T_1)}{k\\pi}$（当 $k \\ne 0$ 时）"},{key:"B",text:"$\\frac{\\cos(k\\omega_0 T_1)}{k\\pi}$"},{key:"C",text:"$\\frac{2\\sin(k\\omega_0 T_1)}{T}$"},{key:"D",text:"$\\frac{\\sin(k\\pi)}{k\\omega_0}$"}],answer:"A",analysis:`【核心考点】：周期矩形脉冲的复指数傅氏级数系数推导。
 
 1. 指数傅氏级数系数定义公式：
@@ -667,98 +664,98 @@ otin [2, 7]$，被完全滤除（增益为 0）；
    - 当 $\\omega < 0$ 时：$H(j\\omega) = +j = e^{+j \\frac{\\pi}{2}}$（产生 $+90^\\circ$ 相移）；
    - 幅度响应 $|H(j\\omega)| = 1$ 保持全频带全通。
 4. 希尔伯特变换是构造解析信号（Analytic Signal）和单边带调制（SSB）的核心理论基础。
-选 **A**。`},{id:"ss-c4-01",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"假分式部分分式展开",type:"single",difficulty:3,tags:["经典题型","拉氏反变换","假分式"],source:"广东工业大学837核心考点专题",stem:"计算假分式象函数 $F(s) = \frac{s^2 + 4s + 5}{s^2 + 3s + 2}$（收敛域 $	ext{Re}(s) > -1$）的拉普拉斯逆变换 $f(t)$：",options:[{key:"A",text:"$\\delta(t) + (2e^{-t} - e^{-2t})\varepsilon(t)$"},{key:"B",text:"$\\delta(t) + (e^{-t} - 2e^{-2t})\varepsilon(t)$"},{key:"C",text:"$(2e^{-t} - e^{-2t})\varepsilon(t)$"},{key:"D",text:"$\\delta(t) + (2e^{-t} + e^{-2t})\varepsilon(t)$"}],answer:"A",analysis:`【核心考点】：分子与分母同阶的假分式部分分式展开法。
+选 **A**。`},{id:"ss-c4-01",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"假分式部分分式展开",type:"single",difficulty:3,tags:["经典题型","拉氏反变换","假分式"],source:"广东工业大学837核心考点专题",stem:"计算假分式象函数 $F(s) = \\frac{s^2 + 4s + 5}{s^2 + 3s + 2}$（收敛域 $\\text{Re}(s) > -1$）的拉普拉斯逆变换 $f(t)$：",options:[{key:"A",text:"$\\delta(t) + (2e^{-t} - e^{-2t})\\varepsilon(t)$"},{key:"B",text:"$\\delta(t) + (e^{-t} - 2e^{-2t})\\varepsilon(t)$"},{key:"C",text:"$(2e^{-t} - e^{-2t})\\varepsilon(t)$"},{key:"D",text:"$\\delta(t) + (2e^{-t} + e^{-2t})\\varepsilon(t)$"}],answer:"A",analysis:`【核心考点】：分子与分母同阶的假分式部分分式展开法。
 
 1. **分离多项式多项式整式**：
    分子除以分母分离商数 1：
-   $$F(s) = \frac{(s^2 + 3s + 2) + (s + 3)}{s^2 + 3s + 2} = 1 + \frac{s + 3}{(s + 1)(s + 2)}$$
+   $$F(s) = \\frac{(s^2 + 3s + 2) + (s + 3)}{s^2 + 3s + 2} = 1 + \\frac{s + 3}{(s + 1)(s + 2)}$$
 2. **真分式留数法展开**：
-   设 $\frac{s + 3}{(s + 1)(s + 2)} = \frac{A}{s + 1} + \frac{B}{s + 2}$：
-   - $A = \\left[ \frac{s + 3}{s + 2} \right]_{s = -1} = \frac{-1 + 3}{-1 + 2} = 2$；
-   - $B = \\left[ \frac{s + 3}{s + 1} \right]_{s = -2} = \frac{-2 + 3}{-2 + 1} = -1$；
+   设 $\\frac{s + 3}{(s + 1)(s + 2)} = \\frac{A}{s + 1} + \\frac{B}{s + 2}$：
+   - $A = \\left[ \\frac{s + 3}{s + 2} \\right]_{s = -1} = \\frac{-1 + 3}{-1 + 2} = 2$；
+   - $B = \\left[ \\frac{s + 3}{s + 1} \\right]_{s = -2} = \\frac{-2 + 3}{-2 + 1} = -1$；
    因此：
-   $$F(s) = 1 + \frac{2}{s + 1} - \frac{1}{s + 2}$$
+   $$F(s) = 1 + \\frac{2}{s + 1} - \\frac{1}{s + 2}$$
 3. **查常用拉普拉斯逆变换对**（收敛域为最右极点右侧因果信号）：
    - $1 \\stackrel{\\mathcal{L}^{-1}}{\\longleftrightarrow} \\delta(t)$；
-   - $\frac{1}{s + 1} \\stackrel{\\mathcal{L}^{-1}}{\\longleftrightarrow} e^{-t}\varepsilon(t)$；
-   - $\frac{1}{s + 2} \\stackrel{\\mathcal{L}^{-1}}{\\longleftrightarrow} e^{-2t}\varepsilon(t)$；
+   - $\\frac{1}{s + 1} \\stackrel{\\mathcal{L}^{-1}}{\\longleftrightarrow} e^{-t}\\varepsilon(t)$；
+   - $\\frac{1}{s + 2} \\stackrel{\\mathcal{L}^{-1}}{\\longleftrightarrow} e^{-2t}\\varepsilon(t)$；
 4. 综合得到：
-   $$f(t) = \\delta(t) + (2e^{-t} - e^{-2t})\varepsilon(t)$$
-选 **A**。`},{id:"ss-c4-02",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"连续全通系统判别",type:"single",difficulty:2,tags:["全通系统","幅频特性","零极点对称"],source:"广东工业大学837经典考题",stem:"某稳定连续因果系统的系统函数为 $H(s) = \frac{s - 2}{s + 2}$，则该系统属于：",options:[{key:"A",text:"全通系统（All-pass System）"},{key:"B",text:"低通系统"},{key:"C",text:"高通系统"},{key:"D",text:"带阻系统"}],answer:"A",analysis:`【核心考点】：一阶连续全通滤波器的零极点镜像对称性与幅频特性。
+   $$f(t) = \\delta(t) + (2e^{-t} - e^{-2t})\\varepsilon(t)$$
+选 **A**。`},{id:"ss-c4-02",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"连续全通系统判别",type:"single",difficulty:2,tags:["全通系统","幅频特性","零极点对称"],source:"广东工业大学837经典考题",stem:"某稳定连续因果系统的系统函数为 $H(s) = \\frac{s - 2}{s + 2}$，则该系统属于：",options:[{key:"A",text:"全通系统（All-pass System）"},{key:"B",text:"低通系统"},{key:"C",text:"高通系统"},{key:"D",text:"带阻系统"}],answer:"A",analysis:`【核心考点】：一阶连续全通滤波器的零极点镜像对称性与幅频特性。
 
 1. **零极点分布**：
    - 极点：$s_p = -2$（位于左半平面，系统因果稳定）；
    - 零点：$s_z = +2$（位于右半平面）；
    - 零点与极点关于虚轴呈镜像对称分布：$s_z = -s_p^*$。
 2. **频响幅值计算**：令 $s = j\\omega$：
-   $$|H(j\\omega)| = \\left| \frac{j\\omega - 2}{j\\omega + 2} \right| = \frac{\\sqrt{\\omega^2 + (-2)^2}}{\\sqrt{\\omega^2 + 2^2}} = \frac{\\sqrt{\\omega^2 + 4}}{\\sqrt{\\omega^2 + 4}} = 1$$
+   $$|H(j\\omega)| = \\left| \\frac{j\\omega - 2}{j\\omega + 2} \\right| = \\frac{\\sqrt{\\omega^2 + (-2)^2}}{\\sqrt{\\omega^2 + 2^2}} = \\frac{\\sqrt{\\omega^2 + 4}}{\\sqrt{\\omega^2 + 4}} = 1$$
 3. 在全部频率 $-\\infty < \\omega < +\\infty$ 上，幅频增益恒等于常数 1，仅对相位产生色散滞后；
 4. 因此该系统为标准的**全通系统**。
-选 **A**。`},{id:"ss-c4-03",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"共轭复根配方法逆变换",type:"single",difficulty:3,tags:["拉氏反变换","配方法","阻尼振荡"],source:"广东工业大学837/809核心考点",stem:"已知象函数 $F(s) = \frac{s + 1}{s^2 + 2s + 10}$（收敛域 $	ext{Re}(s) > -1$），其对应的时域原函数 $f(t)$ 为：",options:[{key:"A",text:"$e^{-t}\\cos(3t)\varepsilon(t)$"},{key:"B",text:"$e^{-t}\\sin(3t)\varepsilon(t)$"},{key:"C",text:"$\\cos(3t)\varepsilon(t)$"},{key:"D",text:"$e^{-2t}\\cos(3t)\varepsilon(t)$"}],answer:"A",analysis:`【核心考点】：分母含共轭复极点的拉普拉斯配方逆变换。
+选 **A**。`},{id:"ss-c4-03",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"共轭复根配方法逆变换",type:"single",difficulty:3,tags:["拉氏反变换","配方法","阻尼振荡"],source:"广东工业大学837/809核心考点",stem:"已知象函数 $F(s) = \\frac{s + 1}{s^2 + 2s + 10}$（收敛域 $\\text{Re}(s) > -1$），其对应的时域原函数 $f(t)$ 为：",options:[{key:"A",text:"$e^{-t}\\cos(3t)\\varepsilon(t)$"},{key:"B",text:"$e^{-t}\\sin(3t)\\varepsilon(t)$"},{key:"C",text:"$\\cos(3t)\\varepsilon(t)$"},{key:"D",text:"$e^{-2t}\\cos(3t)\\varepsilon(t)$"}],answer:"A",analysis:`【核心考点】：分母含共轭复极点的拉普拉斯配方逆变换。
 
 1. **分母配平方**：
    $$s^2 + 2s + 10 = (s + 1)^2 + 9 = (s + 1)^2 + 3^2$$
 2. **分子配凑对应项**：
    分子本身恰好为 $s + 1$：
-   $$F(s) = \frac{s + 1}{(s + 1)^2 + 3^2}$$
+   $$F(s) = \\frac{s + 1}{(s + 1)^2 + 3^2}$$
 3. **查经典衰减余弦变换对**：
-   $$e^{-a t}\\cos(\\omega_0 t)\varepsilon(t) \\stackrel{\\mathcal{L}}{\\longleftrightarrow} \frac{s + a}{(s + a)^2 + \\omega_0^2}$$
+   $$e^{-a t}\\cos(\\omega_0 t)\\varepsilon(t) \\stackrel{\\mathcal{L}}{\\longleftrightarrow} \\frac{s + a}{(s + a)^2 + \\omega_0^2}$$
 4. 对比参数可知：$a = 1, \\, \\omega_0 = 3$：
-   $$f(t) = e^{-t}\\cos(3t)\varepsilon(t)$$
-选 **A**。`},{id:"ss-c4-04",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"拉氏变换初值定理与终值定理",type:"single",difficulty:2,tags:["初值定理","终值定理","极点判定"],source:"广东工业大学837/809经典题型",stem:"已知象函数 $F(s) = \frac{2s + 3}{s^2 + 5s + 6}$（$	ext{Re}(s) > -2$），则其时域初值 $f(0_+)$ 与终值 $f(\\infty)$ 分别为：",options:[{key:"A",text:"$f(0_+) = 2, \\, f(\\infty) = 0$"},{key:"B",text:"$f(0_+) = 0, \\, f(\\infty) = 2$"},{key:"C",text:"$f(0_+) = 2, \\, f(\\infty) = 0.5$"},{key:"D",text:"$f(0_+) = 3, \\, f(\\infty) = 0$"}],answer:"A",analysis:`【核心考点】：单边拉普拉斯变换的初值定理与终值定理。
+   $$f(t) = e^{-t}\\cos(3t)\\varepsilon(t)$$
+选 **A**。`},{id:"ss-c4-04",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"拉氏变换初值定理与终值定理",type:"single",difficulty:2,tags:["初值定理","终值定理","极点判定"],source:"广东工业大学837/809经典题型",stem:"已知象函数 $F(s) = \\frac{2s + 3}{s^2 + 5s + 6}$（$\\text{Re}(s) > -2$），则其时域初值 $f(0_+)$ 与终值 $f(\\infty)$ 分别为：",options:[{key:"A",text:"$f(0_+) = 2, \\, f(\\infty) = 0$"},{key:"B",text:"$f(0_+) = 0, \\, f(\\infty) = 2$"},{key:"C",text:"$f(0_+) = 2, \\, f(\\infty) = 0.5$"},{key:"D",text:"$f(0_+) = 3, \\, f(\\infty) = 0$"}],answer:"A",analysis:`【核心考点】：单边拉普拉斯变换的初值定理与终值定理。
 
 1. **初值定理计算**：
-   $$f(0_+) = \\lim_{s 	o \\infty} s F(s) = \\lim_{s 	o \\infty} \frac{s(2s + 3)}{s^2 + 5s + 6} = \\lim_{s 	o \\infty} \frac{2s^2 + 3s}{s^2 + 5s + 6} = 2$$
+   $$f(0_+) = \\lim_{s \\to \\infty} s F(s) = \\lim_{s \\to \\infty} \\frac{s(2s + 3)}{s^2 + 5s + 6} = \\lim_{s \\to \\infty} \\frac{2s^2 + 3s}{s^2 + 5s + 6} = 2$$
 2. **终值定理计算**：
    - 检验极点：分母 $s^2 + 5s + 6 = (s + 2)(s + 3) = 0 \\implies s_1 = -2, s_2 = -3$；
    - 两个极点均严格位于左半开平面，信号时域必渐近收敛，满足终值定理适用条件；
-   $$f(\\infty) = \\lim_{s 	o 0} s F(s) = \\lim_{s 	o 0} \frac{s(2s + 3)}{s^2 + 5s + 6} = \frac{0 	imes 3}{6} = 0$$
-故选 **A**。`},{id:"ss-c4-05",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"因果稳定性收敛域判别",type:"single",difficulty:3,tags:["系统函数","收敛域ROC","因果稳定性"],source:"广东工业大学2021年837真题计算大题考点",stem:"某 LTI 系统的系统函数为 $H(s) = \frac{s + 3}{(s + 1)(s + 2)}$。若已知该系统既是因果系统又是稳定系统，则其拉普拉斯收敛域（ROC）必须是：",options:[{key:"A",text:"$	ext{Re}(s) > -1$"},{key:"B",text:"$-2 < 	ext{Re}(s) < -1$"},{key:"C",text:"$	ext{Re}(s) < -2$"},{key:"D",text:"整个复 $s$ 平面"}],answer:"A",analysis:`【核心考点】：连续系统因果性与 BIBO 稳定性对收敛域 ROC 的双重要求。
+   $$f(\\infty) = \\lim_{s \\to 0} s F(s) = \\lim_{s \\to 0} \\frac{s(2s + 3)}{s^2 + 5s + 6} = \\frac{0 \\times 3}{6} = 0$$
+故选 **A**。`},{id:"ss-c4-05",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"因果稳定性收敛域判别",type:"single",difficulty:3,tags:["系统函数","收敛域ROC","因果稳定性"],source:"广东工业大学2021年837真题计算大题考点",stem:"某 LTI 系统的系统函数为 $H(s) = \\frac{s + 3}{(s + 1)(s + 2)}$。若已知该系统既是因果系统又是稳定系统，则其拉普拉斯收敛域（ROC）必须是：",options:[{key:"A",text:"$\\text{Re}(s) > -1$"},{key:"B",text:"$-2 < \\text{Re}(s) < -1$"},{key:"C",text:"$\\text{Re}(s) < -2$"},{key:"D",text:"整个复 $s$ 平面"}],answer:"A",analysis:`【核心考点】：连续系统因果性与 BIBO 稳定性对收敛域 ROC 的双重要求。
 
 1. **极点位置**：系统极点为 $s_1 = -1$ 和 $s_2 = -2$；
 2. **因果性要求**：因果系统的冲激响应为右边信号，其收敛域必须位于**最右边极点的右侧右半平面**：
-   $$	ext{ROC}: 	ext{Re}(s) > \\max(-1, -2) = -1$$
-3. **稳定性要求**：BIBO 稳定系统的充要条件是冲激响应绝对可积，对应收敛域**必须包含虚轴 $j\\omega$（即包含 $	ext{Re}(s) = 0$）**；
-4. 当 $	ext{ROC}: 	ext{Re}(s) > -1$ 时，原点及虚轴 $	ext{Re}(s) = 0 > -1$ 包含在收敛域内，因此同时满足因果性与稳定性！
-故选 **A**。`},{id:"ss-c4-06",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"时移阶跃拉普拉斯变换",type:"single",difficulty:2,tags:["2022年837真题","拉氏变换","时移性质"],source:"广东工业大学2022年837全国统考真题第9题",stem:"计算时域信号 $f(t) = t \varepsilon(t - 1)$ 的单边拉普拉斯变换 $F(s)$ 为：",options:[{key:"A",text:"$\frac{s + 1}{s^2}e^{-s}$"},{key:"B",text:"$\frac{1}{s^2}e^{-s}$"},{key:"C",text:"$\frac{s - 1}{s^2}e^{-s}$"},{key:"D",text:"$\frac{1}{s}e^{-s}$"}],answer:"A",analysis:`【核心考点】：自变量时移与阶跃函数的拉氏变换处理。
+   $$\\text{ROC}: \\text{Re}(s) > \\max(-1, -2) = -1$$
+3. **稳定性要求**：BIBO 稳定系统的充要条件是冲激响应绝对可积，对应收敛域**必须包含虚轴 $j\\omega$（即包含 $\\text{Re}(s) = 0$）**；
+4. 当 $\\text{ROC}: \\text{Re}(s) > -1$ 时，原点及虚轴 $\\text{Re}(s) = 0 > -1$ 包含在收敛域内，因此同时满足因果性与稳定性！
+故选 **A**。`},{id:"ss-c4-06",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"时移阶跃拉普拉斯变换",type:"single",difficulty:2,tags:["2022年837真题","拉氏变换","时移性质"],source:"广东工业大学2022年837全国统考真题第9题",stem:"计算时域信号 $f(t) = t \\varepsilon(t - 1)$ 的单边拉普拉斯变换 $F(s)$ 为：",options:[{key:"A",text:"$\\frac{s + 1}{s^2}e^{-s}$"},{key:"B",text:"$\\frac{1}{s^2}e^{-s}$"},{key:"C",text:"$\\frac{s - 1}{s^2}e^{-s}$"},{key:"D",text:"$\\frac{1}{s}e^{-s}$"}],answer:"A",analysis:`【核心考点】：自变量时移与阶跃函数的拉氏变换处理。
 
 1. **配凑时移变量 $t - 1$**：
-   $$f(t) = t \varepsilon(t - 1) = (t - 1 + 1)\varepsilon(t - 1) = (t - 1)\varepsilon(t - 1) + \varepsilon(t - 1)$$
+   $$f(t) = t \\varepsilon(t - 1) = (t - 1 + 1)\\varepsilon(t - 1) = (t - 1)\\varepsilon(t - 1) + \\varepsilon(t - 1)$$
 2. **分别查经典变换对并应用时移性质**：
-   - 斜坡项：$t \varepsilon(t) \\leftrightarrow \frac{1}{s^2} \\implies (t - 1)\varepsilon(t - 1) \\leftrightarrow \frac{1}{s^2}e^{-s}$；
-   - 阶跃项：$\varepsilon(t) \\leftrightarrow \frac{1}{s} \\implies \varepsilon(t - 1) \\leftrightarrow \frac{1}{s}e^{-s}$；
+   - 斜坡项：$t \\varepsilon(t) \\leftrightarrow \\frac{1}{s^2} \\implies (t - 1)\\varepsilon(t - 1) \\leftrightarrow \\frac{1}{s^2}e^{-s}$；
+   - 阶跃项：$\\varepsilon(t) \\leftrightarrow \\frac{1}{s} \\implies \\varepsilon(t - 1) \\leftrightarrow \\frac{1}{s}e^{-s}$；
 3. **通分合并**：
-   $$F(s) = \\left( \frac{1}{s^2} + \frac{1}{s} \right) e^{-s} = \frac{s + 1}{s^2}e^{-s}$$
-故选 **A**。`},{id:"ss-c4-07",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"衰减正弦单边拉氏变换",type:"single",difficulty:2,tags:["2024年809真题","拉氏变换","衰减正弦"],source:"广东工业大学2024年809全国统考真题第7题",stem:"信号 $f(t) = e^{-a t}\\sin(\\omega_0 t)\varepsilon(t)$ 的单边拉普拉斯变换 $F(s)$ 及其收敛域为：",options:[{key:"A",text:"$\frac{\\omega_0}{(s + a)^2 + \\omega_0^2}, \\quad 	ext{Re}(s) > -a$"},{key:"B",text:"$\frac{s + a}{(s + a)^2 + \\omega_0^2}, \\quad 	ext{Re}(s) > -a$"},{key:"C",text:"$\frac{\\omega_0}{s^2 + \\omega_0^2}, \\quad 	ext{Re}(s) > 0$"},{key:"D",text:"$\frac{1}{(s + a)^2 + \\omega_0^2}, \\quad 	ext{Re}(s) > a$"}],answer:"A",analysis:`【核心考点】：单边拉普拉斯变换频移定理与正弦变换对。
+   $$F(s) = \\left( \\frac{1}{s^2} + \\frac{1}{s} \\right) e^{-s} = \\frac{s + 1}{s^2}e^{-s}$$
+故选 **A**。`},{id:"ss-c4-07",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"衰减正弦单边拉氏变换",type:"single",difficulty:2,tags:["2024年809真题","拉氏变换","衰减正弦"],source:"广东工业大学2024年809全国统考真题第7题",stem:"信号 $f(t) = e^{-a t}\\sin(\\omega_0 t)\\varepsilon(t)$ 的单边拉普拉斯变换 $F(s)$ 及其收敛域为：",options:[{key:"A",text:"$\\frac{\\omega_0}{(s + a)^2 + \\omega_0^2}, \\quad \\text{Re}(s) > -a$"},{key:"B",text:"$\\frac{s + a}{(s + a)^2 + \\omega_0^2}, \\quad \\text{Re}(s) > -a$"},{key:"C",text:"$\\frac{\\omega_0}{s^2 + \\omega_0^2}, \\quad \\text{Re}(s) > 0$"},{key:"D",text:"$\\frac{1}{(s + a)^2 + \\omega_0^2}, \\quad \\text{Re}(s) > a$"}],answer:"A",analysis:`【核心考点】：单边拉普拉斯变换频移定理与正弦变换对。
 
 1. 基本正弦信号的单边拉普拉斯变换：
-   $$\\sin(\\omega_0 t)\varepsilon(t) \\stackrel{\\mathcal{L}}{\\longleftrightarrow} \frac{\\omega_0}{s^2 + \\omega_0^2}, \\quad 	ext{Re}(s) > 0$$
+   $$\\sin(\\omega_0 t)\\varepsilon(t) \\stackrel{\\mathcal{L}}{\\longleftrightarrow} \\frac{\\omega_0}{s^2 + \\omega_0^2}, \\quad \\text{Re}(s) > 0$$
 2. 根据复频移性质 $e^{-a t} f(t) \\leftrightarrow F(s + a)$：
    将 $s$ 整体替换为 $s + a$：
-   $$F(s) = \frac{\\omega_0}{(s + a)^2 + \\omega_0^2}$$
-3. 收敛域平移：$	ext{Re}(s + a) > 0 \\implies 	ext{Re}(s) > -a$。
-故选 **A**。`},{id:"ss-c4-08",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"初值与终值综合计算",type:"single",difficulty:2,tags:["2024年809真题","初值定理","终值定理"],source:"广东工业大学2024年809全国统考真题第4题",stem:"已知某系统的系统函数为 $H(s) = \frac{10(s + 2)}{s(s + 5)}$，其单位冲激响应 $h(t)$ 的初值 $h(0_+)$ 与终值 $h(\\infty)$ 分别为：",options:[{key:"A",text:"$h(0_+) = 10, \\, h(\\infty) = 4$"},{key:"B",text:"$h(0_+) = 4, \\, h(\\infty) = 10$"},{key:"C",text:"$h(0_+) = 10, \\, h(\\infty) = 0$"},{key:"D",text:"$h(0_+) = 0, \\, h(\\infty) = 4$"}],answer:"A",analysis:`【核心考点】：初值定理与终值定理在系统响应中的标准求解。
+   $$F(s) = \\frac{\\omega_0}{(s + a)^2 + \\omega_0^2}$$
+3. 收敛域平移：$\\text{Re}(s + a) > 0 \\implies \\text{Re}(s) > -a$。
+故选 **A**。`},{id:"ss-c4-08",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"初值与终值综合计算",type:"single",difficulty:2,tags:["2024年809真题","初值定理","终值定理"],source:"广东工业大学2024年809全国统考真题第4题",stem:"已知某系统的系统函数为 $H(s) = \\frac{10(s + 2)}{s(s + 5)}$，其单位冲激响应 $h(t)$ 的初值 $h(0_+)$ 与终值 $h(\\infty)$ 分别为：",options:[{key:"A",text:"$h(0_+) = 10, \\, h(\\infty) = 4$"},{key:"B",text:"$h(0_+) = 4, \\, h(\\infty) = 10$"},{key:"C",text:"$h(0_+) = 10, \\, h(\\infty) = 0$"},{key:"D",text:"$h(0_+) = 0, \\, h(\\infty) = 4$"}],answer:"A",analysis:`【核心考点】：初值定理与终值定理在系统响应中的标准求解。
 
 1. **计算初值 $h(0_+)$**：
-   $$h(0_+) = \\lim_{s 	o \\infty} s H(s) = \\lim_{s 	o \\infty} s \\cdot \frac{10(s + 2)}{s(s + 5)} = \\lim_{s 	o \\infty} \frac{10(s + 2)}{s + 5} = 10$$
+   $$h(0_+) = \\lim_{s \\to \\infty} s H(s) = \\lim_{s \\to \\infty} s \\cdot \\frac{10(s + 2)}{s(s + 5)} = \\lim_{s \\to \\infty} \\frac{10(s + 2)}{s + 5} = 10$$
 2. **计算终值 $h(\\infty)$**：
    - 极点分析：$s(s + 5) = 0 \\implies s_1 = 0, \\, s_2 = -5$；极点除原点单极点外均在左半平面，满足终值定理适用条件；
-   $$h(\\infty) = \\lim_{s 	o 0} s H(s) = \\lim_{s 	o 0} s \\cdot \frac{10(s + 2)}{s(s + 5)} = \\lim_{s 	o 0} \frac{10(s + 2)}{s + 5} = \frac{10 	imes 2}{5} = 4$$
+   $$h(\\infty) = \\lim_{s \\to 0} s H(s) = \\lim_{s \\to 0} s \\cdot \\frac{10(s + 2)}{s(s + 5)} = \\lim_{s \\to 0} \\frac{10(s + 2)}{s + 5} = \\frac{10 \\times 2}{5} = 4$$
 故初值为 10，终值为 4。选 **A**。`},{id:"ss-c4-09",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"稳定性与零极点关系辨析",type:"judgment",difficulty:2,tags:["2024年809真题","稳定性","零极点"],source:"广东工业大学2024年809全国统考真题第10题",stem:"如果一个连续系统是稳定系统，那么它的零点和极点都必须严格位于 $s$ 平面的左半平面。",options:[{key:"A",text:"正确（True）"},{key:"B",text:"错误（False）"}],answer:"B",analysis:`【核心考点】：连续因果系统稳定性的充要条件。
 
-1. 因果连续系统稳定的充分必要条件是：**系统函数 $H(s)$ 的所有极点都必须位于左半开平面**（$	ext{Re}(p_k) < 0$），收敛域包含虚轴；
+1. 因果连续系统稳定的充分必要条件是：**系统函数 $H(s)$ 的所有极点都必须位于左半开平面**（$\\text{Re}(p_k) < 0$），收敛域包含虚轴；
 2. **零点的位置完全不受限制**：零点可以位于左半平面、虚轴，也可以位于右半平面！
-   - 例如全通滤波器 $H(s) = \frac{s - 2}{s + 2}$，其零点为 $s = +2$（位于右半平面），但极点为 $s = -2$（在左半平面），系统完全是 BIBO 稳定的！
+   - 例如全通滤波器 $H(s) = \\frac{s - 2}{s + 2}$，其零点为 $s = +2$（位于右半平面），但极点为 $s = -2$（在左半平面），系统完全是 BIBO 稳定的！
    - 零点在右半平面仅说明该系统是“非最小相位系统”，绝不影响其稳定性。
-故题干观点错误，选 **B**。`},{id:"ss-c4-10",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"时移象函数拉氏逆变换",type:"single",difficulty:3,tags:["2025年809真题","拉氏反变换","时移性质"],source:"广东工业大学2025年809全国统考真题第11题",stem:"求象函数 $F(s) = \frac{e^{-3s}}{s^2 + 3s + 2}$ 的单边拉普拉斯逆变换 $f(t)$：",options:[{key:"A",text:"$[e^{-(t - 3)} - e^{-2(t - 3)}]\varepsilon(t - 3)$"},{key:"B",text:"$(e^{-t} - e^{-2t})\varepsilon(t - 3)$"},{key:"C",text:"$[e^{-(t - 3)} + e^{-2(t - 3)}]\varepsilon(t - 3)$"},{key:"D",text:"$[2e^{-(t - 3)} - e^{-2(t - 3)}]\varepsilon(t)$"}],answer:"A",analysis:`【核心考点】：部分分式展开与时移性质的结合。
+故题干观点错误，选 **B**。`},{id:"ss-c4-10",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"时移象函数拉氏逆变换",type:"single",difficulty:3,tags:["2025年809真题","拉氏反变换","时移性质"],source:"广东工业大学2025年809全国统考真题第11题",stem:"求象函数 $F(s) = \\frac{e^{-3s}}{s^2 + 3s + 2}$ 的单边拉普拉斯逆变换 $f(t)$：",options:[{key:"A",text:"$[e^{-(t - 3)} - e^{-2(t - 3)}]\\varepsilon(t - 3)$"},{key:"B",text:"$(e^{-t} - e^{-2t})\\varepsilon(t - 3)$"},{key:"C",text:"$[e^{-(t - 3)} + e^{-2(t - 3)}]\\varepsilon(t - 3)$"},{key:"D",text:"$[2e^{-(t - 3)} - e^{-2(t - 3)}]\\varepsilon(t)$"}],answer:"A",analysis:`【核心考点】：部分分式展开与时移性质的结合。
 
 1. 先对不含时延因子的母函数展开：
-   $$F_0(s) = \frac{1}{s^2 + 3s + 2} = \frac{1}{(s + 1)(s + 2)} = \frac{1}{s + 1} - \frac{1}{s + 2}$$
+   $$F_0(s) = \\frac{1}{s^2 + 3s + 2} = \\frac{1}{(s + 1)(s + 2)} = \\frac{1}{s + 1} - \\frac{1}{s + 2}$$
 2. 求母函数的时域原函数：
-   $$f_0(t) = (e^{-t} - e^{-2t})\varepsilon(t)$$
+   $$f_0(t) = (e^{-t} - e^{-2t})\\varepsilon(t)$$
 3. 乘以时延因子 $e^{-3s}$ 对应时域整体右移 3 个单位（延时 3）：
-   $$f(t) = f_0(t - 3) = [e^{-(t - 3)} - e^{-2(t - 3)}]\varepsilon(t - 3)$$
-选 **A**。`},{id:"ss-c4-11",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"零输入响应反推系统极点",type:"single",difficulty:2,tags:["2025年809真题","零输入响应","特征极点"],source:"广东工业大学2025年809全国统考真题第12题",stem:"某连续时间系统的零输入响应为 $y_{zi}(t) = (e^{-t} - 2e^{-2t} + e^{-3t})\varepsilon(t)$，则该系统的极点必定包含：",options:[{key:"A",text:"$-1, \\, -2, \\, -3$"},{key:"B",text:"$1, \\, 2, \\, 3$"},{key:"C",text:"$-1, \\, -2$"},{key:"D",text:"$-1, \\, 2, \\, -3$"}],answer:"A",analysis:`【核心考点】：零输入响应的模态形式与系统极点的严格对应。
+   $$f(t) = f_0(t - 3) = [e^{-(t - 3)} - e^{-2(t - 3)}]\\varepsilon(t - 3)$$
+选 **A**。`},{id:"ss-c4-11",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"零输入响应反推系统极点",type:"single",difficulty:2,tags:["2025年809真题","零输入响应","特征极点"],source:"广东工业大学2025年809全国统考真题第12题",stem:"某连续时间系统的零输入响应为 $y_{zi}(t) = (e^{-t} - 2e^{-2t} + e^{-3t})\\varepsilon(t)$，则该系统的极点必定包含：",options:[{key:"A",text:"$-1, \\, -2, \\, -3$"},{key:"B",text:"$1, \\, 2, \\, 3$"},{key:"C",text:"$-1, \\, -2$"},{key:"D",text:"$-1, \\, 2, \\, -3$"}],answer:"A",analysis:`【核心考点】：零输入响应的模态形式与系统极点的严格对应。
 
 1. 零输入响应 $y_{zi}(t)$ 是系统在没有外加输入激励的情况下，仅由初始状态所激发的自然响应；
 2. 零输入响应的时域基底函数 $e^{\\lambda_k t}$ 中的指数项系数 $\\lambda_k$，即为系统特征方程的根（也是系统函数的固有极点）；
@@ -767,18 +764,18 @@ otin [2, 7]$，被完全滤除（增益为 0）；
    - $e^{-2t} \\implies \\lambda_2 = -2$；
    - $e^{-3t} \\implies \\lambda_3 = -3$；
 4. 因此该系统的特征极点包含 $-1, -2, -3$。
-选 **A**。`},{id:"ss-c4-12",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"系统函数判断滤波器类型",type:"single",difficulty:2,tags:["2025年809真题","滤波器类型","极限定理"],source:"广东工业大学2025年809全国统考真题第14题",stem:"已知某连续稳定系统的系统函数为 $H(s) = \frac{s}{s + 3}$，则该滤波器属于：",options:[{key:"A",text:"高通滤波器（High-pass Filter）"},{key:"B",text:"低通滤波器（Low-pass Filter）"},{key:"C",text:"带通滤波器"},{key:"D",text:"带阻滤波器"}],answer:"A",analysis:`【核心考点】：频率响应在零频与高频极限下的增益特性。
+选 **A**。`},{id:"ss-c4-12",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"系统函数判断滤波器类型",type:"single",difficulty:2,tags:["2025年809真题","滤波器类型","极限定理"],source:"广东工业大学2025年809全国统考真题第14题",stem:"已知某连续稳定系统的系统函数为 $H(s) = \\frac{s}{s + 3}$，则该滤波器属于：",options:[{key:"A",text:"高通滤波器（High-pass Filter）"},{key:"B",text:"低通滤波器（Low-pass Filter）"},{key:"C",text:"带通滤波器"},{key:"D",text:"带阻滤波器"}],answer:"A",analysis:`【核心考点】：频率响应在零频与高频极限下的增益特性。
 
 1. 令 $s = j\\omega$，系统的频响为：
-   $$H(j\\omega) = \frac{j\\omega}{j\\omega + 3}$$
+   $$H(j\\omega) = \\frac{j\\omega}{j\\omega + 3}$$
 2. 计算直流（零频 $\\omega = 0$）处的增益：
-   $$|H(j 0)| = \frac{0}{0 + 3} = 0$$
+   $$|H(j 0)| = \\frac{0}{0 + 3} = 0$$
    （低频完全被阻断）；
-3. 计算高频（$\\omega 	o \\infty$）处的增益：
-   $$\\lim_{\\omega 	o \\infty} |H(j\\omega)| = \\lim_{\\omega 	o \\infty} \frac{\\omega}{\\sqrt{\\omega^2 + 9}} = 1$$
+3. 计算高频（$\\omega \\to \\infty$）处的增益：
+   $$\\lim_{\\omega \\to \\infty} |H(j\\omega)| = \\lim_{\\omega \\to \\infty} \\frac{\\omega}{\\sqrt{\\omega^2 + 9}} = 1$$
    （高频信号无衰减通过）；
 4. 低频截止阻断、高频畅通，这是典型的**高通滤波器**特性。
-选 **A**。`},{id:"ss-c4-13",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"微分方程全响应复频域求解",type:"single",difficulty:3,tags:["2024年809真题","微分方程","S域求解"],source:"广东工业大学2024年809全国统考真题大题第3题",stem:"微分方程 $r''(t) + 6r'(t) + 5r(t) = e'(t) + 2e(t)$，初始条件 $r(0_-) = 1, \\, r'(0_-) = 0$。则其零输入响应的拉普拉斯变换 $R_{zi}(s)$ 为：",options:[{key:"A",text:"$\frac{s + 6}{s^2 + 6s + 5}$"},{key:"B",text:"$\frac{s + 2}{s^2 + 6s + 5}$"},{key:"C",text:"$\frac{1}{s^2 + 6s + 5}$"},{key:"D",text:"$\frac{s}{s^2 + 6s + 5}$"}],answer:"A",analysis:`【核心考点】：单边拉普拉斯变换时域微分定理（含 $0_-$ 状态模型）。
+选 **A**。`},{id:"ss-c4-13",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"微分方程全响应复频域求解",type:"single",difficulty:3,tags:["2024年809真题","微分方程","S域求解"],source:"广东工业大学2024年809全国统考真题大题第3题",stem:"微分方程 $r''(t) + 6r'(t) + 5r(t) = e'(t) + 2e(t)$，初始条件 $r(0_-) = 1, \\, r'(0_-) = 0$。则其零输入响应的拉普拉斯变换 $R_{zi}(s)$ 为：",options:[{key:"A",text:"$\\frac{s + 6}{s^2 + 6s + 5}$"},{key:"B",text:"$\\frac{s + 2}{s^2 + 6s + 5}$"},{key:"C",text:"$\\frac{1}{s^2 + 6s + 5}$"},{key:"D",text:"$\\frac{s}{s^2 + 6s + 5}$"}],answer:"A",analysis:`【核心考点】：单边拉普拉斯变换时域微分定理（含 $0_-$ 状态模型）。
 
 1. 二阶微分的单边拉普拉斯变换时域微分定理：
    $$\\mathcal{L}\\{r''(t)\\} = s^2 R(s) - s r(0_-) - r'(0_-)$$
@@ -789,48 +786,48 @@ otin [2, 7]$，被完全滤除（增益为 0）；
    $$(s^2 + 6s + 5)R_{zi}(s) - s(1) - 0 - 6(1) = 0$$
    $$(s^2 + 6s + 5)R_{zi}(s) = s + 6$$
 4. 解得：
-   $$R_{zi}(s) = \frac{s + 6}{s^2 + 6s + 5}$$
-选 **A**。`},{id:"ss-c4-14",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"连续系统冲激响应求解",type:"single",difficulty:3,tags:["2024年809真题","冲激响应","部分分式"],source:"广东工业大学2024年809全国统考真题大题第3题(2)",stem:"系统函数为 $H(s) = \frac{s + 2}{s^2 + 6s + 5}$（因果系统），则单位冲激响应 $h(t)$ 为：",options:[{key:"A",text:"$[\frac{1}{4}e^{-t} + \frac{3}{4}e^{-5t}]\varepsilon(t)$"},{key:"B",text:"$[\frac{3}{4}e^{-t} + \frac{1}{4}e^{-5t}]\varepsilon(t)$"},{key:"C",text:"$(e^{-t} - e^{-5t})\varepsilon(t)$"},{key:"D",text:"$[\frac{1}{2}e^{-t} + \frac{1}{2}e^{-5t}]\varepsilon(t)$"}],answer:"A",analysis:`【核心考点】：部分分式展开法求因果系统单位冲激响应。
+   $$R_{zi}(s) = \\frac{s + 6}{s^2 + 6s + 5}$$
+选 **A**。`},{id:"ss-c4-14",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"连续系统冲激响应求解",type:"single",difficulty:3,tags:["2024年809真题","冲激响应","部分分式"],source:"广东工业大学2024年809全国统考真题大题第3题(2)",stem:"系统函数为 $H(s) = \\frac{s + 2}{s^2 + 6s + 5}$（因果系统），则单位冲激响应 $h(t)$ 为：",options:[{key:"A",text:"$[\\frac{1}{4}e^{-t} + \\frac{3}{4}e^{-5t}]\\varepsilon(t)$"},{key:"B",text:"$[\\frac{3}{4}e^{-t} + \\frac{1}{4}e^{-5t}]\\varepsilon(t)$"},{key:"C",text:"$(e^{-t} - e^{-5t})\\varepsilon(t)$"},{key:"D",text:"$[\\frac{1}{2}e^{-t} + \\frac{1}{2}e^{-5t}]\\varepsilon(t)$"}],answer:"A",analysis:`【核心考点】：部分分式展开法求因果系统单位冲激响应。
 
 1. 分解分母多项式：
    $$s^2 + 6s + 5 = (s + 1)(s + 5)$$
 2. 设部分分式：
-   $$H(s) = \frac{s + 2}{(s + 1)(s + 5)} = \frac{A}{s + 1} + \frac{B}{s + 5}$$
+   $$H(s) = \\frac{s + 2}{(s + 1)(s + 5)} = \\frac{A}{s + 1} + \\frac{B}{s + 5}$$
 3. 计算留数系数：
-   - $A = \\left[ \frac{s + 2}{s + 5} \right]_{s = -1} = \frac{-1 + 2}{-1 + 5} = \frac{1}{4}$；
-   - $B = \\left[ \frac{s + 2}{s + 1} \right]_{s = -5} = \frac{-5 + 2}{-5 + 1} = \frac{-3}{-4} = \frac{3}{4}$；
+   - $A = \\left[ \\frac{s + 2}{s + 5} \\right]_{s = -1} = \\frac{-1 + 2}{-1 + 5} = \\frac{1}{4}$；
+   - $B = \\left[ \\frac{s + 2}{s + 1} \\right]_{s = -5} = \\frac{-5 + 2}{-5 + 1} = \\frac{-3}{-4} = \\frac{3}{4}$；
 4. 取单边拉普拉斯逆变换：
-   $$h(t) = \\left( \frac{1}{4}e^{-t} + \frac{3}{4}e^{-5t} \right)\varepsilon(t)$$
-故选 **A**。`},{id:"ss-c4-15",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"二阶系统微分方程全响应",type:"single",difficulty:3,tags:["2025年809真题","微分方程","大题考点"],source:"广东工业大学2025年809全国统考真题计算大题第1题",stem:"连续因果 LTI 系统由方程 $y''(t) + 6y'(t) + 5y(t) = f'(t) + 5f(t)$ 描述，其系统函数 $H(s)$ 化简为：",options:[{key:"A",text:"$\frac{1}{s + 1}$"},{key:"B",text:"$\frac{s + 5}{(s + 1)(s + 5)}$"},{key:"C",text:"$\frac{1}{s + 5}$"},{key:"D",text:"$\frac{s + 1}{s + 5}$"}],answer:"A",analysis:`【核心考点】：系统函数的零极点相消与一阶退化。
+   $$h(t) = \\left( \\frac{1}{4}e^{-t} + \\frac{3}{4}e^{-5t} \\right)\\varepsilon(t)$$
+故选 **A**。`},{id:"ss-c4-15",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"二阶系统微分方程全响应",type:"single",difficulty:3,tags:["2025年809真题","微分方程","大题考点"],source:"广东工业大学2025年809全国统考真题计算大题第1题",stem:"连续因果 LTI 系统由方程 $y''(t) + 6y'(t) + 5y(t) = f'(t) + 5f(t)$ 描述，其系统函数 $H(s)$ 化简为：",options:[{key:"A",text:"$\\frac{1}{s + 1}$"},{key:"B",text:"$\\frac{s + 5}{(s + 1)(s + 5)}$"},{key:"C",text:"$\\frac{1}{s + 5}$"},{key:"D",text:"$\\frac{s + 1}{s + 5}$"}],answer:"A",analysis:`【核心考点】：系统函数的零极点相消与一阶退化。
 
 1. 对微分方程两端取拉普拉斯变换（零状态）：
    $$(s^2 + 6s + 5)Y(s) = (s + 5)F(s)$$
 2. 得到系统函数：
-   $$H(s) = \frac{Y(s)}{F(s)} = \frac{s + 5}{s^2 + 6s + 5} = \frac{s + 5}{(s + 1)(s + 5)}$$
+   $$H(s) = \\frac{Y(s)}{F(s)} = \\frac{s + 5}{s^2 + 6s + 5} = \\frac{s + 5}{(s + 1)(s + 5)}$$
 3. 因子相消：零点 $s = -5$ 与极点 $s = -5$ 重合对消：
-   $$H(s) = \frac{1}{s + 1}$$
-4. 系统退化为一阶因果低通系统，单位冲激响应为 $h(t) = e^{-t}\varepsilon(t)$。
-选 **A**。`},{id:"ss-c4-16",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"衰减斜坡拉氏变换收敛域",type:"single",difficulty:2,tags:["2019年837真题","拉氏变换","收敛域"],source:"广东工业大学2019年837全国统考真题第7题",stem:"信号 $f(t) = t e^{-2t}\varepsilon(t)$ 的拉普拉斯变换 $F(s)$ 及其收敛域为：",options:[{key:"A",text:"$\frac{1}{(s + 2)^2}, \\quad 	ext{Re}(s) > -2$"},{key:"B",text:"$\frac{1}{(s + 2)^2}, \\quad 	ext{Re}(s) > 2$"},{key:"C",text:"$\frac{1}{s + 2}, \\quad 	ext{Re}(s) > -2$"},{key:"D",text:"$\frac{2}{(s + 2)^2}, \\quad 	ext{Re}(s) > -2$"}],answer:"A",analysis:`【核心考点】：频域微分性质在拉普拉斯变换中的应用。
+   $$H(s) = \\frac{1}{s + 1}$$
+4. 系统退化为一阶因果低通系统，单位冲激响应为 $h(t) = e^{-t}\\varepsilon(t)$。
+选 **A**。`},{id:"ss-c4-16",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"衰减斜坡拉氏变换收敛域",type:"single",difficulty:2,tags:["2019年837真题","拉氏变换","收敛域"],source:"广东工业大学2019年837全国统考真题第7题",stem:"信号 $f(t) = t e^{-2t}\\varepsilon(t)$ 的拉普拉斯变换 $F(s)$ 及其收敛域为：",options:[{key:"A",text:"$\\frac{1}{(s + 2)^2}, \\quad \\text{Re}(s) > -2$"},{key:"B",text:"$\\frac{1}{(s + 2)^2}, \\quad \\text{Re}(s) > 2$"},{key:"C",text:"$\\frac{1}{s + 2}, \\quad \\text{Re}(s) > -2$"},{key:"D",text:"$\\frac{2}{(s + 2)^2}, \\quad \\text{Re}(s) > -2$"}],answer:"A",analysis:`【核心考点】：频域微分性质在拉普拉斯变换中的应用。
 
 1. 基本衰减指数信号变换：
-   $$e^{-2t}\varepsilon(t) \\stackrel{\\mathcal{L}}{\\longleftrightarrow} \frac{1}{s + 2}, \\quad 	ext{Re}(s) > -2$$
-2. 利用复频域微分性质 $t f(t) \\leftrightarrow -\frac{dF(s)}{ds}$：
-   $$F(s) = -\frac{d}{ds}\\left( \frac{1}{s + 2} \right) = -\\left( -\frac{1}{(s + 2)^2} \right) = \frac{1}{(s + 2)^2}$$
-3. 因果信号收敛域为极点右侧：$	ext{Re}(s) > -2$。
+   $$e^{-2t}\\varepsilon(t) \\stackrel{\\mathcal{L}}{\\longleftrightarrow} \\frac{1}{s + 2}, \\quad \\text{Re}(s) > -2$$
+2. 利用复频域微分性质 $t f(t) \\leftrightarrow -\\frac{dF(s)}{ds}$：
+   $$F(s) = -\\frac{d}{ds}\\left( \\frac{1}{s + 2} \\right) = -\\left( -\\frac{1}{(s + 2)^2} \\right) = \\frac{1}{(s + 2)^2}$$
+3. 因果信号收敛域为极点右侧：$\\text{Re}(s) > -2$。
 选 **A**。`},{id:"ss-c4-17",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"最小相位系统判据",type:"judgment",difficulty:3,tags:["最小相位","因果系统","高频难点"],source:"广东工业大学837核心考点",stem:"一个因果稳定的连续 LTI 系统，若其逆系统也是因果稳定的，则该系统必定是最小相位系统（Minimum Phase System）。",options:[{key:"A",text:"正确（True）"},{key:"B",text:"错误（False）"}],answer:"A",analysis:`【核心考点】：最小相位系统的定义与逆系统因果稳定性。
 
 1. **原系统因果稳定**：$H(s)$ 的所有极点必须严格位于左半平面；
-2. **逆系统因果稳定**：逆系统的系统函数为 $H_{inv}(s) = \frac{1}{H(s)}$，其极点正是原系统的**零点**！
+2. **逆系统因果稳定**：逆系统的系统函数为 $H_{inv}(s) = \\frac{1}{H(s)}$，其极点正是原系统的**零点**！
    - 逆系统因果稳定要求逆系统的所有极点（即原系统的零点）也必须严格位于左半平面；
 3. **最小相位系统定义**：系统的所有极点与所有零点都严格位于复平面的左半开平面；
 4. 综合以上两点，原系统与逆系统均因果稳定的充分必要条件就是该系统为**最小相位系统**。
-故陈述正确，选 **A**。`},{id:"ss-c4-18",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"电路复频域模型求解",type:"single",difficulty:3,tags:["电路模型","S域模型","储能元件"],source:"广东工业大学837历年真题核心考点",stem:"在复频域 $s$ 域中，初始电压为 $u_C(0_-)$ 的电容元件 $C$，其等效戴维宁（Thevenin）串联模型为：",options:[{key:"A",text:"容抗阻抗 $\frac{1}{sC}$ 串联电压源 $\frac{u_C(0_-)}{s}$"},{key:"B",text:"容抗阻抗 $sC$ 串联电压源 $u_C(0_-)$"},{key:"C",text:"容抗阻抗 $\frac{1}{sC}$ 并联电流源 $C u_C(0_-)$"},{key:"D",text:"容抗阻抗 $\frac{1}{sC}$ 串联电压源 $C u_C(0_-)$"}],answer:"A",analysis:`【核心考点】：储能元件的复频域戴维宁与诺顿等效模型。
+故陈述正确，选 **A**。`},{id:"ss-c4-18",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"电路复频域模型求解",type:"single",difficulty:3,tags:["电路模型","S域模型","储能元件"],source:"广东工业大学837历年真题核心考点",stem:"在复频域 $s$ 域中，初始电压为 $u_C(0_-)$ 的电容元件 $C$，其等效戴维宁（Thevenin）串联模型为：",options:[{key:"A",text:"容抗阻抗 $\\frac{1}{sC}$ 串联电压源 $\\frac{u_C(0_-)}{s}$"},{key:"B",text:"容抗阻抗 $sC$ 串联电压源 $u_C(0_-)$"},{key:"C",text:"容抗阻抗 $\\frac{1}{sC}$ 并联电流源 $C u_C(0_-)$"},{key:"D",text:"容抗阻抗 $\\frac{1}{sC}$ 串联电压源 $C u_C(0_-)$"}],answer:"A",analysis:`【核心考点】：储能元件的复频域戴维宁与诺顿等效模型。
 
-1. 电容时域伏安方程：$i_C(t) = C \frac{du_C(t)}{dt}$；
-2. 积分形式：$u_C(t) = u_C(0_-) + \frac{1}{C}\\int_{0_-}^t i_C(	au)d	au$；
+1. 电容时域伏安方程：$i_C(t) = C \\frac{du_C(t)}{dt}$；
+2. 积分形式：$u_C(t) = u_C(0_-) + \\frac{1}{C}\\int_{0_-}^t i_C(\\tau)d\\tau$；
 3. 取单边拉普拉斯变换：
-   $$U_C(s) = \frac{u_C(0_-)}{s} + \frac{1}{sC} I_C(s)$$
-4. 该式直接对应一个等效阻抗为 $Z_C(s) = \frac{1}{sC}$，与一个大小为 $\frac{u_C(0_-)}{s}$ 的冲激步阶电压源相串联。
+   $$U_C(s) = \\frac{u_C(0_-)}{s} + \\frac{1}{sC} I_C(s)$$
+4. 该式直接对应一个等效阻抗为 $Z_C(s) = \\frac{1}{sC}$，与一个大小为 $\\frac{u_C(0_-)}{s}$ 的冲激步阶电压源相串联。
 选 **A**。`},{id:"ss-c4-obh-01",subject:"广工837/809-信号与系统",chapter:"第四章：拉普拉斯变换与复频域分析",section:"双边拉氏变换带状收敛域",type:"single",difficulty:3,tags:["奥本海姆经典","双边拉氏变换","带状ROC"],source:"奥本海姆《信号与系统》(第2版)课后习题9.21",stem:"双边时间信号 $x(t) = e^{-2t}u(t) + e^{t}u(-t)$，其双边拉普拉斯变换 $X(s)$ 的极点与收敛域 ROC 为：",options:[{key:"A",text:"极点为 $-2$ 和 $1$，收敛域为带状区域 $-2 < \\text{Re}(s) < 1$"},{key:"B",text:"极点为 $-2$ 和 $1$，收敛域为 $\\text{Re}(s) > 1$"},{key:"C",text:"极点为 $-2$ 和 $1$，收敛域为 $\\text{Re}(s) < -2$"},{key:"D",text:"收敛域为空集，拉氏变换不存在"}],answer:"A",analysis:`【核心考点】：双边拉普拉斯变换的因果右边带与反因果左边带求交集。
 
 1. **第一项（因果右边信号）**：
@@ -871,7 +868,7 @@ otin [2, 7]$，被完全滤除（增益为 0）；
 - 阻尼固有振荡角频率为 $\\omega_d = \\omega_0\\sqrt{1 - \\zeta^2}$；
 - 谐振角频率为 $\\omega_r = \\omega_0\\sqrt{1 - 2\\zeta^2}$；
 - 只有当 $0 < \\zeta < \\frac{1}{\\sqrt{2}} \\approx 0.707$ 时，$1 - 2\\zeta^2 > 0$ 才有峰值。
-选 **A**。`},{id:"ss-c5-01",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"离散稳定系统收敛域条件",type:"single",difficulty:2,tags:["2023年837真题","离散稳定性","单位圆ROC"],source:"广东工业大学2023年837全国统考真题第5题",stem:"已知某离散时间 LTI 系统的系统函数为 $H(z) = \frac{z^2 + 2}{z^2 - 1.5z - 1}$。若已知该系统是稳定系统（BIBO Stable），则其收敛域 ROC 必须是：",options:[{key:"A",text:"$0.5 < |z| < 2$"},{key:"B",text:"$|z| > 2$"},{key:"C",text:"$|z| < 0.5$"},{key:"D",text:"$|z| > 1$"}],answer:"A",analysis:`【核心考点】：离散系统 BIBO 稳定的充要条件与收敛域 ROC 约束。
+选 **A**。`},{id:"ss-c5-01",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"离散稳定系统收敛域条件",type:"single",difficulty:2,tags:["2023年837真题","离散稳定性","单位圆ROC"],source:"广东工业大学2023年837全国统考真题第5题",stem:"已知某离散时间 LTI 系统的系统函数为 $H(z) = \\frac{z^2 + 2}{z^2 - 1.5z - 1}$。若已知该系统是稳定系统（BIBO Stable），则其收敛域 ROC 必须是：",options:[{key:"A",text:"$0.5 < |z| < 2$"},{key:"B",text:"$|z| > 2$"},{key:"C",text:"$|z| < 0.5$"},{key:"D",text:"$|z| > 1$"}],answer:"A",analysis:`【核心考点】：离散系统 BIBO 稳定的充要条件与收敛域 ROC 约束。
 
 1. **求系统函数极点**：
    分母多项式因式分解：$z^2 - 1.5z - 1 = (z - 2)(z + 0.5) = 0$；
@@ -884,36 +881,36 @@ otin [2, 7]$，被完全滤除（增益为 0）；
    - 区域二：$|z| > 2$（不包含 $|z| = 1$）；
    - 区域三：$0.5 < |z| < 2$（此时 $0.5 < 1 < 2$，严格包含单位圆！）；
 因此稳定系统的收敛域必须是环状区域 $0.5 < |z| < 2$（此时系统对应双边非因果序列）。
-选 **A**。`},{id:"ss-c5-02",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"离散梳状滤波器结构",type:"single",difficulty:3,tags:["2024年837真题","梳状滤波","离散频响"],source:"广东工业大学2024年837全国统考真题第10题",stem:"离散梳状滤波器的系统函数为 $H(z) = 1 - z^{-6} = \frac{z^6 - 1}{z^6}$，则该滤波器在区间 $[0, \\pi]$ 内幅频响应 $|H(e^{j\\Omega})|$ 的零点（陷波点）个数为：",options:[{key:"A",text:"4 个（含 0 和 $\\pi$）"},{key:"B",text:"3 个"},{key:"C",text:"6 个"},{key:"D",text:"2 个"}],answer:"A",analysis:`【核心考点】：梳状滤波器（Comb Filter）的单位圆零点分布与幅频陷波点。
+选 **A**。`},{id:"ss-c5-02",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"离散梳状滤波器结构",type:"single",difficulty:3,tags:["2024年837真题","梳状滤波","离散频响"],source:"广东工业大学2024年837全国统考真题第10题",stem:"离散梳状滤波器的系统函数为 $H(z) = 1 - z^{-6} = \\frac{z^6 - 1}{z^6}$，则该滤波器在区间 $[0, \\pi]$ 内幅频响应 $|H(e^{j\\Omega})|$ 的零点（陷波点）个数为：",options:[{key:"A",text:"4 个（含 0 和 $\\pi$）"},{key:"B",text:"3 个"},{key:"C",text:"6 个"},{key:"D",text:"2 个"}],answer:"A",analysis:`【核心考点】：梳状滤波器（Comb Filter）的单位圆零点分布与幅频陷波点。
 
 1. **求系统的传输零点**：
-   分子多项式令为零：$z^6 - 1 = 0 \\implies z_k = e^{j \frac{2\\pi k}{6}} = e^{j \frac{k\\pi}{3}}, \\quad (k = 0, 1, 2, 3, 4, 5)$；
+   分子多项式令为零：$z^6 - 1 = 0 \\implies z_k = e^{j \\frac{2\\pi k}{6}} = e^{j \\frac{k\\pi}{3}}, \\quad (k = 0, 1, 2, 3, 4, 5)$；
 2. 六个零点严格均匀分布在单位圆 $|z| = 1$ 上；
 3. **统计区间 $[0, \\pi]$ 内的零点**：
    - $k = 0$: $\\Omega_0 = 0$
-   - $k = 1$: $\\Omega_1 = \frac{\\pi}{3}$
-   - $k = 2$: $\\Omega_2 = \frac{2\\pi}{3}$
+   - $k = 1$: $\\Omega_1 = \\frac{\\pi}{3}$
+   - $k = 2$: $\\Omega_2 = \\frac{2\\pi}{3}$
    - $k = 3$: $\\Omega_3 = \\pi$
 4. 在 $[0, \\pi]$ 区间内共有 4 个零点，在这些数字角频率上系统的幅频响应严格为 0（陷波），形成周期梳状凹陷。
-选 **A**。`},{id:"ss-c5-03",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"单边指数序列Z变换",type:"single",difficulty:2,tags:["常用变换对","Z变换","收敛域"],source:"广东工业大学837/809经典考题",stem:"指数序列 $f(k) = a^k \varepsilon(k)$（其中 $|a| < 1$）的 Z 变换 $F(z)$ 及其收敛域为：",options:[{key:"A",text:"$\frac{z}{z - a}, \\quad |z| > |a|$"},{key:"B",text:"$\frac{1}{z - a}, \\quad |z| > |a|$"},{key:"C",text:"$\frac{z}{z - a}, \\quad |z| < |a|$"},{key:"D",text:"$\frac{z}{z + a}, \\quad |z| > |a|$"}],answer:"A",analysis:`【核心考点】：单边因果指数序列的 Z 变换级数求和与收敛域定义。
+选 **A**。`},{id:"ss-c5-03",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"单边指数序列Z变换",type:"single",difficulty:2,tags:["常用变换对","Z变换","收敛域"],source:"广东工业大学837/809经典考题",stem:"指数序列 $f(k) = a^k \\varepsilon(k)$（其中 $|a| < 1$）的 Z 变换 $F(z)$ 及其收敛域为：",options:[{key:"A",text:"$\\frac{z}{z - a}, \\quad |z| > |a|$"},{key:"B",text:"$\\frac{1}{z - a}, \\quad |z| > |a|$"},{key:"C",text:"$\\frac{z}{z - a}, \\quad |z| < |a|$"},{key:"D",text:"$\\frac{z}{z + a}, \\quad |z| > |a|$"}],answer:"A",analysis:`【核心考点】：单边因果指数序列的 Z 变换级数求和与收敛域定义。
 
 1. 由单边 Z 变换定义式：
    $$F(z) = \\sum_{k=0}^\\infty a^k z^{-k} = \\sum_{k=0}^\\infty (a z^{-1})^k$$
 2. 利用等比无穷级数求和公式（当公比 $|a z^{-1}| < 1 \\implies |z| > |a|$ 时收敛）：
-   $$F(z) = \frac{1}{1 - a z^{-1}} = \frac{z}{z - a}$$
+   $$F(z) = \\frac{1}{1 - a z^{-1}} = \\frac{z}{z - a}$$
 3. 因果序列的收敛域必为最外层极点之外的外圆区域：$|z| > |a|$。
-故选 **A**。`},{id:"ss-c5-04",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"交替阶跃序列Z变换",type:"single",difficulty:2,tags:["经典真题","交替序列","单位圆边界"],source:"广东工业大学837基础题库",stem:"交替阶跃序列 $f(k) = (-1)^k \varepsilon(k)$ 的 Z 变换为：",options:[{key:"A",text:"$\frac{z}{z + 1}, \\quad |z| > 1$"},{key:"B",text:"$\frac{z}{z - 1}, \\quad |z| > 1$"},{key:"C",text:"$\frac{1}{z + 1}, \\quad |z| > 1$"},{key:"D",text:"$\frac{z}{z + 1}, \\quad |z| < 1$"}],answer:"A",analysis:`【核心考点】：单边指数序列的 $a = -1$ 特例计算。
+故选 **A**。`},{id:"ss-c5-04",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"交替阶跃序列Z变换",type:"single",difficulty:2,tags:["经典真题","交替序列","单位圆边界"],source:"广东工业大学837基础题库",stem:"交替阶跃序列 $f(k) = (-1)^k \\varepsilon(k)$ 的 Z 变换为：",options:[{key:"A",text:"$\\frac{z}{z + 1}, \\quad |z| > 1$"},{key:"B",text:"$\\frac{z}{z - 1}, \\quad |z| > 1$"},{key:"C",text:"$\\frac{1}{z + 1}, \\quad |z| > 1$"},{key:"D",text:"$\\frac{z}{z + 1}, \\quad |z| < 1$"}],answer:"A",analysis:`【核心考点】：单边指数序列的 $a = -1$ 特例计算。
 
-1. 代入标准公式 $a^k \varepsilon[k] \\leftrightarrow \frac{z}{z - a}$；
+1. 代入标准公式 $a^k \\varepsilon[k] \\leftrightarrow \\frac{z}{z - a}$；
 2. 取 $a = -1$：
-   $$F(z) = \frac{z}{z - (-1)} = \frac{z}{z + 1}$$
+   $$F(z) = \\frac{z}{z - (-1)} = \\frac{z}{z + 1}$$
 3. 收敛域为 $|z| > |-1| = 1$。
-选 **A**。`},{id:"ss-c5-05",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"二阶差分系统因果稳定性判别",type:"single",difficulty:3,tags:["2025年809真题","差分方程","极点因果稳定"],source:"广东工业大学2025年809全国统考真题大题第2题",stem:"已知某离散因果 LTI 系统的差分方程为 $y(n) - 0.3y(n - 1) - 0.4y(n - 2) = x(n - 1)$，则该系统的系统函数 $H(z)$ 及其因果稳定性为：",options:[{key:"A",text:"$H(z) = \frac{z}{z^2 - 0.3z - 0.4}$，系统稳定"},{key:"B",text:"$H(z) = \frac{1}{z^2 - 0.3z - 0.4}$，系统不稳定"},{key:"C",text:"$H(z) = \frac{z^2}{z^2 - 0.3z - 0.4}$，系统处于临界稳定"},{key:"D",text:"$H(z) = \frac{z - 1}{z^2 - 0.3z - 0.4}$，系统不稳定"}],answer:"A",analysis:`【核心考点】：离散系统差分方程的 Z 域转换与单位圆极点判据。
+选 **A**。`},{id:"ss-c5-05",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"二阶差分系统因果稳定性判别",type:"single",difficulty:3,tags:["2025年809真题","差分方程","极点因果稳定"],source:"广东工业大学2025年809全国统考真题大题第2题",stem:"已知某离散因果 LTI 系统的差分方程为 $y(n) - 0.3y(n - 1) - 0.4y(n - 2) = x(n - 1)$，则该系统的系统函数 $H(z)$ 及其因果稳定性为：",options:[{key:"A",text:"$H(z) = \\frac{z}{z^2 - 0.3z - 0.4}$，系统稳定"},{key:"B",text:"$H(z) = \\frac{1}{z^2 - 0.3z - 0.4}$，系统不稳定"},{key:"C",text:"$H(z) = \\frac{z^2}{z^2 - 0.3z - 0.4}$，系统处于临界稳定"},{key:"D",text:"$H(z) = \\frac{z - 1}{z^2 - 0.3z - 0.4}$，系统不稳定"}],answer:"A",analysis:`【核心考点】：离散系统差分方程的 Z 域转换与单位圆极点判据。
 
 1. **求系统函数 $H(z)$**：
    两边取 Z 变换：
    $$Y(z)(1 - 0.3z^{-1} - 0.4z^{-2}) = X(z)z^{-1}$$
-   $$H(z) = \frac{Y(z)}{X(z)} = \frac{z^{-1}}{1 - 0.3z^{-1} - 0.4z^{-2}} = \frac{z}{z^2 - 0.3z - 0.4}$$
+   $$H(z) = \\frac{Y(z)}{X(z)} = \\frac{z^{-1}}{1 - 0.3z^{-1} - 0.4z^{-2}} = \\frac{z}{z^2 - 0.3z - 0.4}$$
 2. **求解系统极点**：
    分母因式分解：
    $$z^2 - 0.3z - 0.4 = (z - 0.8)(z + 0.5) = 0$$
@@ -922,38 +919,38 @@ otin [2, 7]$，被完全滤除（增益为 0）；
    - 极点模长分别为 $|0.8| = 0.8 < 1$，$|-0.5| = 0.5 < 1$；
    - 因果系统所有极点均严格位于单位圆内部（$|z_k| < 1$）；
 4. 因此该因果系统是严格的**稳定系统**。
-选 **A**。`},{id:"ss-c5-06",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"离散斜坡序列Z变换",type:"single",difficulty:2,tags:["2024年809真题","Z域微分","斜坡序列"],source:"广东工业大学2024年809全国统考真题第12题",stem:"计算离散序列 $x(n) = n a^n u(n)$ 的 Z 变换 $X(z)$ 为：",options:[{key:"A",text:"$\frac{a z}{(z - a)^2}, \\quad |z| > |a|$"},{key:"B",text:"$\frac{z}{(z - a)^2}, \\quad |z| > |a|$"},{key:"C",text:"$\frac{a z}{z - a}, \\quad |z| > |a|$"},{key:"D",text:"$\frac{a}{(z - a)^2}, \\quad |z| > |a|$"}],answer:"A",analysis:`【核心考点】：Z 变换的 Z 域微分性质（乘以时域序列序号 $n$）。
+选 **A**。`},{id:"ss-c5-06",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"离散斜坡序列Z变换",type:"single",difficulty:2,tags:["2024年809真题","Z域微分","斜坡序列"],source:"广东工业大学2024年809全国统考真题第12题",stem:"计算离散序列 $x(n) = n a^n u(n)$ 的 Z 变换 $X(z)$ 为：",options:[{key:"A",text:"$\\frac{a z}{(z - a)^2}, \\quad |z| > |a|$"},{key:"B",text:"$\\frac{z}{(z - a)^2}, \\quad |z| > |a|$"},{key:"C",text:"$\\frac{a z}{z - a}, \\quad |z| > |a|$"},{key:"D",text:"$\\frac{a}{(z - a)^2}, \\quad |z| > |a|$"}],answer:"A",analysis:`【核心考点】：Z 变换的 Z 域微分性质（乘以时域序列序号 $n$）。
 
 1. 基础单边指数序列：
-   $$a^n u(n) \\stackrel{\\mathcal{Z}}{\\longleftrightarrow} \frac{z}{z - a} = \frac{1}{1 - a z^{-1}}, \\quad |z| > |a|$$
-2. 利用 Z 域微分性质：$n x(n) \\leftrightarrow -z \frac{d X(z)}{dz}$：
-   $$\frac{d}{dz}\\left( \frac{z}{z - a} \right) = \frac{(z - a) - z}{(z - a)^2} = -\frac{a}{(z - a)^2}$$
+   $$a^n u(n) \\stackrel{\\mathcal{Z}}{\\longleftrightarrow} \\frac{z}{z - a} = \\frac{1}{1 - a z^{-1}}, \\quad |z| > |a|$$
+2. 利用 Z 域微分性质：$n x(n) \\leftrightarrow -z \\frac{d X(z)}{dz}$：
+   $$\\frac{d}{dz}\\left( \\frac{z}{z - a} \\right) = \\frac{(z - a) - z}{(z - a)^2} = -\\frac{a}{(z - a)^2}$$
 3. 代入性质公式乘以 $-z$：
-   $$X(z) = -z \\left( -\frac{a}{(z - a)^2} \right) = \frac{a z}{(z - a)^2} = \frac{a z^{-1}}{(1 - a z^{-1})^2}$$
-故选 **A**。`},{id:"ss-c5-07",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"双边复合序列Z变换收敛域",type:"single",difficulty:3,tags:["2025年809真题","双边序列","环状ROC"],source:"广东工业大学2025年809全国统考真题第16题",stem:"求序列 $x(n) = 3^n u(-n - 1) + 2^{n+1}u(n)$ 的双边 Z 变换及收敛域 ROC：",options:[{key:"A",text:"$X(z) = -\frac{z}{z - 3} + \frac{2z}{z - 2}, \\quad 2 < |z| < 3$"},{key:"B",text:"$X(z) = \frac{z}{z - 3} + \frac{2z}{z - 2}, \\quad |z| > 3$"},{key:"C",text:"$X(z) = -\frac{z}{z - 3} + \frac{z}{z - 2}, \\quad |z| < 2$"},{key:"D",text:"收敛域为空集，Z 变换不存在"}],answer:"A",analysis:`【核心考点】：左边反因果序列与右边因果序列叠加的环状收敛域。
+   $$X(z) = -z \\left( -\\frac{a}{(z - a)^2} \\right) = \\frac{a z}{(z - a)^2} = \\frac{a z^{-1}}{(1 - a z^{-1})^2}$$
+故选 **A**。`},{id:"ss-c5-07",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"双边复合序列Z变换收敛域",type:"single",difficulty:3,tags:["2025年809真题","双边序列","环状ROC"],source:"广东工业大学2025年809全国统考真题第16题",stem:"求序列 $x(n) = 3^n u(-n - 1) + 2^{n+1}u(n)$ 的双边 Z 变换及收敛域 ROC：",options:[{key:"A",text:"$X(z) = -\\frac{z}{z - 3} + \\frac{2z}{z - 2}, \\quad 2 < |z| < 3$"},{key:"B",text:"$X(z) = \\frac{z}{z - 3} + \\frac{2z}{z - 2}, \\quad |z| > 3$"},{key:"C",text:"$X(z) = -\\frac{z}{z - 3} + \\frac{z}{z - 2}, \\quad |z| < 2$"},{key:"D",text:"收敛域为空集，Z 变换不存在"}],answer:"A",analysis:`【核心考点】：左边反因果序列与右边因果序列叠加的环状收敛域。
 
 1. **第一项（反因果左边序列）**：
-   由标准反因果公式 $-a^n u(-n - 1) \\leftrightarrow \frac{z}{z - a}, \\, |z| < |a|$；
-   因此 $3^n u(-n - 1) = -[-3^n u(-n - 1)] \\leftrightarrow -\frac{z}{z - 3}$，其收敛域为内圆：$|z| < 3$；
+   由标准反因果公式 $-a^n u(-n - 1) \\leftrightarrow \\frac{z}{z - a}, \\, |z| < |a|$；
+   因此 $3^n u(-n - 1) = -[-3^n u(-n - 1)] \\leftrightarrow -\\frac{z}{z - 3}$，其收敛域为内圆：$|z| < 3$；
 2. **第二项（因果右边序列）**：
-   $2^{n+1}u(n) = 2 \\cdot [2^n u(n)] \\leftrightarrow 2 \\cdot \frac{z}{z - 2} = \frac{2z}{z - 2}$，其收敛域为外圆：$|z| > 2$；
+   $2^{n+1}u(n) = 2 \\cdot [2^n u(n)] \\leftrightarrow 2 \\cdot \\frac{z}{z - 2} = \\frac{2z}{z - 2}$，其收敛域为外圆：$|z| > 2$；
 3. **求总收敛域交集**：
-   $$	ext{ROC} = \\{|z| < 3\\} \\cap \\{|z| > 2\\} = 2 < |z| < 3$$
+   $$\\text{ROC} = \\{|z| < 3\\} \\cap \\{|z| > 2\\} = 2 < |z| < 3$$
 4. 两圆环相交不为空，因此变换存在，解析式为：
-   $$X(z) = -\frac{z}{z - 3} + \frac{2z}{z - 2}, \\quad 2 < |z| < 3$$
-选 **A**。`},{id:"ss-c5-08",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"反因果序列Z变换",type:"single",difficulty:2,tags:["2019年837真题","反因果序列","左边序列"],source:"广东工业大学2019年837全国统考真题第8题",stem:"计算序列 $x(k) = (-3)^k u(-k - 1)$ 的 Z 变换及其收敛域：",options:[{key:"A",text:"$-\frac{z}{z + 3}, \\quad |z| < 3$"},{key:"B",text:"$\frac{z}{z + 3}, \\quad |z| > 3$"},{key:"C",text:"$\frac{z}{z - 3}, \\quad |z| < 3$"},{key:"D",text:"$-\frac{z}{z - 3}, \\quad |z| > 3$"}],answer:"A",analysis:`【核心考点】：反因果左边序列的 Z 变换求解与收敛域判别。
+   $$X(z) = -\\frac{z}{z - 3} + \\frac{2z}{z - 2}, \\quad 2 < |z| < 3$$
+选 **A**。`},{id:"ss-c5-08",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"反因果序列Z变换",type:"single",difficulty:2,tags:["2019年837真题","反因果序列","左边序列"],source:"广东工业大学2019年837全国统考真题第8题",stem:"计算序列 $x(k) = (-3)^k u(-k - 1)$ 的 Z 变换及其收敛域：",options:[{key:"A",text:"$-\\frac{z}{z + 3}, \\quad |z| < 3$"},{key:"B",text:"$\\frac{z}{z + 3}, \\quad |z| > 3$"},{key:"C",text:"$\\frac{z}{z - 3}, \\quad |z| < 3$"},{key:"D",text:"$-\\frac{z}{z - 3}, \\quad |z| > 3$"}],answer:"A",analysis:`【核心考点】：反因果左边序列的 Z 变换求解与收敛域判别。
 
 1. 标准反因果左边序列变换公式：
-   $$-a^k u(-k - 1) \\stackrel{\\mathcal{Z}}{\\longleftrightarrow} \frac{z}{z - a}, \\quad |z| < |a|$$
+   $$-a^k u(-k - 1) \\stackrel{\\mathcal{Z}}{\\longleftrightarrow} \\frac{z}{z - a}, \\quad |z| < |a|$$
 2. 取 $a = -3$：
-   $$-(-3)^k u(-k - 1) \\stackrel{\\mathcal{Z}}{\\longleftrightarrow} \frac{z}{z - (-3)} = \frac{z}{z + 3}, \\quad |z| < |-3| = 3$$
+   $$-(-3)^k u(-k - 1) \\stackrel{\\mathcal{Z}}{\\longleftrightarrow} \\frac{z}{z - (-3)} = \\frac{z}{z + 3}, \\quad |z| < |-3| = 3$$
 3. 两端同乘以 $-1$：
-   $$(-3)^k u(-k - 1) \\stackrel{\\mathcal{Z}}{\\longleftrightarrow} -\frac{z}{z + 3}, \\quad |z| < 3$$
-故选 **A**。`},{id:"ss-c5-09",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"单位样值响应与阶跃响应关系",type:"single",difficulty:1,tags:["2019年837真题","差分关系","离散冲激响应"],source:"广东工业大学2019年837全国统考真题第6题",stem:"离散 LTI 系统的单位样值响应 $h(k)$ 与单位阶跃响应 $g(k)$ 之间的数学关系为：",options:[{key:"A",text:"$h(k) = g(k) - g(k - 1)$"},{key:"B",text:"$h(k) = g(k) + g(k - 1)$"},{key:"C",text:"$h(k) = \\sum_{m=-\\infty}^k g(m)$"},{key:"D",text:"$h(k) = \frac{d g(k)}{dk}$"}],answer:"A",analysis:`【核心考点】：离散单位冲激响应与阶跃响应的一阶后向差分关系。
+   $$(-3)^k u(-k - 1) \\stackrel{\\mathcal{Z}}{\\longleftrightarrow} -\\frac{z}{z + 3}, \\quad |z| < 3$$
+故选 **A**。`},{id:"ss-c5-09",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"单位样值响应与阶跃响应关系",type:"single",difficulty:1,tags:["2019年837真题","差分关系","离散冲激响应"],source:"广东工业大学2019年837全国统考真题第6题",stem:"离散 LTI 系统的单位样值响应 $h(k)$ 与单位阶跃响应 $g(k)$ 之间的数学关系为：",options:[{key:"A",text:"$h(k) = g(k) - g(k - 1)$"},{key:"B",text:"$h(k) = g(k) + g(k - 1)$"},{key:"C",text:"$h(k) = \\sum_{m=-\\infty}^k g(m)$"},{key:"D",text:"$h(k) = \\frac{d g(k)}{dk}$"}],answer:"A",analysis:`【核心考点】：离散单位冲激响应与阶跃响应的一阶后向差分关系。
 
-1. 连续系统中冲激响应是阶跃响应的一阶导数：$h(t) = \frac{dg(t)}{dt}$；
+1. 连续系统中冲激响应是阶跃响应的一阶导数：$h(t) = \\frac{dg(t)}{dt}$；
 2. 离散系统中微分由**一阶后向差分**取代：
-   $$\\delta(k) = \varepsilon(k) - \varepsilon(k - 1)$$
+   $$\\delta(k) = \\varepsilon(k) - \\varepsilon(k - 1)$$
 3. 由 LTI 系统的线性时不变性质：
    $$h(k) = g(k) - g(k - 1)$$
 选 **A**。`},{id:"ss-c5-10",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"朱利稳定性准则判据",type:"single",difficulty:3,tags:["朱利准则","离散稳定性","高频大题"],source:"广东工业大学837/809历年真题及绝杀32专题26",stem:"二阶因果离散系统的特征多项式为 $A(z) = z^2 + a_1 z + a_0$。根据朱利稳定性准则（Jury Test），该系统渐近稳定的充分必要条件是：",options:[{key:"A",text:"$|a_0| < 1$, 且 $A(1) > 0$, 且 $A(-1) > 0$"},{key:"B",text:"$|a_0| > 1$, 且 $a_1 > 0$"},{key:"C",text:"$a_1^2 - 4a_0 > 0$"},{key:"D",text:"$A(1) > 0$, 且 $A(-1) < 0$"}],answer:"A",analysis:`【核心考点】：二阶离散系统朱利准则判据的三大不等式。
@@ -971,50 +968,50 @@ otin [2, 7]$，被完全滤除（增益为 0）；
 3. 所以恒有：
    $$X(e^{j(\\Omega + 2\\pi)}) = X(e^{j\\Omega})$$
 4. 因此 DTFT 的频谱必然是**以 $2\\pi$ 为周期的连续频域函数**。
-选 **A**。`},{id:"ss-c5-12",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"Z变换初值与终值定理",type:"single",difficulty:2,tags:["Z变换性质","初值定理","极限运算"],source:"广东工业大学837/809经典考题",stem:"因果序列 $f(k)$ 的 Z 变换为 $F(z) = \frac{z^2 + 2z}{z^2 - 1.2z + 0.32}$，则序列初始值 $f(0)$ 为：",options:[{key:"A",text:"1"},{key:"B",text:"2"},{key:"C",text:"0"},{key:"D",text:"3.2"}],answer:"A",analysis:`【核心考点】：单边 Z 变换初值定理的计算。
+选 **A**。`},{id:"ss-c5-12",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"Z变换初值与终值定理",type:"single",difficulty:2,tags:["Z变换性质","初值定理","极限运算"],source:"广东工业大学837/809经典考题",stem:"因果序列 $f(k)$ 的 Z 变换为 $F(z) = \\frac{z^2 + 2z}{z^2 - 1.2z + 0.32}$，则序列初始值 $f(0)$ 为：",options:[{key:"A",text:"1"},{key:"B",text:"2"},{key:"C",text:"0"},{key:"D",text:"3.2"}],answer:"A",analysis:`【核心考点】：单边 Z 变换初值定理的计算。
 
 1. 单边因果序列初值定理公式：
-   $$f(0) = \\lim_{z 	o \\infty} F(z)$$
+   $$f(0) = \\lim_{z \\to \\infty} F(z)$$
 2. 代入分式求极限：
-   $$f(0) = \\lim_{z 	o \\infty} \frac{z^2 + 2z}{z^2 - 1.2z + 0.32} = \\lim_{z 	o \\infty} \frac{1 + \frac{2}{z}}{1 - \frac{1.2}{z} + \frac{0.32}{z^2}} = \frac{1}{1} = 1$$
-故选 **A**。`},{id:"ss-c5-13",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"离散全通零极点共轭倒数",type:"judgment",difficulty:3,tags:["全通系统","镜像倒数","单位圆对称"],source:"广东工业大学837历年真题及绝杀32专题20",stem:"离散因果稳定全通系统（All-pass Filter）如果存在一个位于单位圆内的极点 $z_p = r e^{j	heta}\\,(r < 1)$，则其对应的传输零点必定位于单位圆外共轭镜像倒数位置 $z_0 = \frac{1}{z_p^*} = \frac{1}{r}e^{j	heta}$ 处。",options:[{key:"A",text:"正确（True）"},{key:"B",text:"错误（False）"}],answer:"A",analysis:`【核心考点】：离散全通系统零极点在单位圆内外的几何倒数对称性。
+   $$f(0) = \\lim_{z \\to \\infty} \\frac{z^2 + 2z}{z^2 - 1.2z + 0.32} = \\lim_{z \\to \\infty} \\frac{1 + \\frac{2}{z}}{1 - \\frac{1.2}{z} + \\frac{0.32}{z^2}} = \\frac{1}{1} = 1$$
+故选 **A**。`},{id:"ss-c5-13",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"离散全通零极点共轭倒数",type:"judgment",difficulty:3,tags:["全通系统","镜像倒数","单位圆对称"],source:"广东工业大学837历年真题及绝杀32专题20",stem:"离散因果稳定全通系统（All-pass Filter）如果存在一个位于单位圆内的极点 $z_p = r e^{j\\theta}\\,(r < 1)$，则其对应的传输零点必定位于单位圆外共轭镜像倒数位置 $z_0 = \\frac{1}{z_p^*} = \\frac{1}{r}e^{j\\theta}$ 处。",options:[{key:"A",text:"正确（True）"},{key:"B",text:"错误（False）"}],answer:"A",analysis:`【核心考点】：离散全通系统零极点在单位圆内外的几何倒数对称性。
 
 1. 一阶离散全通滤波器的标准形式为：
-   $$H_{ap}(z) = \frac{z^{-1} - z_p^*}{1 - z_p z^{-1}} = \frac{1 - z_p^* z}{z - z_p}$$
+   $$H_{ap}(z) = \\frac{z^{-1} - z_p^*}{1 - z_p z^{-1}} = \\frac{1 - z_p^* z}{z - z_p}$$
 2. 求其极点与零点：
    - 极点由分母决定：$z = z_p$（位于单位圆内）；
-   - 零点由分子决定：$1 - z_p^* z = 0 \\implies z = \frac{1}{z_p^*}$；
-3. 若极点为 $r e^{j	heta}$，则零点为 $\frac{1}{r e^{-j	heta}} = \frac{1}{r}e^{j	heta}$，模长为 $\frac{1}{r} > 1$，严格位于单位圆外部的共轭径向射线延长线上；
+   - 零点由分子决定：$1 - z_p^* z = 0 \\implies z = \\frac{1}{z_p^*}$；
+3. 若极点为 $r e^{j\\theta}$，则零点为 $\\frac{1}{r e^{-j\\theta}} = \\frac{1}{r}e^{j\\theta}$，模长为 $\\frac{1}{r} > 1$，严格位于单位圆外部的共轭径向射线延长线上；
 4. 这种几何对称性保证了在单位圆上矢量长度比值恒为常数，从而保持幅频响应恒等于 1。
-故陈述正确，选 **A**。`},{id:"ss-c5-14",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"部分分式展开求逆Z变换",type:"single",difficulty:3,tags:["逆Z变换","部分分式","除z展开法"],source:"广东工业大学837典型计算题",stem:"求象函数 $F(z) = \frac{z}{(z - 1)(z - 2)}$（因果收敛域 $|z| > 2$）的逆 Z 变换 $f(k)$：",options:[{key:"A",text:"$[2^k - 1]\varepsilon(k)$"},{key:"B",text:"$[1 - 2^k]\varepsilon(k)$"},{key:"C",text:"$[2^{k+1} - 1]\varepsilon(k)$"},{key:"D",text:"$[2^k + 1]\varepsilon(k)$"}],answer:"A",analysis:`【核心考点】：离散 Z 变换的“除以 $z$ 部分分式展开法”。
+故陈述正确，选 **A**。`},{id:"ss-c5-14",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"部分分式展开求逆Z变换",type:"single",difficulty:3,tags:["逆Z变换","部分分式","除z展开法"],source:"广东工业大学837典型计算题",stem:"求象函数 $F(z) = \\frac{z}{(z - 1)(z - 2)}$（因果收敛域 $|z| > 2$）的逆 Z 变换 $f(k)$：",options:[{key:"A",text:"$[2^k - 1]\\varepsilon(k)$"},{key:"B",text:"$[1 - 2^k]\\varepsilon(k)$"},{key:"C",text:"$[2^{k+1} - 1]\\varepsilon(k)$"},{key:"D",text:"$[2^k + 1]\\varepsilon(k)$"}],answer:"A",analysis:`【核心考点】：离散 Z 变换的“除以 $z$ 部分分式展开法”。
 
 1. 先将两边除以 $z$：
-   $$\frac{F(z)}{z} = \frac{1}{(z - 1)(z - 2)} = \frac{A}{z - 1} + \frac{B}{z - 2}$$
+   $$\\frac{F(z)}{z} = \\frac{1}{(z - 1)(z - 2)} = \\frac{A}{z - 1} + \\frac{B}{z - 2}$$
 2. 留数法求系数：
-   - $A = \\left[ \frac{1}{z - 2} \right]_{z = 1} = \frac{1}{1 - 2} = -1$；
-   - $B = \\left[ \frac{1}{z - 1} \right]_{z = 2} = \frac{1}{2 - 1} = 1$；
+   - $A = \\left[ \\frac{1}{z - 2} \\right]_{z = 1} = \\frac{1}{1 - 2} = -1$；
+   - $B = \\left[ \\frac{1}{z - 1} \\right]_{z = 2} = \\frac{1}{2 - 1} = 1$；
 3. 将 $z$ 乘回分子：
-   $$F(z) = -\frac{z}{z - 1} + \frac{z}{z - 2}$$
+   $$F(z) = -\\frac{z}{z - 1} + \\frac{z}{z - 2}$$
 4. 查标准因果逆变换对：
-   - $\frac{z}{z - 1} \\leftrightarrow \varepsilon(k)$；
-   - $\frac{z}{z - 2} \\leftrightarrow 2^k \varepsilon(k)$；
+   - $\\frac{z}{z - 1} \\leftrightarrow \\varepsilon(k)$；
+   - $\\frac{z}{z - 2} \\leftrightarrow 2^k \\varepsilon(k)$；
 5. 合并得：
-   $$f(k) = (2^k - 1)\varepsilon(k)$$
+   $$f(k) = (2^k - 1)\\varepsilon(k)$$
 选 **A**。`},{id:"ss-c5-15",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"离散系统极点位置与冲激响应波形",type:"single",difficulty:2,tags:["极点映射","时域波形","振荡衰减"],source:"广东工业大学837概念题",stem:"若离散一阶系统函数只有一个实数极点 $z_p = -0.6$，则该系统的单位样值响应 $h(k)$ 在时域呈现的波形特征是：",options:[{key:"A",text:"交替正负振荡且幅度指数衰减"},{key:"B",text:"单调指数衰减，保持正值"},{key:"C",text:"交替正负振荡且幅度指数发散"},{key:"D",text:"等幅持续正弦振荡"}],answer:"A",analysis:`【核心考点】：离散系统极点在实轴负半轴上的时域响应特征。
 
 1. 一阶因果系统冲激响应形式为：
-   $$h(k) = (z_p)^k \varepsilon(k) = (-0.6)^k \varepsilon(k)$$
+   $$h(k) = (z_p)^k \\varepsilon(k) = (-0.6)^k \\varepsilon(k)$$
 2. 符号变化：由于底数为负数，当 $k$ 取偶数时数值为正，当 $k$ 取奇数时数值为负，表现出**一正一负交替振荡跳变**；
 3. 模长变化：由于极点模长 $|z_p| = 0.6 < 1$，包络线按 $(0.6)^k$ 指数衰减趋向于 0；
 4. 综合特征为：**正负交替振荡且幅度按指数包络衰减**。
 选 **A**。`},{id:"ss-c5-16",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"单位圆上极点与临界稳定",type:"judgment",difficulty:3,tags:["单位圆极点","重极点","发散判据"],source:"广东工业大学837/809稳定性专题",stem:"若离散系统的系统函数在单位圆 $|z| = 1$ 上具有二重或更高重数的极点，则该系统必定是不稳定的（响应随时间发散）。",options:[{key:"A",text:"正确（True）"},{key:"B",text:"错误（False）"}],answer:"A",analysis:`【核心考点】：单位圆重极点的时域发散性质。
 
-1. 若在单位圆 $z = 1$ 上有单极点，时域对应阶跃信号 $\varepsilon(k)$（等幅有界，为临界稳定）；
+1. 若在单位圆 $z = 1$ 上有单极点，时域对应阶跃信号 $\\varepsilon(k)$（等幅有界，为临界稳定）；
 2. 但若在单位圆上有 $m$ 阶（$m \\ge 2$）重极点，根据 Z 域微分性质，部分分式逆变换后将激发出自变量正比例项：
-   $$\frac{z}{(z - 1)^2} \\stackrel{\\mathcal{Z}^{-1}}{\\longleftrightarrow} k \varepsilon(k)$$
-3. 随着时间 $k 	o \\infty$，项 $k$ 将线性无限增大发散；
+   $$\\frac{z}{(z - 1)^2} \\stackrel{\\mathcal{Z}^{-1}}{\\longleftrightarrow} k \\varepsilon(k)$$
+3. 随着时间 $k \\to \\infty$，项 $k$ 将线性无限增大发散；
 4. 因此单位圆上只要存在重极点，系统冲激响应必发散，必定属于**不稳定系统**。
-故陈述正确，选 **A**。`},{id:"ss-c5-17",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"时域卷积频域乘积性质",type:"single",difficulty:2,tags:["Z变换性质","时域卷积","基本定理"],source:"广东工业大学837大纲核心知识点",stem:"若序列 $x_1(k)$ 的 Z 变换为 $X_1(z)$（收敛域 $R_1$），$x_2(k)$ 的 Z 变换为 $X_2(z)$（收敛域 $R_2$），则两者的卷积和 $y(k) = x_1(k) * x_2(k)$ 的 Z 变换 $Y(z)$ 为：",options:[{key:"A",text:"$X_1(z) X_2(z)$，收敛域至少为 $R_1 \\cap R_2$"},{key:"B",text:"$X_1(z) + X_2(z)$，收敛域为 $R_1 \\cup R_2$"},{key:"C",text:"$\frac{1}{2\\pi j}\\oint X_1(v) X_2(z/v) v^{-1} dv$"},{key:"D",text:"$X_1(z) * X_2(z)$"}],answer:"A",analysis:`【核心考点】：时域卷积对应 Z 域代数乘积定理及收敛域交集。
+故陈述正确，选 **A**。`},{id:"ss-c5-17",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"时域卷积频域乘积性质",type:"single",difficulty:2,tags:["Z变换性质","时域卷积","基本定理"],source:"广东工业大学837大纲核心知识点",stem:"若序列 $x_1(k)$ 的 Z 变换为 $X_1(z)$（收敛域 $R_1$），$x_2(k)$ 的 Z 变换为 $X_2(z)$（收敛域 $R_2$），则两者的卷积和 $y(k) = x_1(k) * x_2(k)$ 的 Z 变换 $Y(z)$ 为：",options:[{key:"A",text:"$X_1(z) X_2(z)$，收敛域至少为 $R_1 \\cap R_2$"},{key:"B",text:"$X_1(z) + X_2(z)$，收敛域为 $R_1 \\cup R_2$"},{key:"C",text:"$\\frac{1}{2\\pi j}\\oint X_1(v) X_2(z/v) v^{-1} dv$"},{key:"D",text:"$X_1(z) * X_2(z)$"}],answer:"A",analysis:`【核心考点】：时域卷积对应 Z 域代数乘积定理及收敛域交集。
 
 1. 时域卷积定理：
    $$\\mathcal{Z}\\{x_1(k) * x_2(k)\\} = X_1(z) \\cdot X_2(z)$$
@@ -1022,7 +1019,7 @@ otin [2, 7]$，被完全滤除（增益为 0）；
 选 **A**。`},{id:"ss-c5-18",subject:"广工837/809-信号与系统",chapter:"第五章：Z变换与离散系统",section:"离散系统的频率响应几何确定法",type:"single",difficulty:3,tags:["几何确定法","幅频响应","零极点向量"],source:"广东工业大学837/809期末与考研真题",stem:"在复 $z$ 平面上采用几何矢量法确定离散系统在频率 $\\Omega$ 处的幅频响应时，若在单位圆上的测试点 $e^{j\\Omega}$ 极度靠近系统的某个极点 $z_p$，则该频率处的幅频增益响应将：",options:[{key:"A",text:"出现尖锐峰值（增益极大）"},{key:"B",text:"出现深坑下陷（增益衰减为零）"},{key:"C",text:"保持为 1 不变"},{key:"D",text:"发生 $180^\\circ$ 相位反转且增益不变"}],answer:"A",analysis:`【核心考点】：离散系统频率响应的零极点几何矢量法。
 
 1. 几何确定法幅频公式：
-   $$|H(e^{j\\Omega})| = \frac{\\prod_{m} |e^{j\\Omega} - z_{0m}|}{\\prod_{n} |e^{j\\Omega} - z_{pn}|} = \frac{	ext{各零点矢量的长度之积}}{	ext{各极点矢量的长度之积}}$$
+   $$|H(e^{j\\Omega})| = \\frac{\\prod_{m} |e^{j\\Omega} - z_{0m}|}{\\prod_{n} |e^{j\\Omega} - z_{pn}|} = \\frac{\\text{各零点矢量的长度之积}}{\\text{各极点矢量的长度之积}}$$
 2. 当测试点 $e^{j\\Omega}$ 沿单位圆逆时针移动到某个靠近单位圆的极点 $z_p$ 附近时，对应的分母极点矢量长度 $|e^{j\\Omega} - z_p|$ 变得极小；
 3. 分母极小导致整个商数急剧增大，从而在幅频特性曲线上形成尖锐的**增益峰值（共振峰）**。
 （反之，若靠近零点则由于分子极小而形成深坑陷波）。
@@ -1064,10 +1061,10 @@ otin [2, 7]$，被完全滤除（增益为 0）；
 2. 若计算发现 $A(1) = 0$，说明多项式必含有因式 $(z - 1)$，即 $z = 1$ 恰好是该系统的特征极点；
 3. 极点 $z = 1$ 的模长 $|z| = 1$，正好落在**单位圆周边界**上，对应的时域模态为单位阶跃 $\\varepsilon[k]$（等幅持续）；
 4. 因此该系统属于**临界稳定**，而非“渐近稳定”。若存在重根更会引起发散不稳定。
-故题干陈述错误，选 **B**。`},{id:"ss-c6-01",subject:"广工837/809-信号与系统",chapter:"第六章：系统状态变量与信号流图",section:"梅森增益公式",type:"single",difficulty:2,tags:["梅森公式","信号流图","系统函数"],source:"广东工业大学837/809核心考点",stem:"应用梅森增益公式（Mason Gain Formula）求解系统的传递函数 $H(s) = \frac{1}{\\Delta} \\sum_{k} P_k \\Delta_k$ 中，特征行列式 $\\Delta$ 的表达式为：",options:[{key:"A",text:"$1 - \\sum L_i + \\sum L_i L_j - \\sum L_i L_j L_k + \\dots$"},{key:"B",text:"$1 + \\sum L_i + \\sum L_i L_j + \\dots$"},{key:"C",text:"$1 - \\sum L_i - \\sum L_i L_j - \\dots$"},{key:"D",text:"$\\sum P_k L_k$"}],answer:"A",analysis:`【核心考点】：梅森增益公式特征多项式 $\\Delta$ 的标准定义式。
+故题干陈述错误，选 **B**。`},{id:"ss-c6-01",subject:"广工837/809-信号与系统",chapter:"第六章：系统状态变量与信号流图",section:"梅森增益公式",type:"single",difficulty:2,tags:["梅森公式","信号流图","系统函数"],source:"广东工业大学837/809核心考点",stem:"应用梅森增益公式（Mason Gain Formula）求解系统的传递函数 $H(s) = \\frac{1}{\\Delta} \\sum_{k} P_k \\Delta_k$ 中，特征行列式 $\\Delta$ 的表达式为：",options:[{key:"A",text:"$1 - \\sum L_i + \\sum L_i L_j - \\sum L_i L_j L_k + \\dots$"},{key:"B",text:"$1 + \\sum L_i + \\sum L_i L_j + \\dots$"},{key:"C",text:"$1 - \\sum L_i - \\sum L_i L_j - \\dots$"},{key:"D",text:"$\\sum P_k L_k$"}],answer:"A",analysis:`【核心考点】：梅森增益公式特征多项式 $\\Delta$ 的标准定义式。
 
 1. 梅森增益公式是求解复杂信号流图或控制框图系统函数的通用法则：
-   $$H(s) = \frac{1}{\\Delta} \\sum_{k} P_k \\Delta_k$$
+   $$H(s) = \\frac{1}{\\Delta} \\sum_{k} P_k \\Delta_k$$
 2. 系统特征行列式 $\\Delta$ 的定义：
    $$\\Delta = 1 - \\sum L_i + \\sum L_i L_j - \\sum L_i L_j L_k + \\dots$$
    - $\\sum L_i$ 为所有单独回路的回路增益之和；
@@ -1078,7 +1075,7 @@ otin [2, 7]$，被完全滤除（增益为 0）；
 
 1. **状态方程**：由一阶常微分方程组组成，描述内部状态变量向量 $\\mathbf{x}(t)$ 的时域变化率：
    $$\\dot{\\mathbf{x}}(t) = \\mathbf{A}\\mathbf{x}(t) + \\mathbf{b}f(t)$$
-   其中 $\\mathbf{A}$ 为 $n 	imes n$ 系统矩阵，$\\mathbf{b}$ 为输入向量；
+   其中 $\\mathbf{A}$ 为 $n \\times n$ 系统矩阵，$\\mathbf{b}$ 为输入向量；
 2. **输出方程**：由代数方程组成，描述系统外部输出 $y(t)$ 与当前状态和当前输入的代数映射：
    $$y(t) = \\mathbf{c}^T \\mathbf{x}(t) + d f(t)$$
    其中 $\\mathbf{c}^T$ 为输出向量，$d$ 为直接传输标量。
@@ -1091,11 +1088,11 @@ otin [2, 7]$，被完全滤除（增益为 0）；
 3. 对输出方程取拉氏变换：
    $$Y(s) = \\mathbf{c}^T \\mathbf{X}(s) + d F(s) = [\\mathbf{c}^T(s\\mathbf{I} - \\mathbf{A})^{-1}\\mathbf{b} + d] F(s)$$
 4. 两边除以输入 $F(s)$ 得系统函数：
-   $$H(s) = \frac{Y(s)}{F(s)} = \\mathbf{c}^T(s\\mathbf{I} - \\mathbf{A})^{-1}\\mathbf{b} + d$$
+   $$H(s) = \\frac{Y(s)}{F(s)} = \\mathbf{c}^T(s\\mathbf{I} - \\mathbf{A})^{-1}\\mathbf{b} + d$$
 选 **A**。`},{id:"ss-c6-04",subject:"广工837/809-信号与系统",chapter:"第六章：系统状态变量与信号流图",section:"状态变量选取原则",type:"single",difficulty:2,tags:["状态变量","物理电路","独立储能"],source:"广东工业大学837基础概念",stem:"在集中参数动态电路系统中，选取状态变量的标准物理原则通常是选取：",options:[{key:"A",text:"各独立电容的电压 $u_C$ 与各独立电感的电流 $i_L$"},{key:"B",text:"各电阻两端的端电压 $u_R$"},{key:"C",text:"输入电压源与电流源的大小"},{key:"D",text:"电路中任意节点的电位"}],answer:"A",analysis:`【核心考点】：电路网络状态变量的物理本质与选取准则。
 
 1. 状态变量必须能够完全表征系统在任意时刻所积蓄的全部物理能量和历史信息；
-2. 在电网络中，储能元件为电容（电场储能 $W_E = \frac{1}{2}C u_C^2$）和电感（磁场储能 $W_M = \frac{1}{2}L i_L^2$）；
+2. 在电网络中，储能元件为电容（电场储能 $W_E = \\frac{1}{2}C u_C^2$）和电感（磁场储能 $W_M = \\frac{1}{2}L i_L^2$）；
 3. 且根据换路定则，电容电压 $u_C$ 与电感电流 $i_L$ 不能突变，连续记忆系统状态；
 4. 因此标准状态变量应选取**各独立电容的端电压 $u_C$** 和**各独立电感的支路电流 $i_L$**。
 选 **A**。`},{id:"ss-c6-05",subject:"广工837/809-信号与系统",chapter:"第六章：系统状态变量与信号流图",section:"离散系统直接II型框图状态",type:"single",difficulty:3,tags:["直接II型","典范型","延迟单元"],source:"广东工业大学837/809经典真题",stem:"对于二阶离散系统，直接 II 型（Direct Form II，又称典范型/规范型）结构相比于直接 I 型结构的最显著工程优势是：",options:[{key:"A",text:"所需单位延迟单元（$z^{-1}$ 存储器）数量减半，达到理论最少个数"},{key:"B",text:"不需要任何加法器"},{key:"C",text:"系统绝对不会产生溢出失真"},{key:"D",text:"只能用于全通滤波器"}],answer:"A",analysis:`【核心考点】：离散系统直接 II 型（Canonical Form 典范型）结构特性。
@@ -1114,15 +1111,15 @@ otin [2, 7]$，被完全滤除（增益为 0）；
    $$\\mathbf{x}(k + 1) = \\mathbf{A}\\mathbf{x}(k) + \\mathbf{b}f(k)$$
 2. 离散输出方程描述当前时刻系统响应输出：
    $$y(k) = \\mathbf{c}^T\\mathbf{x}(k) + d f(k)$$
-选 **A**。`},{id:"ss-c6-08",subject:"广工837/809-信号与系统",chapter:"第六章：系统状态变量与信号流图",section:"特征多项式与系统极点",type:"single",difficulty:2,tags:["特征方程","系统矩阵","极点求解"],source:"广东工业大学837高频题",stem:"已知连续系统的状态矩阵为 $\\mathbf{A} = \begin{bmatrix} 0 & 1 \\ -2 & -3 \\end{bmatrix}$，则该系统的特征多项式 $\\det(s\\mathbf{I} - \\mathbf{A})$ 及其特征根（极点）为：",options:[{key:"A",text:"$s^2 + 3s + 2 = 0$，极点为 $-1, -2$"},{key:"B",text:"$s^2 - 3s + 2 = 0$，极点为 $1, 2$"},{key:"C",text:"$s^2 + 2s + 3 = 0$，极点为 $-1, -3$"},{key:"D",text:"$s^2 - 2 = 0$，极点为 $\\pm \\sqrt{2}$"}],answer:"A",analysis:`【核心考点】：由状态矩阵 $\\mathbf{A}$ 求解系统特征方程与固有极点。
+选 **A**。`},{id:"ss-c6-08",subject:"广工837/809-信号与系统",chapter:"第六章：系统状态变量与信号流图",section:"特征多项式与系统极点",type:"single",difficulty:2,tags:["特征方程","系统矩阵","极点求解"],source:"广东工业大学837高频题",stem:"已知连续系统的状态矩阵为 $\\mathbf{A} = \\begin{bmatrix} 0 & 1 \\ -2 & -3 \\end{bmatrix}$，则该系统的特征多项式 $\\det(s\\mathbf{I} - \\mathbf{A})$ 及其特征根（极点）为：",options:[{key:"A",text:"$s^2 + 3s + 2 = 0$，极点为 $-1, -2$"},{key:"B",text:"$s^2 - 3s + 2 = 0$，极点为 $1, 2$"},{key:"C",text:"$s^2 + 2s + 3 = 0$，极点为 $-1, -3$"},{key:"D",text:"$s^2 - 2 = 0$，极点为 $\\pm \\sqrt{2}$"}],answer:"A",analysis:`【核心考点】：由状态矩阵 $\\mathbf{A}$ 求解系统特征方程与固有极点。
 
 1. 构造特征矩阵 $s\\mathbf{I} - \\mathbf{A}$：
-   $$s\\mathbf{I} - \\mathbf{A} = s \begin{bmatrix} 1 & 0 \\ 0 & 1 \\end{bmatrix} - \begin{bmatrix} 0 & 1 \\ -2 & -3 \\end{bmatrix} = \begin{bmatrix} s & -1 \\ 2 & s + 3 \\end{bmatrix}$$
+   $$s\\mathbf{I} - \\mathbf{A} = s \\begin{bmatrix} 1 & 0 \\ 0 & 1 \\end{bmatrix} - \\begin{bmatrix} 0 & 1 \\ -2 & -3 \\end{bmatrix} = \\begin{bmatrix} s & -1 \\ 2 & s + 3 \\end{bmatrix}$$
 2. 计算行列式：
    $$\\det(s\\mathbf{I} - \\mathbf{A}) = s(s + 3) - (-1)(2) = s^2 + 3s + 2$$
 3. 特征方程令为零：
    $$s^2 + 3s + 2 = (s + 1)(s + 2) = 0 \\implies s_1 = -1, \\, s_2 = -2$$
-故极点为 $-1$ 和 $-2$。选 **A**。`},{id:"ss-c6-09",subject:"广工837/809-信号与系统",chapter:"第六章：系统状态变量与信号流图",section:"单回路反馈梅森公式",type:"single",difficulty:2,tags:["反馈控制","闭环增益","单回路"],source:"广东工业大学837/809经典基础题",stem:"前向通路增益为 $G(s)$、负反馈支路增益为 $H_b(s)$ 的典型负反馈控制系统，其闭环传递函数为：",options:[{key:"A",text:"$\frac{G(s)}{1 + G(s)H_b(s)}$"},{key:"B",text:"$\frac{G(s)}{1 - G(s)H_b(s)}$"},{key:"C",text:"$\frac{1}{1 + G(s)H_b(s)}$"},{key:"D",text:"$G(s)[1 + H_b(s)]$"}],answer:"A",analysis:`【核心考点】：闭环负反馈系统的梅森公式推导。
+故极点为 $-1$ 和 $-2$。选 **A**。`},{id:"ss-c6-09",subject:"广工837/809-信号与系统",chapter:"第六章：系统状态变量与信号流图",section:"单回路反馈梅森公式",type:"single",difficulty:2,tags:["反馈控制","闭环增益","单回路"],source:"广东工业大学837/809经典基础题",stem:"前向通路增益为 $G(s)$、负反馈支路增益为 $H_b(s)$ 的典型负反馈控制系统，其闭环传递函数为：",options:[{key:"A",text:"$\\frac{G(s)}{1 + G(s)H_b(s)}$"},{key:"B",text:"$\\frac{G(s)}{1 - G(s)H_b(s)}$"},{key:"C",text:"$\\frac{1}{1 + G(s)H_b(s)}$"},{key:"D",text:"$G(s)[1 + H_b(s)]$"}],answer:"A",analysis:`【核心考点】：闭环负反馈系统的梅森公式推导。
 
 1. 只有一条前向通路：$P_1 = G(s)$；
 2. 只有一个负反馈回路：由于反馈为负，回路增益为 $L_1 = -G(s)H_b(s)$；
@@ -1130,10 +1127,10 @@ otin [2, 7]$，被完全滤除（增益为 0）；
    $$\\Delta = 1 - L_1 = 1 - [-G(s)H_b(s)] = 1 + G(s)H_b(s)$$
 4. 回路与前向通路相接触，其余子式 $\\Delta_1 = 1$；
 5. 由梅森公式：
-   $$H(s) = \frac{P_1 \\Delta_1}{\\Delta} = \frac{G(s)}{1 + G(s)H_b(s)}$$
+   $$H(s) = \\frac{P_1 \\Delta_1}{\\Delta} = \\frac{G(s)}{1 + G(s)H_b(s)}$$
 选 **A**。`},{id:"ss-c6-10",subject:"广工837/809-信号与系统",chapter:"第六章：系统状态变量与信号流图",section:"状态变量微分积分器对应",type:"single",difficulty:2,tags:["模拟框图","积分器输出","状态空间"],source:"广东工业大学837核心考点",stem:"在模拟计算机连续系统模拟结构图（由积分器、加法器、数乘器组成）中，通常规定选择哪个节点作为系统的状态变量：",options:[{key:"A",text:"每个积分器的输出端信号"},{key:"B",text:"每个积分器的输入端信号"},{key:"C",text:"每个加法器的输入端信号"},{key:"D",text:"系统的最终输出端"}],answer:"A",analysis:`【核心考点】：连续系统框图中状态变量的经典选取规范。
 
-1. 积分器的时域关系为：输出 $x_i(t) = \\int_{-\\infty}^t u_i(	au)d	au \\implies \\dot{x}_i(t) = u_i(t)$；
+1. 积分器的时域关系为：输出 $x_i(t) = \\int_{-\\infty}^t u_i(\\tau)d\\tau \\implies \\dot{x}_i(t) = u_i(t)$；
 2. 若将**每个积分器的输出端信号**定义为状态变量 $x_i(t)$，则**积分器的输入端信号恰好自动对应其一阶导数 $\\dot{x}_i(t)$**；
 3. 这样一来，积分器输入端所汇聚的加法器代数式，直接自然构成了状态微分方程 $\\dot{\\mathbf{x}}(t) = \\mathbf{A}\\mathbf{x}(t) + \\mathbf{b}f(t)$！
 4. 这种选取方法简洁、严谨且标准化。
@@ -1165,42 +1162,42 @@ otin [2, 7]$，被完全滤除（增益为 0）；
 
 1. 时域信号自身相乘：$y(t) = f(t) \\cdot f(t)$；
 2. 由频域卷积定理：
-   $$Y(j\\omega) = \frac{1}{2\\pi} [F(j\\omega) * F(j\\omega)]$$
+   $$Y(j\\omega) = \\frac{1}{2\\pi} [F(j\\omega) * F(j\\omega)]$$
 3. 频带展宽法则：
    原信号频谱 $F(j\\omega)$ 限带于 $[-\\omega_m, \\omega_m]$；
    两个区间长度为 $2\\omega_m$ 的频谱做卷积，非零区域变为 $[-\\omega_m - \\omega_m, \\omega_m + \\omega_m] = [-2\\omega_m, 2\\omega_m]$；
    因此 $y(t)$ 的最高截止角频率扩大为 $\\omega_{m, y} = 2\\omega_m$；
 4. 由奈奎斯特抽样定理，最小抽样频率为最高频率的 2 倍：
    $$\\omega_s \\ge 2 \\omega_{m, y} = 2(2\\omega_m) = 4\\omega_m$$
-故选 **A**。`},{id:"ss-c7-02",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"双频相乘信号采样率",type:"single",difficulty:2,tags:["2022年837真题","抽样频率","频带叠加"],source:"广东工业大学2022年837全国统考真题第8题",stem:"已知连续信号 $f_1(t)$ 的最高频率为 $100	ext{ Hz}$，$f_2(t)$ 的最高频率为 $200	ext{ Hz}$。若将两信号相乘构成新信号 $y(t) = f_1(t)f_2(t)$，则对 $y(t)$ 进行理想抽样时的奈奎斯特频率为：",options:[{key:"A",text:"$600	ext{ Hz}$"},{key:"B",text:"$400	ext{ Hz}$"},{key:"C",text:"$300	ext{ Hz}$"},{key:"D",text:"$200	ext{ Hz}$"}],answer:"A",analysis:`【核心考点】：两不同带限信号时域相乘后的奈奎斯特抽样速率计算。
+故选 **A**。`},{id:"ss-c7-02",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"双频相乘信号采样率",type:"single",difficulty:2,tags:["2022年837真题","抽样频率","频带叠加"],source:"广东工业大学2022年837全国统考真题第8题",stem:"已知连续信号 $f_1(t)$ 的最高频率为 $100\\text{ Hz}$，$f_2(t)$ 的最高频率为 $200\\text{ Hz}$。若将两信号相乘构成新信号 $y(t) = f_1(t)f_2(t)$，则对 $y(t)$ 进行理想抽样时的奈奎斯特频率为：",options:[{key:"A",text:"$600\\text{ Hz}$"},{key:"B",text:"$400\\text{ Hz}$"},{key:"C",text:"$300\\text{ Hz}$"},{key:"D",text:"$200\\text{ Hz}$"}],answer:"A",analysis:`【核心考点】：两不同带限信号时域相乘后的奈奎斯特抽样速率计算。
 
-1. 时域相乘对应频域卷积：$Y(\\omega) = \frac{1}{2\\pi}[F_1(\\omega) * F_2(\\omega)]$；
+1. 时域相乘对应频域卷积：$Y(\\omega) = \\frac{1}{2\\pi}[F_1(\\omega) * F_2(\\omega)]$；
 2. 卷积后新信号的最高上限频率等于两信号上限频率之和：
-   $$f_{m, y} = f_{m1} + f_{m2} = 100	ext{ Hz} + 200	ext{ Hz} = 300	ext{ Hz}$$
+   $$f_{m, y} = f_{m1} + f_{m2} = 100\\text{ Hz} + 200\\text{ Hz} = 300\\text{ Hz}$$
 3. 根据低通奈奎斯特抽样定理：
-   $$f_s \\ge 2 f_{m, y} = 2 	imes 300	ext{ Hz} = 600	ext{ Hz}$$
-故该信号的奈奎斯特频率为 **600 Hz**。选 **A**。`},{id:"ss-c7-03",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"理想低通滤波信号重构",type:"single",difficulty:3,tags:["抽样定理","信号恢复","内插公式"],source:"广东工业大学837/809核心考点",stem:"以采样间隔 $T_s$ 对带限信号 $f(t)$（最高截止频率 $\\omega_m$ 满足 $\\omega_s = \frac{2\\pi}{T_s} \\ge 2\\omega_m$）进行理想冲激抽样后，通过截止频率为 $\frac{\\omega_s}{2}$、增益为 $T_s$ 的理想低通滤波器恢复原信号的内插重构公式（Whittaker-Shannon 抽样公式）为：",options:[{key:"A",text:"$f(t) = \\sum_{n=-\\infty}^\\infty f(n T_s) 	ext{Sa}\\left(\frac{\\omega_s}{2}(t - n T_s)\right)$"},{key:"B",text:"$f(t) = \\sum_{n=-\\infty}^\\infty f(n T_s) \\delta(t - n T_s)$"},{key:"C",text:"$f(t) = \\sum_{n=-\\infty}^\\infty f(n T_s) \\cos(\\omega_s t)$"},{key:"D",text:"$f(t) = \frac{1}{T_s} \\sum_{n=-\\infty}^\\infty f(n T_s) 	ext{rect}(t - n T_s)$"}],answer:"A",analysis:`【核心考点】：时域抽样定理的 Whittaker-Shannon 信号重构内插公式。
+   $$f_s \\ge 2 f_{m, y} = 2 \\times 300\\text{ Hz} = 600\\text{ Hz}$$
+故该信号的奈奎斯特频率为 **600 Hz**。选 **A**。`},{id:"ss-c7-03",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"理想低通滤波信号重构",type:"single",difficulty:3,tags:["抽样定理","信号恢复","内插公式"],source:"广东工业大学837/809核心考点",stem:"以采样间隔 $T_s$ 对带限信号 $f(t)$（最高截止频率 $\\omega_m$ 满足 $\\omega_s = \\frac{2\\pi}{T_s} \\ge 2\\omega_m$）进行理想冲激抽样后，通过截止频率为 $\\frac{\\omega_s}{2}$、增益为 $T_s$ 的理想低通滤波器恢复原信号的内插重构公式（Whittaker-Shannon 抽样公式）为：",options:[{key:"A",text:"$f(t) = \\sum_{n=-\\infty}^\\infty f(n T_s) \\text{Sa}\\left(\\frac{\\omega_s}{2}(t - n T_s)\\right)$"},{key:"B",text:"$f(t) = \\sum_{n=-\\infty}^\\infty f(n T_s) \\delta(t - n T_s)$"},{key:"C",text:"$f(t) = \\sum_{n=-\\infty}^\\infty f(n T_s) \\cos(\\omega_s t)$"},{key:"D",text:"$f(t) = \\frac{1}{T_s} \\sum_{n=-\\infty}^\\infty f(n T_s) \\text{rect}(t - n T_s)$"}],answer:"A",analysis:`【核心考点】：时域抽样定理的 Whittaker-Shannon 信号重构内插公式。
 
 1. 冲激抽样信号为：
    $$f_s(t) = \\sum_{n=-\\infty}^\\infty f(n T_s) \\delta(t - n T_s)$$
 2. 理想低通滤波器的冲激响应为抽样函数：
-   $$h(t) = 	ext{Sa}\\left(\frac{\\omega_s}{2} t\right)$$
+   $$h(t) = \\text{Sa}\\left(\\frac{\\omega_s}{2} t\\right)$$
 3. 抽样信号通过低通滤波器时，时域响应等于两者做卷积：
-   $$f(t) = f_s(t) * h(t) = \\left[ \\sum_{n=-\\infty}^\\infty f(n T_s) \\delta(t - n T_s) \right] * 	ext{Sa}\\left(\frac{\\omega_s}{2} t\right)$$
+   $$f(t) = f_s(t) * h(t) = \\left[ \\sum_{n=-\\infty}^\\infty f(n T_s) \\delta(t - n T_s) \\right] * \\text{Sa}\\left(\\frac{\\omega_s}{2} t\\right)$$
 4. 利用冲激卷积的平移性质得到：
-   $$f(t) = \\sum_{n=-\\infty}^\\infty f(n T_s) 	ext{Sa}\\left(\frac{\\omega_s}{2}(t - n T_s)\right)$$
-选 **A**。`},{id:"ss-c7-04",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"尺度与时移抽样频率",type:"single",difficulty:2,tags:["2025年809真题","尺度变换","抽样频率"],source:"广东工业大学2025年809全国统考真题第7题",stem:"若对带限连续信号 $f(t)$ 进行理想采样，其奈奎斯特频率为 $f_s	ext{ Hz}$。则时移与尺度变换信号 $f\\left(\frac{1}{3}t - 2\right)$ 的奈奎斯特采样频率为：",options:[{key:"A",text:"$\frac{1}{3}f_s	ext{ Hz}$"},{key:"B",text:"$3f_s	ext{ Hz}$"},{key:"C",text:"$f_s	ext{ Hz}$"},{key:"D",text:"$\frac{1}{9}f_s	ext{ Hz}$"}],answer:"A",analysis:`【核心考点】：傅里叶变换时移与尺度变换对最高带宽的影响。
+   $$f(t) = \\sum_{n=-\\infty}^\\infty f(n T_s) \\text{Sa}\\left(\\frac{\\omega_s}{2}(t - n T_s)\\right)$$
+选 **A**。`},{id:"ss-c7-04",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"尺度与时移抽样频率",type:"single",difficulty:2,tags:["2025年809真题","尺度变换","抽样频率"],source:"广东工业大学2025年809全国统考真题第7题",stem:"若对带限连续信号 $f(t)$ 进行理想采样，其奈奎斯特频率为 $f_s\\text{ Hz}$。则时移与尺度变换信号 $f\\left(\\frac{1}{3}t - 2\\right)$ 的奈奎斯特采样频率为：",options:[{key:"A",text:"$\\frac{1}{3}f_s\\text{ Hz}$"},{key:"B",text:"$3f_s\\text{ Hz}$"},{key:"C",text:"$f_s\\text{ Hz}$"},{key:"D",text:"$\\frac{1}{9}f_s\\text{ Hz}$"}],answer:"A",analysis:`【核心考点】：傅里叶变换时移与尺度变换对最高带宽的影响。
 
 1. 设原信号 $f(t)$ 的最高截止频率为 $f_m$，其奈奎斯特采样频率为 $f_s = 2f_m$；
-2. 对信号进行自变量变换 $g(t) = f(\frac{1}{3}t - 2)$：
+2. 对信号进行自变量变换 $g(t) = f(\\frac{1}{3}t - 2)$：
    - 时移 $-2$ 产生频域线性相位偏移 $e^{-j 2\\omega}$，完全不改变频带幅度范围；
-   - 尺度变换因子为 $a = \frac{1}{3} < 1$，时域信号被展宽为原来的 3 倍；
-3. 由尺度性质 $f(at) \\leftrightarrow \frac{1}{|a|}F(\frac{\\omega}{a})$：
-   频域被压缩除以 3，新信号的最高上限频率缩小为原信号的 $\frac{1}{3}$：
-   $$f_{m, g} = \frac{1}{3}f_m$$
+   - 尺度变换因子为 $a = \\frac{1}{3} < 1$，时域信号被展宽为原来的 3 倍；
+3. 由尺度性质 $f(at) \\leftrightarrow \\frac{1}{|a|}F(\\frac{\\omega}{a})$：
+   频域被压缩除以 3，新信号的最高上限频率缩小为原信号的 $\\frac{1}{3}$：
+   $$f_{m, g} = \\frac{1}{3}f_m$$
 4. 因此新信号的奈奎斯特抽样频率为：
-   $$f_{s, g} = 2 f_{m, g} = 2 \\left(\frac{1}{3}f_m\right) = \frac{1}{3} (2f_m) = \frac{1}{3}f_s$$
-选 **A**。`},{id:"ss-c7-05",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"卷积信号奈奎斯特抽样频率",type:"single",difficulty:3,tags:["时域卷积","频域相乘","最小带宽"],source:"广东工业大学837/809经典题型",stem:"已知信号 $f_1(t)$ 的最高角频率为 $\\omega_{m1} = 100\\pi$，信号 $f_2(t)$ 的最高角频率为 $\\omega_{m2} = 300\\pi$。若新信号为时域卷积信号 $y(t) = f_1(t) * f_2(t)$，则对其无失真抽样的最小奈奎斯特角频率 $\\omega_s$ 为：",options:[{key:"A",text:"$200\\pi	ext{ rad/s}$"},{key:"B",text:"$400\\pi	ext{ rad/s}$"},{key:"C",text:"$600\\pi	ext{ rad/s}$"},{key:"D",text:"$800\\pi	ext{ rad/s}$"}],answer:"A",analysis:`【核心考点】：两信号卷积后频域为代数相乘，频带取交集（以窄带为准）。
+   $$f_{s, g} = 2 f_{m, g} = 2 \\left(\\frac{1}{3}f_m\\right) = \\frac{1}{3} (2f_m) = \\frac{1}{3}f_s$$
+选 **A**。`},{id:"ss-c7-05",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"卷积信号奈奎斯特抽样频率",type:"single",difficulty:3,tags:["时域卷积","频域相乘","最小带宽"],source:"广东工业大学837/809经典题型",stem:"已知信号 $f_1(t)$ 的最高角频率为 $\\omega_{m1} = 100\\pi$，信号 $f_2(t)$ 的最高角频率为 $\\omega_{m2} = 300\\pi$。若新信号为时域卷积信号 $y(t) = f_1(t) * f_2(t)$，则对其无失真抽样的最小奈奎斯特角频率 $\\omega_s$ 为：",options:[{key:"A",text:"$200\\pi\\text{ rad/s}$"},{key:"B",text:"$400\\pi\\text{ rad/s}$"},{key:"C",text:"$600\\pi\\text{ rad/s}$"},{key:"D",text:"$800\\pi\\text{ rad/s}$"}],answer:"A",analysis:`【核心考点】：两信号卷积后频域为代数相乘，频带取交集（以窄带为准）。
 
 1. 时域卷积定理：
    $$Y(j\\omega) = F_1(j\\omega) \\cdot F_2(j\\omega)$$
@@ -1211,47 +1208,47 @@ otin [2, 7]$，被完全滤除（增益为 0）；
 3. 因此卷积信号的最高频率受限于较窄的那个信号：
    $$\\omega_{m, y} = \\min(\\omega_{m1}, \\omega_{m2}) = 100\\pi$$
 4. 奈奎斯特抽样角频率为：
-   $$\\omega_s \\ge 2 \\omega_{m, y} = 2 	imes 100\\pi = 200\\pi	ext{ rad/s}$$
+   $$\\omega_s \\ge 2 \\omega_{m, y} = 2 \\times 100\\pi = 200\\pi\\text{ rad/s}$$
 【注意辨析】：
 - 时域相乘 $\\implies$ 频域卷积 $\\implies$ 频带相加；
 - 时域卷积 $\\implies$ 频域相乘 $\\implies$ 频带取小（取交集）。
-故选 **A**。`},{id:"ss-c7-06",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"时域压缩尺度变换采样率",type:"single",difficulty:2,tags:["2022年837真题","尺度变换","采样频率"],source:"广东工业大学2022年837全国统考真题第8题变式",stem:"已知基带信号 $f(t)$ 的最高频率为 $f_m	ext{ Hz}$。若构造时域压缩信号 $g(t) = f(4t)$，则对 $g(t)$ 抽样的奈奎斯特频率为：",options:[{key:"A",text:"$8f_m	ext{ Hz}$"},{key:"B",text:"$2f_m	ext{ Hz}$"},{key:"C",text:"$4f_m	ext{ Hz}$"},{key:"D",text:"$\frac{1}{2}f_m	ext{ Hz}$"}],answer:"A",analysis:`【核心考点】：尺度变换参数 $a > 1$ 时的频带扩展与采样频率成倍增长。
+故选 **A**。`},{id:"ss-c7-06",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"时域压缩尺度变换采样率",type:"single",difficulty:2,tags:["2022年837真题","尺度变换","采样频率"],source:"广东工业大学2022年837全国统考真题第8题变式",stem:"已知基带信号 $f(t)$ 的最高频率为 $f_m\\text{ Hz}$。若构造时域压缩信号 $g(t) = f(4t)$，则对 $g(t)$ 抽样的奈奎斯特频率为：",options:[{key:"A",text:"$8f_m\\text{ Hz}$"},{key:"B",text:"$2f_m\\text{ Hz}$"},{key:"C",text:"$4f_m\\text{ Hz}$"},{key:"D",text:"$\\frac{1}{2}f_m\\text{ Hz}$"}],answer:"A",analysis:`【核心考点】：尺度变换参数 $a > 1$ 时的频带扩展与采样频率成倍增长。
 
 1. 原信号 $f(t)$ 的频带范围为 $[-f_m, f_m]$；
-2. 当尺度变换为 $g(t) = f(4t)$ 时，时域被压缩为原来的 $\frac{1}{4}$，频带被展宽 4 倍；
-   $$G(f) = \frac{1}{4}F\\left(\frac{f}{4}\right)$$
+2. 当尺度变换为 $g(t) = f(4t)$ 时，时域被压缩为原来的 $\\frac{1}{4}$，频带被展宽 4 倍；
+   $$G(f) = \\frac{1}{4}F\\left(\\frac{f}{4}\\right)$$
 3. 新信号的最高截止频率扩展为 $f_{m, g} = 4 f_m$；
 4. 奈奎斯特抽样频率：
    $$f_{s, g} = 2 f_{m, g} = 2(4f_m) = 8f_m$$
 故选 **A**。`},{id:"ss-c7-07",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"混叠失真根本原因",type:"single",difficulty:1,tags:["混叠失真","频域延拓","基础考点"],source:"广东工业大学837/809经典考题",stem:"时域理想抽样过程中，当采样角频率 $\\omega_s < 2\\omega_m$ 时，抽样信号将发生混叠失真（Aliasing），其频域机理是：",options:[{key:"A",text:"以 $\\omega_s$ 为周期延拓的频谱在相邻周期之间发生频谱重叠交错"},{key:"B",text:"信号的高频部分被滤波器完全滤除"},{key:"C",text:"时域信号产生了非线性畸变"},{key:"D",text:"冲激脉冲的幅度发生了衰减"}],answer:"A",analysis:`【核心考点】：抽样频谱周期延拓与混叠失真的本质几何机理。
 
 1. 冲激抽样信号的傅里叶变换为原信号频谱按 $\\omega_s$ 周期的无限次平移叠加：
-   $$F_s(j\\omega) = \frac{1}{T_s}\\sum_{k=-\\infty}^\\infty F(j(\\omega - k\\omega_s))$$
+   $$F_s(j\\omega) = \\frac{1}{T_s}\\sum_{k=-\\infty}^\\infty F(j(\\omega - k\\omega_s))$$
 2. 当 $\\omega_s \\ge 2\\omega_m$ 时，相邻两个延拓频谱的间隔 $\\omega_s - 2\\omega_m \\ge 0$，频谱互不重叠，可以用低通滤波器完美分离出基带；
 3. 当 $\\omega_s < 2\\omega_m$ 时，高频分量侵入相邻周期的基带区域，彼此重叠交错，破坏了原始频带的信息完整性，导致无法通过线性滤波无失真复原。
-选 **A**。`},{id:"ss-c7-08",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"奈奎斯特采样间隔计算",type:"single",difficulty:2,tags:["采样间隔","最高频率","经典计算"],source:"广东工业大学837历年真题",stem:"已知带限信号 $f(t) = 10	ext{Sa}(200\\pi t)$，为保证无失真恢复，最大的允许抽样时间间隔 $T_{s,\\max}$ 为：",options:[{key:"A",text:"$5	ext{ ms} = 0.005	ext{ s}$"},{key:"B",text:"$10	ext{ ms} = 0.01	ext{ s}$"},{key:"C",text:"$2.5	ext{ ms} = 0.0025	ext{ s}$"},{key:"D",text:"$1	ext{ ms}$"}],answer:"A",analysis:`【核心考点】：抽样函数频谱最高截止频率与最大采样间隔计算。
+选 **A**。`},{id:"ss-c7-08",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"奈奎斯特采样间隔计算",type:"single",difficulty:2,tags:["采样间隔","最高频率","经典计算"],source:"广东工业大学837历年真题",stem:"已知带限信号 $f(t) = 10\\text{Sa}(200\\pi t)$，为保证无失真恢复，最大的允许抽样时间间隔 $T_{s,\\max}$ 为：",options:[{key:"A",text:"$5\\text{ ms} = 0.005\\text{ s}$"},{key:"B",text:"$10\\text{ ms} = 0.01\\text{ s}$"},{key:"C",text:"$2.5\\text{ ms} = 0.0025\\text{ s}$"},{key:"D",text:"$1\\text{ ms}$"}],answer:"A",analysis:`【核心考点】：抽样函数频谱最高截止频率与最大采样间隔计算。
 
 1. 抽样函数傅里叶变换对：
-   $$	ext{Sa}(W t) \\stackrel{\\mathcal{F}}{\\longleftrightarrow} \frac{\\pi}{W} 	ext{rect}\\left(\frac{\\omega}{2W}\right)$$
+   $$\\text{Sa}(W t) \\stackrel{\\mathcal{F}}{\\longleftrightarrow} \\frac{\\pi}{W} \\text{rect}\\left(\\frac{\\omega}{2W}\\right)$$
 2. 本题中 $W = 200\\pi$，因此信号的最高截止角频率为：
-   $$\\omega_m = 200\\pi	ext{ rad/s} \\implies f_m = \frac{\\omega_m}{2\\pi} = \frac{200\\pi}{2\\pi} = 100	ext{ Hz}$$
+   $$\\omega_m = 200\\pi\\text{ rad/s} \\implies f_m = \\frac{\\omega_m}{2\\pi} = \\frac{200\\pi}{2\\pi} = 100\\text{ Hz}$$
 3. 奈奎斯特最小抽样频率为：
-   $$f_s \\ge 2 f_m = 200	ext{ Hz}$$
+   $$f_s \\ge 2 f_m = 200\\text{ Hz}$$
 4. 对应最大的抽样时间间隔为：
-   $$T_{s,\\max} = \frac{1}{f_s} = \frac{1}{200} = 0.005	ext{ s} = 5	ext{ ms}$$
-选 **A**。`},{id:"ss-c7-09",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"抗混叠滤波器工程作用",type:"single",difficulty:1,tags:["抗混叠","工程应用","低通滤波"],source:"广东工业大学837概念题",stem:"在实际数字信号处理系统的前端，通常在抽样保持（A/D 转换）电路之前串联一个低通滤波器，该滤波器的主要作用是：",options:[{key:"A",text:"作为抗混叠滤波器（Anti-aliasing Filter），滤除高于 $\frac{f_s}{2}$ 的带外高频噪声与无用干扰"},{key:"B",text:"放大输入信号的幅度"},{key:"C",text:"将模拟信号转换为离散序列"},{key:"D",text:"消除低频直流漂移"}],answer:"A",analysis:`【核心考点】：抗混叠前置低通滤波器的工程原理。
+   $$T_{s,\\max} = \\frac{1}{f_s} = \\frac{1}{200} = 0.005\\text{ s} = 5\\text{ ms}$$
+选 **A**。`},{id:"ss-c7-09",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"抗混叠滤波器工程作用",type:"single",difficulty:1,tags:["抗混叠","工程应用","低通滤波"],source:"广东工业大学837概念题",stem:"在实际数字信号处理系统的前端，通常在抽样保持（A/D 转换）电路之前串联一个低通滤波器，该滤波器的主要作用是：",options:[{key:"A",text:"作为抗混叠滤波器（Anti-aliasing Filter），滤除高于 $\\frac{f_s}{2}$ 的带外高频噪声与无用干扰"},{key:"B",text:"放大输入信号的幅度"},{key:"C",text:"将模拟信号转换为离散序列"},{key:"D",text:"消除低频直流漂移"}],answer:"A",analysis:`【核心考点】：抗混叠前置低通滤波器的工程原理。
 
 1. 现实中的实际物理信号和环境噪声往往具有很宽的频谱，不是严格有限带限的；
-2. 如果直接按采样率 $f_s$ 进行采样，高于奈奎斯特折叠频率 $\frac{f_s}{2}$ 的所有高频分量和高频噪声都将折叠回基带内部，产生不可消除的混叠噪声；
-3. 因此在采样之前，必须先经过一个截止频率为 $f_c \\le \frac{f_s}{2}$ 的低通滤波器（称为抗混叠滤波器），强行消除带外高频分量，确保满足采样定理要求。
-选 **A**。`},{id:"ss-c7-10",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"周期冲激串抽样频谱公式",type:"single",difficulty:2,tags:["冲激序列","频域延拓","抽样定理"],source:"广东工业大学837/809经典基础",stem:"以周期为 $T_s$ 的理想冲激串 $p(t) = \\sum_{n=-\\infty}^\\infty \\delta(t - n T_s)$ 对连续信号 $f(t)$ 进行时域抽样，所得抽样信号 $f_s(t) = f(t)p(t)$ 的频谱表达式为：",options:[{key:"A",text:"$F_s(j\\omega) = \frac{1}{T_s} \\sum_{k=-\\infty}^\\infty F\\left(j(\\omega - k\\omega_s)\right)$"},{key:"B",text:"$F_s(j\\omega) = \\sum_{k=-\\infty}^\\infty F\\left(j(\\omega - k\\omega_s)\right)$"},{key:"C",text:"$F_s(j\\omega) = \frac{1}{2\\pi} \\sum_{k=-\\infty}^\\infty F\\left(j(\\omega - k\\omega_s)\right)$"},{key:"D",text:"$F_s(j\\omega) = F(j\\omega) * \\delta(\\omega - \\omega_s)$"}],answer:"A",analysis:`【核心考点】：时域周期冲激串抽样的频域严格推导。
+2. 如果直接按采样率 $f_s$ 进行采样，高于奈奎斯特折叠频率 $\\frac{f_s}{2}$ 的所有高频分量和高频噪声都将折叠回基带内部，产生不可消除的混叠噪声；
+3. 因此在采样之前，必须先经过一个截止频率为 $f_c \\le \\frac{f_s}{2}$ 的低通滤波器（称为抗混叠滤波器），强行消除带外高频分量，确保满足采样定理要求。
+选 **A**。`},{id:"ss-c7-10",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"周期冲激串抽样频谱公式",type:"single",difficulty:2,tags:["冲激序列","频域延拓","抽样定理"],source:"广东工业大学837/809经典基础",stem:"以周期为 $T_s$ 的理想冲激串 $p(t) = \\sum_{n=-\\infty}^\\infty \\delta(t - n T_s)$ 对连续信号 $f(t)$ 进行时域抽样，所得抽样信号 $f_s(t) = f(t)p(t)$ 的频谱表达式为：",options:[{key:"A",text:"$F_s(j\\omega) = \\frac{1}{T_s} \\sum_{k=-\\infty}^\\infty F\\left(j(\\omega - k\\omega_s)\\right)$"},{key:"B",text:"$F_s(j\\omega) = \\sum_{k=-\\infty}^\\infty F\\left(j(\\omega - k\\omega_s)\\right)$"},{key:"C",text:"$F_s(j\\omega) = \\frac{1}{2\\pi} \\sum_{k=-\\infty}^\\infty F\\left(j(\\omega - k\\omega_s)\\right)$"},{key:"D",text:"$F_s(j\\omega) = F(j\\omega) * \\delta(\\omega - \\omega_s)$"}],answer:"A",analysis:`【核心考点】：时域周期冲激串抽样的频域严格推导。
 
 1. 周期为 $T_s$ 的冲激序列的傅里叶级数展开式为：
-   $$p(t) = \\sum_{n=-\\infty}^\\infty \\delta(t - nT_s) = \frac{1}{T_s}\\sum_{k=-\\infty}^\\infty e^{jk\\omega_s t}, \\quad \\omega_s = \frac{2\\pi}{T_s}$$
+   $$p(t) = \\sum_{n=-\\infty}^\\infty \\delta(t - nT_s) = \\frac{1}{T_s}\\sum_{k=-\\infty}^\\infty e^{jk\\omega_s t}, \\quad \\omega_s = \\frac{2\\pi}{T_s}$$
 2. 时域抽样信号表示为：
-   $$f_s(t) = f(t)p(t) = \frac{1}{T_s}\\sum_{k=-\\infty}^\\infty f(t)e^{jk\\omega_s t}$$
+   $$f_s(t) = f(t)p(t) = \\frac{1}{T_s}\\sum_{k=-\\infty}^\\infty f(t)e^{jk\\omega_s t}$$
 3. 对两端取傅里叶变换，利用频移定理：
-   $$F_s(j\\omega) = \frac{1}{T_s}\\sum_{k=-\\infty}^\\infty F(j(\\omega - k\\omega_s))$$
+   $$F_s(j\\omega) = \\frac{1}{T_s}\\sum_{k=-\\infty}^\\infty F(j(\\omega - k\\omega_s))$$
 选 **A**。`},{id:"ss-c7-11",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"带通抽样定理",type:"judgment",difficulty:3,tags:["带通采样","中频采样","前沿考点"],source:"广东工业大学837/809拓展真题",stem:"对于频带范围在 $[f_L, f_H]$ 之间的高频窄带带通信号（带宽 $B = f_H - f_L \\ll f_H$），最低采样频率必须大于其最高频率的 2 倍（即 $f_s \\ge 2 f_H$）。",options:[{key:"A",text:"正确（True）"},{key:"B",text:"错误（False）"}],answer:"B",analysis:`【核心考点】：带通抽样定理（Bandpass Sampling Theorem）。
 
 1. 奈奎斯特采样定理 $f_s \\ge 2 f_H$ 严格适用于**低通信号（频谱从 0 延伸到 $f_H$）**；
@@ -1259,11 +1256,11 @@ otin [2, 7]$，被完全滤除（增益为 0）；
 3. **带通抽样定理**指出：只要合理选择采样频率 $f_s$，使得周期延拓后的各个带通谱带恰好插空落入空余频隙而不产生重叠，其采样率只需满足：
    $$f_s \\ge 2 B = 2(f_H - f_L)$$
    （远小于 $2f_H$），即可实现完全无失真重构！
-因此题干断言“必须大于其最高频率的 2 倍”是错误的。选 **B**。`},{id:"ss-c7-12",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"正弦信号临界抽样混叠判别",type:"single",difficulty:2,tags:["正弦采样","临界采样","退化全零"],source:"广东工业大学837核心考点",stem:"对于单一频率正弦信号 $f(t) = \\sin(\\omega_0 t)$，若恰好按临界奈奎斯特采样角频率 $\\omega_s = 2\\omega_0$ 进行均匀抽样（采样时刻 $t_n = n T_s = n \frac{\\pi}{\\omega_0}$），则采样得到的离散序列值 $f(n T_s)$ 将：",options:[{key:"A",text:"全部恒等于 0（完全丢失信号信息）"},{key:"B",text:"完美恢复出正弦波"},{key:"C",text:"呈现交替正负 1 的方波"},{key:"D",text:"幅度变为原信号的 2 倍"}],answer:"A",analysis:`【核心考点】：单一正弦信号临界抽样 $\\omega_s = 2\\omega_0$ 的相位敏感陷阱（奈奎斯特准则的严格大于要求）。
+因此题干断言“必须大于其最高频率的 2 倍”是错误的。选 **B**。`},{id:"ss-c7-12",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"正弦信号临界抽样混叠判别",type:"single",difficulty:2,tags:["正弦采样","临界采样","退化全零"],source:"广东工业大学837核心考点",stem:"对于单一频率正弦信号 $f(t) = \\sin(\\omega_0 t)$，若恰好按临界奈奎斯特采样角频率 $\\omega_s = 2\\omega_0$ 进行均匀抽样（采样时刻 $t_n = n T_s = n \\frac{\\pi}{\\omega_0}$），则采样得到的离散序列值 $f(n T_s)$ 将：",options:[{key:"A",text:"全部恒等于 0（完全丢失信号信息）"},{key:"B",text:"完美恢复出正弦波"},{key:"C",text:"呈现交替正负 1 的方波"},{key:"D",text:"幅度变为原信号的 2 倍"}],answer:"A",analysis:`【核心考点】：单一正弦信号临界抽样 $\\omega_s = 2\\omega_0$ 的相位敏感陷阱（奈奎斯特准则的严格大于要求）。
 
-1. 抽样间隔为 $T_s = \frac{2\\pi}{\\omega_s} = \frac{2\\pi}{2\\omega_0} = \frac{\\pi}{\\omega_0}$；
-2. 代入抽样时刻 $t_n = n T_s = n \frac{\\pi}{\\omega_0}$：
-   $$f(n T_s) = \\sin\\left(\\omega_0 \\cdot n \frac{\\pi}{\\omega_0}\right) = \\sin(n \\pi) = 0, \\quad (\forall n \\in \\mathbb{Z})$$
+1. 抽样间隔为 $T_s = \\frac{2\\pi}{\\omega_s} = \\frac{2\\pi}{2\\omega_0} = \\frac{\\pi}{\\omega_0}$；
+2. 代入抽样时刻 $t_n = n T_s = n \\frac{\\pi}{\\omega_0}$：
+   $$f(n T_s) = \\sin\\left(\\omega_0 \\cdot n \\frac{\\pi}{\\omega_0}\\right) = \\sin(n \\pi) = 0, \\quad (\\forall n \\in \\mathbb{Z})$$
 3. 抽样点恰好每一次都精准落在了正弦波的**过零点**上，导致采到的所有离散样值恒为 0！
 4. 这正是为什么抽样定理中严格要求 $\\omega_s > 2\\omega_m$（大于而不是等于），或者需要正交双通道采样的根本原因。
 选 **A**。`},{id:"ss-c7-obh-01",subject:"广工837/809-信号与系统",chapter:"第七章：时域抽样与恢复",section:"双余弦调幅信号奈奎斯特采样率",type:"single",difficulty:2,tags:["奥本海姆经典","积化和差","奈氏频率"],source:"奥本海姆《信号与系统》(第2版)课后习题7.21",stem:"连续信号 $x(t) = \\cos(150\\pi t)\\cos(350\\pi t)$，为保证无失真采样并恢复原信号，理论最小奈奎斯特抽样频率 $f_s$ 为：",options:[{key:"A",text:"$500\\text{ Hz}$"},{key:"B",text:"$250\\text{ Hz}$"},{key:"C",text:"$350\\text{ Hz}$"},{key:"D",text:"$1000\\text{ Hz}$"}],answer:"A",analysis:`【核心考点】：三角积化和差展开与最高截止频率判别。
@@ -2338,7 +2335,7 @@ $$H_i(s) = \\frac{1}{H(s)} = \\frac{s^2 + 3s + 2}{s - 3}$$
 3. 收敛域与因果稳定性分析：
 - **若要求因果性**：收敛域必须是极点右侧的右半平面 $\\text{Re}(s) > 3$。但该收敛域不包含虚轴 $\\text{Re}(s) = 0$，因此冲激响应 $h_i(t)$ 包含发散指数项 $e^{3t}u(t)$，**系统因果但不稳定**！
 - **若要求稳定性**：收敛域必须包含虚轴，即 $\\text{Re}(s) < 3$。此时对应的冲激响应为反因果信号 $-e^{3t}u(-t)$，**系统稳定但非因果**！
-因此非最小相位系统的逆系统不可能同时满足因果与稳定。若强求因果，必然不稳定。A 选项准确无误。故选 A。`}],Lr=Ch,cr={QUESTIONS:"daguan_major_questions_v6",PROGRESS:"daguan_user_progress_v5",EXAM_RECORDS:"daguan_exam_records_v1",THEME:"daguan_theme_v1"},Sh=()=>{try{const e=localStorage.getItem(cr.QUESTIONS);if(!e)return localStorage.setItem(cr.QUESTIONS,JSON.stringify(Lr)),Lr;const t=JSON.parse(e);return Array.isArray(t)&&t.length>=Lr.length?t:(localStorage.setItem(cr.QUESTIONS,JSON.stringify(Lr)),Lr)}catch(e){return console.error("Failed to read questions from localStorage:",e),Lr}},Nh=e=>{try{localStorage.setItem(cr.QUESTIONS,JSON.stringify(e))}catch(t){console.error("Failed to save questions:",t)}},Th=()=>(localStorage.setItem(cr.QUESTIONS,JSON.stringify(Lr)),Lr),Mh=()=>{try{const e=localStorage.getItem(cr.PROGRESS);if(e)return JSON.parse(e);const t=localStorage.getItem("daguan_user_progress_v4")||localStorage.getItem("daguan_user_progress_v3");return t?(localStorage.setItem(cr.PROGRESS,t),JSON.parse(t)):{}}catch(e){return console.error("Failed to load progress:",e),{}}},Bh=e=>{try{localStorage.setItem(cr.PROGRESS,JSON.stringify(e))}catch(t){console.error("Failed to save progress:",t)}},Ki=()=>{try{const e=localStorage.getItem(cr.EXAM_RECORDS);return e?JSON.parse(e):[]}catch{return[]}},Dh=e=>{try{const t=Ki();t.unshift(e),localStorage.setItem(cr.EXAM_RECORDS,JSON.stringify(t))}catch(t){console.error("Failed to save exam record:",t)}},qu=(e,t="专业课综合")=>{const r=e.split(/\n(?=(?:###|\d+[\.、]|【题号】|---))/g).filter(a=>a.trim().length>10),n=[];for(let a=0;a<r.length;a++){const s=r[a].replace(/^---+\s*/,"").trim();if(!s)continue;let i=t;const o=s.match(/(?:学科|科目|【科目】)[:：]\s*([^\n\r]+)/);o&&(i=o[1].trim());let u="精选考点";const f=s.match(/(?:章节|考点|【章节】)[:：]\s*([^\n\r]+)/);f&&(u=f[1].trim());let $=3;const p=s.match(/(?:难度|【难度】)[:：]\s*([1-5])/);p&&($=parseInt(p[1],10));let y=["用户导入"];const j=s.match(/(?:标签|【标签】)[:：]\s*([^\n\r]+)/);j&&(y=j[1].split(/[,，、\s]+/).filter(Boolean));let v="A";const C=s.match(/(?:【?答案】?|参考答案)[:：]\s*([A-Za-z0-9,，、TF]+)/i);if(C){const M=C[1].trim().toUpperCase();M.includes(",")||M.includes("，")||M.length>1&&!["TF","TRUE","FALSE"].includes(M)?v=M.replace(/[,，]/g,"").split("").filter(L=>/[A-D]/.test(L)):v=M.charAt(0)}let T="暂无详细解析";const k=s.match(/(?:【?解析】?|解题思路)[:：]([\s\S]*?)(?=$|\n(?:###|---|\d+[\.、]))/i);k&&(T=k[1].trim());const g=[],w=[...s.matchAll(/(?:^|\n)\s*([A-D])[、\.．\s]\s*([^\n\r]+)/g)];if(w.length>0)for(const M of w)g.push({key:M[1].toUpperCase(),text:M[2].trim()});let A=s;A=A.replace(/^###[^\n]+\n?/,""),A=A.replace(/^(?:\d+[\.、])[^\n]+\n?/,M=>M.replace(/^\d+[\.、]\s*/,"")),A=A.replace(/(?:学科|科目|章节|考点|难度|标签|【科目】|【章节】|【难度】|【标签】)[:：][^\n\r]+\n?/g,"");const N=A.search(/(?:^|\n)\s*[A-D][、\.．\s]/);if(N!==-1)A=A.slice(0,N).trim();else{const M=A.search(/(?:【?答案】?|参考答案)[:：]/);M!==-1&&(A=A.slice(0,M).trim())}let D="single";Array.isArray(v)&&v.length>1?D="multiple":["T","F"].includes(String(v))||/判断/i.test(s)?D="judgment":g.length===0&&(D="subjective"),A.trim().length>3&&n.push({id:`custom-${Date.now()}-${a}-${Math.random().toString(36).substring(2,6)}`,subject:i,chapter:u,type:D,stem:A.trim(),options:g.length>0?g:void 0,answer:v,analysis:T,difficulty:$,tags:y,source:"自定义题库"})}return n},Lh=e=>{const t="data:text/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(e,null,2)),r=document.createElement("a");r.setAttribute("href",t),r.setAttribute("download",`daguan_major_quiz_bank_${new Date().toISOString().slice(0,10)}.json`),document.body.appendChild(r),r.click(),r.remove()},Eh=e=>{const r=e.map(i=>{const o=`<b>[${i.subject} · ${i.chapter}]</b><br/>${i.stem}<br/><br/>`+(i.options?i.options.map(f=>`${f.key}. ${f.text}`).join("<br/>"):""),u=`<b>【正确答案】</b>: ${Array.isArray(i.answer)?i.answer.join(", "):i.answer}<br/><br/><b>【详细解析】</b>:<br/>${i.analysis.replace(/\n/g,"<br/>")}`;return`${o.replace(/\t/g," ")}	${u.replace(/\t/g," ")}	${i.tags.join(" ")}`}).join(`
+因此非最小相位系统的逆系统不可能同时满足因果与稳定。若强求因果，必然不稳定。A 选项准确无误。故选 A。`}],Lr=Ch,cr={QUESTIONS:"daguan_major_questions_v7",PROGRESS:"daguan_user_progress_v5",EXAM_RECORDS:"daguan_exam_records_v1",THEME:"daguan_theme_v1"},Sh=()=>{try{const e=localStorage.getItem(cr.QUESTIONS);if(!e)return localStorage.setItem(cr.QUESTIONS,JSON.stringify(Lr)),Lr;const t=JSON.parse(e);return Array.isArray(t)&&t.length>=Lr.length?t:(localStorage.setItem(cr.QUESTIONS,JSON.stringify(Lr)),Lr)}catch(e){return console.error("Failed to read questions from localStorage:",e),Lr}},Nh=e=>{try{localStorage.setItem(cr.QUESTIONS,JSON.stringify(e))}catch(t){console.error("Failed to save questions:",t)}},Th=()=>(localStorage.setItem(cr.QUESTIONS,JSON.stringify(Lr)),Lr),Mh=()=>{try{const e=localStorage.getItem(cr.PROGRESS);if(e)return JSON.parse(e);const t=localStorage.getItem("daguan_user_progress_v4")||localStorage.getItem("daguan_user_progress_v3");return t?(localStorage.setItem(cr.PROGRESS,t),JSON.parse(t)):{}}catch(e){return console.error("Failed to load progress:",e),{}}},Bh=e=>{try{localStorage.setItem(cr.PROGRESS,JSON.stringify(e))}catch(t){console.error("Failed to save progress:",t)}},Ki=()=>{try{const e=localStorage.getItem(cr.EXAM_RECORDS);return e?JSON.parse(e):[]}catch{return[]}},Dh=e=>{try{const t=Ki();t.unshift(e),localStorage.setItem(cr.EXAM_RECORDS,JSON.stringify(t))}catch(t){console.error("Failed to save exam record:",t)}},qu=(e,t="专业课综合")=>{const r=e.split(/\n(?=(?:###|\d+[\.、]|【题号】|---))/g).filter(a=>a.trim().length>10),n=[];for(let a=0;a<r.length;a++){const s=r[a].replace(/^---+\s*/,"").trim();if(!s)continue;let i=t;const o=s.match(/(?:学科|科目|【科目】)[:：]\s*([^\n\r]+)/);o&&(i=o[1].trim());let u="精选考点";const f=s.match(/(?:章节|考点|【章节】)[:：]\s*([^\n\r]+)/);f&&(u=f[1].trim());let $=3;const p=s.match(/(?:难度|【难度】)[:：]\s*([1-5])/);p&&($=parseInt(p[1],10));let y=["用户导入"];const j=s.match(/(?:标签|【标签】)[:：]\s*([^\n\r]+)/);j&&(y=j[1].split(/[,，、\s]+/).filter(Boolean));let v="A";const C=s.match(/(?:【?答案】?|参考答案)[:：]\s*([A-Za-z0-9,，、TF]+)/i);if(C){const M=C[1].trim().toUpperCase();M.includes(",")||M.includes("，")||M.length>1&&!["TF","TRUE","FALSE"].includes(M)?v=M.replace(/[,，]/g,"").split("").filter(L=>/[A-D]/.test(L)):v=M.charAt(0)}let T="暂无详细解析";const k=s.match(/(?:【?解析】?|解题思路)[:：]([\s\S]*?)(?=$|\n(?:###|---|\d+[\.、]))/i);k&&(T=k[1].trim());const g=[],w=[...s.matchAll(/(?:^|\n)\s*([A-D])[、\.．\s]\s*([^\n\r]+)/g)];if(w.length>0)for(const M of w)g.push({key:M[1].toUpperCase(),text:M[2].trim()});let A=s;A=A.replace(/^###[^\n]+\n?/,""),A=A.replace(/^(?:\d+[\.、])[^\n]+\n?/,M=>M.replace(/^\d+[\.、]\s*/,"")),A=A.replace(/(?:学科|科目|章节|考点|难度|标签|【科目】|【章节】|【难度】|【标签】)[:：][^\n\r]+\n?/g,"");const N=A.search(/(?:^|\n)\s*[A-D][、\.．\s]/);if(N!==-1)A=A.slice(0,N).trim();else{const M=A.search(/(?:【?答案】?|参考答案)[:：]/);M!==-1&&(A=A.slice(0,M).trim())}let D="single";Array.isArray(v)&&v.length>1?D="multiple":["T","F"].includes(String(v))||/判断/i.test(s)?D="judgment":g.length===0&&(D="subjective"),A.trim().length>3&&n.push({id:`custom-${Date.now()}-${a}-${Math.random().toString(36).substring(2,6)}`,subject:i,chapter:u,type:D,stem:A.trim(),options:g.length>0?g:void 0,answer:v,analysis:T,difficulty:$,tags:y,source:"自定义题库"})}return n},Lh=e=>{const t="data:text/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(e,null,2)),r=document.createElement("a");r.setAttribute("href",t),r.setAttribute("download",`daguan_major_quiz_bank_${new Date().toISOString().slice(0,10)}.json`),document.body.appendChild(r),r.click(),r.remove()},Eh=e=>{const r=e.map(i=>{const o=`<b>[${i.subject} · ${i.chapter}]</b><br/>${i.stem}<br/><br/>`+(i.options?i.options.map(f=>`${f.key}. ${f.text}`).join("<br/>"):""),u=`<b>【正确答案】</b>: ${Array.isArray(i.answer)?i.answer.join(", "):i.answer}<br/><br/><b>【详细解析】</b>:<br/>${i.analysis.replace(/\n/g,"<br/>")}`;return`${o.replace(/\t/g," ")}	${u.replace(/\t/g," ")}	${i.tags.join(" ")}`}).join(`
 `),n=new Blob([r],{type:"text/tab-separated-values;charset=utf-8;"}),a=URL.createObjectURL(n),s=document.createElement("a");s.href=a,s.download=`Anki_大观园专业课错题卡片_${new Date().toISOString().slice(0,10)}.txt`,document.body.appendChild(s),s.click(),s.remove(),URL.revokeObjectURL(a)};/**
  * @license lucide-react v0.453.0 - ISC
  *
