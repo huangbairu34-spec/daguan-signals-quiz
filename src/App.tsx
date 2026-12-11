@@ -15,6 +15,7 @@ import {
 } from './utils/storage';
 import { Navbar } from './components/Navbar';
 import { HomeDashboard } from './components/HomeDashboard';
+import { StudyPlanView } from './components/StudyPlanView';
 import { QuestionWorkbench } from './components/QuestionWorkbench';
 import { ExamView } from './components/ExamView';
 import { WrongBookView } from './components/WrongBookView';
@@ -33,6 +34,8 @@ export const App: React.FC = () => {
   const [activeQuestionId, setActiveQuestionId] = useState<string | undefined>(undefined);
   const [activeChapter, setActiveChapter] = useState<string | undefined>(undefined);
   const [activeSubTopic, setActiveSubTopic] = useState<string | undefined>(undefined);
+  const [planQuestionIds, setPlanQuestionIds] = useState<string[] | undefined>(undefined);
+  const [planLabel, setPlanLabel] = useState<string | undefined>(undefined);
 
   // Modals
   const [isStatsOpen, setIsStatsOpen] = useState<boolean>(false);
@@ -191,19 +194,41 @@ export const App: React.FC = () => {
 
   // Start practice from Home Dashboard or Tree
   const handleStartPractice = useCallback((chapter?: string, subTopic?: string, questionId?: string) => {
+    setPlanQuestionIds(undefined);
+    setPlanLabel(undefined);
     setActiveChapter(chapter);
     setActiveSubTopic(subTopic);
     setActiveQuestionId(questionId);
     setCurrentMode('chapter');
   }, []);
 
+  // Start ordered practice from 10-Day Study Plan
+  const handleStartDayPractice = useCallback((questionIds: string[], startQuestionId?: string, label?: string) => {
+    setPlanQuestionIds(questionIds);
+    setPlanLabel(label);
+    setActiveChapter(undefined);
+    setActiveSubTopic(undefined);
+    setActiveQuestionId(startQuestionId || questionIds[0]);
+    setCurrentMode('chapter');
+  }, []);
+
   // Jump from wrong book or elsewhere to practice
   const handleJumpToPractice = (questionId: string) => {
+    setPlanQuestionIds(undefined);
+    setPlanLabel(undefined);
     setActiveChapter(undefined);
     setActiveSubTopic(undefined);
     setActiveQuestionId(questionId);
     setCurrentMode('chapter');
   };
+
+  // Ordered questions slice for QuestionWorkbench when launched from Day N plan
+  const workbenchQuestions = useMemo(() => {
+    if (!planQuestionIds || planQuestionIds.length === 0) return questions;
+    const byId = new Map(questions.map(q => [q.id, q]));
+    const ordered = planQuestionIds.map(id => byId.get(id)).filter((q): q is Question => Boolean(q));
+    return ordered.length > 0 ? ordered : questions;
+  }, [questions, planQuestionIds]);
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#0c101c] text-slate-900 dark:text-slate-100 flex flex-col selection:bg-blue-600 selection:text-white font-sans antialiased transition-colors duration-200">
@@ -214,6 +239,8 @@ export const App: React.FC = () => {
           currentMode={currentMode}
           onSelectMode={(mode) => {
             setActiveQuestionId(undefined);
+            setPlanQuestionIds(undefined);
+            setPlanLabel(undefined);
             setCurrentMode(mode);
           }}
           wrongCount={wrongCount}
@@ -249,10 +276,19 @@ export const App: React.FC = () => {
           />
         )}
 
+        {/* 10-Day Study Plan & Video Timestamp Review Page */}
+        {currentMode === 'plan' && (
+          <StudyPlanView
+            questions={questions}
+            progress={progress}
+            onStartDayPractice={handleStartDayPractice}
+          />
+        )}
+
         {/* Chapter Practice Mode (Zen mode matching Image 1 & Image 2) */}
         {currentMode === 'chapter' && (
           <QuestionWorkbench
-            questions={questions}
+            questions={workbenchQuestions}
             progress={progress}
             onAnswerQuestion={handleAnswerQuestion}
             onToggleFavorite={handleToggleFavorite}
@@ -261,13 +297,20 @@ export const App: React.FC = () => {
             initialQuestionId={activeQuestionId}
             initialChapter={activeChapter}
             initialSubTopic={activeSubTopic}
+            planLabel={planLabel}
             isDark={isDark}
             onToggleTheme={() => setIsDark(d => !d)}
             onSelectMode={(mode) => {
               setActiveQuestionId(undefined);
+              setPlanQuestionIds(undefined);
+              setPlanLabel(undefined);
               setCurrentMode(mode);
             }}
-            onBackToHome={() => setCurrentMode('home')}
+            onBackToHome={() => {
+              setPlanQuestionIds(undefined);
+              setPlanLabel(undefined);
+              setCurrentMode('home');
+            }}
           />
         )}
 

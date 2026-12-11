@@ -43,6 +43,7 @@ export interface SubjectStats {
 
 export type StudyMode = 
   | 'home'        // 大观园主页看板 (Matching Image 3)
+  | 'plan'        // 10天强化攻坚 · 配套视频与复盘路线
   | 'chapter'     // 章节专项刷题 / 沉浸工作台 (Matching Image 1)
   | 'wrong'       // 错题攻坚本
   | 'favorite'    // 收藏集 / 标记本

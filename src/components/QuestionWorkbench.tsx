@@ -5,6 +5,7 @@ import {
   StudyMode 
 } from '../types';
 import { getQuestionSourceCategory } from '../utils/sourceHelper';
+import { QUESTION_VIDEO_MAP } from '../data/studyPlanData';
 import { MathRenderer } from './MathRenderer';
 import { TopicDrawer } from './TopicDrawer';
 import { ScratchpadModal } from './ScratchpadModal';
@@ -54,6 +55,7 @@ interface QuestionWorkbenchProps {
   onToggleTheme?: () => void;
   onSelectMode?: (mode: StudyMode) => void;
   onBackToHome?: () => void;
+  planLabel?: string;
 }
 
 export const QuestionWorkbench: React.FC<QuestionWorkbenchProps> = ({
@@ -70,7 +72,8 @@ export const QuestionWorkbench: React.FC<QuestionWorkbenchProps> = ({
   isDark = true,
   onToggleTheme,
   onSelectMode,
-  onBackToHome
+  onBackToHome,
+  planLabel
 }) => {
   // Drawer state for Two-Level Menu (Image 2)
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false);
@@ -613,6 +616,32 @@ export const QuestionWorkbench: React.FC<QuestionWorkbenchProps> = ({
               <div className="bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-xl shadow-lg flex items-center gap-1.5 w-fit">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>已复制题目 LaTeX 题面与解析至剪贴板！</span>
+              </div>
+            )}
+
+            {/* Video Timestamp Review Bar (from 10-Day Study Plan) */}
+            {QUESTION_VIDEO_MAP[currentQ.id] && (
+              <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-900/60 text-xs">
+                <div className="flex flex-wrap items-center gap-2 text-slate-700 dark:text-slate-200">
+                  <span className="px-2 py-0.5 rounded-md font-bold bg-blue-600 text-white text-[11px]">
+                    Day {QUESTION_VIDEO_MAP[currentQ.id].day}
+                  </span>
+                  <span className="font-semibold">
+                    {QUESTION_VIDEO_MAP[currentQ.id].videoFile}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-mono font-bold text-blue-700 dark:text-blue-300">
+                    <Clock className="w-3.5 h-3.5" />
+                    {QUESTION_VIDEO_MAP[currentQ.id].timestamp}
+                  </span>
+                </div>
+                {onSelectMode && (
+                  <button
+                    onClick={() => onSelectMode('plan')}
+                    className="text-blue-600 dark:text-blue-400 font-semibold hover:underline shrink-0"
+                  >
+                    {planLabel ? `返回 ${planLabel}` : '查看10天路线'}
+                  </button>
+                )}
               </div>
             )}
 

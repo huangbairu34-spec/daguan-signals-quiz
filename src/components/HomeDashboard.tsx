@@ -23,7 +23,8 @@ import {
   Sparkles,
   ArrowRight,
   Menu,
-  X
+  X,
+  CalendarDays
 } from 'lucide-react';
 
 interface HomeDashboardProps {
@@ -308,6 +309,23 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           >
             <Home className="w-4 h-4" />
             <span>首页</span>
+          </button>
+
+          {/* 10天强化攻坚 */}
+          <button
+            onClick={() => {
+              setIsMobileSidebarOpen(false);
+              onSelectMode('plan');
+            }}
+            className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-300 hover:bg-blue-50/70 dark:hover:bg-blue-950/40 transition-colors"
+          >
+            <div className="flex items-center gap-3">
+              <CalendarDays className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+              <span>10天强化攻坚</span>
+            </div>
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300">
+              视频+时间戳
+            </span>
           </button>
 
           {/* 收藏本 */}

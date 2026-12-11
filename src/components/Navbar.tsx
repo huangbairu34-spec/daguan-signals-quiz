@@ -10,7 +10,8 @@ import {
   Keyboard, 
   Moon, 
   Sun,
-  Sparkles
+  Sparkles,
+  CalendarDays
 } from 'lucide-react';
 import { StudyMode } from '../types';
 
@@ -81,6 +82,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <Home className="w-3.5 h-3.5" />
               <span>首页看板</span>
+            </button>
+            <button
+              onClick={() => onSelectMode('plan')}
+              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                currentMode === 'plan'
+                  ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/30'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
+              }`}
+            >
+              <CalendarDays className="w-3.5 h-3.5" />
+              <span>10天攻坚</span>
             </button>
             <button
               onClick={() => onSelectMode('chapter')}
@@ -195,6 +207,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile secondary navigation */}
         <div className="flex md:hidden overflow-x-auto py-2.5 gap-2 border-t border-slate-200 dark:border-slate-800/80 no-scrollbar">
+          <button
+            onClick={() => onSelectMode('plan')}
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 transition-all ${
+              currentMode === 'plan' ? 'bg-blue-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+            }`}
+          >
+            <CalendarDays className="w-3.5 h-3.5" /> 10天攻坚
+          </button>
           <button
             onClick={() => onSelectMode('chapter')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 transition-all ${
