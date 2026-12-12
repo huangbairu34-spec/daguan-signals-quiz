@@ -10,6 +10,7 @@
 import React, { useState, useMemo } from 'react';
 import { Question, UserQuestionProgress } from '../types';
 import { STUDY_PLAN_DAYS, QUESTION_VIDEO_MAP, StudyDayPlan } from '../data/studyPlanData';
+import { getReviewPriority } from '../utils/reviewPriority';
 import { MathRenderer } from './MathRenderer';
 import {
   Play,
@@ -29,13 +30,14 @@ import {
   SkipForward,
   FileText,
   Sparkles,
-  RotateCcw
+  RotateCcw,
+  ArrowUpDown
 } from 'lucide-react';
 
 interface StudyPlanViewProps {
   questions: Question[];
   progress: Record<string, UserQuestionProgress>;
-  onStartDayPractice: (questionIds: string[], startQuestionId?: string, planLabel?: string) => void;
+  onStartDayPractice: (questionIds: string[], startQuestionId?: string, planLabel?: string, asRetest?: boolean) => void;
 }
 
 type ReviewFilter = 'all' | 'todo' | 'wrong' | 'favorite';
@@ -51,6 +53,7 @@ export const StudyPlanView: React.FC<StudyPlanViewProps> = ({
     return parsed >= 1 && parsed <= 10 ? parsed : 1;
   });
   const [filter, setFilter] = useState<ReviewFilter>('all');
+  const [sortByPriority, setSortByPriority] = useState<boolean>(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [expandedTips, setExpandedTips] = useState<Record<string, boolean>>({});
 
@@ -355,9 +358,23 @@ export const StudyPlanView: React.FC<StudyPlanViewProps> = ({
 
           {/* Filter Bar for Review */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">
-              <Filter className="w-3.5 h-3.5" />
-              <span>题目复盘筛选：</span>
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">
+                <Filter className="w-3.5 h-3.5" />
+                <span>题目复盘筛选：</span>
+              </div>
+              <button
+                onClick={() => setSortByPriority(s => !s)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors border ${
+                  sortByPriority
+                    ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
+                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+                title="按历史错题次数与正确率自动将最需要复盘的题排到最前"
+              >
+                <ArrowUpDown className="w-3.5 h-3.5" />
+                <span>{sortByPriority ? '已按复盘优先级排序 (P0优先)' : '按复盘优先级排序'}</span>
+              </button>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
               {(
@@ -393,8 +410,17 @@ export const StudyPlanView: React.FC<StudyPlanViewProps> = ({
                 runningOrder += validIds.length;
 
                 const visibleEntries = validIds
-                  .map((id, idx) => ({ id, orderNum: startOrder + idx + 1, q: questionMap[id] }))
+                  .map((id, idx) => ({
+                    id,
+                    orderNum: startOrder + idx + 1,
+                    q: questionMap[id],
+                    priority: getReviewPriority(progress[id])
+                  }))
                   .filter(item => matchesFilter(item.id));
+
+                if (sortByPriority) {
+                  visibleEntries.sort((a, b) => b.priority.score - a.priority.score);
+                }
 
                 const isTipOpen = expandedTips[stage.id] ?? (stage.badge === 'quickwin');
                 const copyText = `${stage.videoFile || ''} ${stage.timestamp || ''}`.trim();
@@ -494,7 +520,7 @@ export const StudyPlanView: React.FC<StudyPlanViewProps> = ({
                       </div>
                     ) : (
                       <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
-                        {visibleEntries.map(({ id, orderNum, q }) => {
+                        {visibleEntries.map(({ id, orderNum, q, priority }) => {
                           const p = progress[id];
                           const isDone = Boolean(p?.answered);
                           const isWrong = Boolean(p?.answered && p?.isCorrect === false && !p?.isMastered);
@@ -549,16 +575,25 @@ export const StudyPlanView: React.FC<StudyPlanViewProps> = ({
                                 </div>
 
                                 {/* Per-Question Video Timestamp Tag (Especially helpful in Day 9/10 Sprint & Wrong Review!) */}
-                                {meta && (
+                                  {meta && (
                                   <div className="flex flex-wrap items-center gap-2 pt-0.5">
                                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-900/60">
                                       <Clock className="w-3 h-3" />
                                       <span>复盘定位：{meta.videoFile}</span>
                                       <span className="font-mono font-bold">· {meta.timestamp}</span>
                                     </span>
-                                    {isDone && p?.wrongCount > 0 && (
-                                      <span className="text-[11px] font-semibold text-rose-600 dark:text-rose-400">
-                                        历史错 {p.wrongCount} 次
+                                    {priority.answerCount > 0 && (
+                                      <span
+                                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border ${
+                                          priority.level === 'P0'
+                                            ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/60'
+                                            : priority.level === 'P1'
+                                            ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'
+                                            : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
+                                        }`}
+                                      >
+                                        <span>{priority.label}</span>
+                                        <span>· 错{priority.wrongCount}/总{priority.answerCount}次 ({priority.accuracy}%)</span>
                                       </span>
                                     )}
                                   </div>
@@ -570,9 +605,10 @@ export const StudyPlanView: React.FC<StudyPlanViewProps> = ({
                                 <button
                                   onClick={() =>
                                     onStartDayPractice(
-                                      currentDayAllIds,
+                                      isWrong ? [id] : currentDayAllIds,
                                       id,
-                                      `Day ${currentPlan.day} 强化攻坚`
+                                      `Day ${currentPlan.day} 强化攻坚`,
+                                      isWrong
                                     )
                                   }
                                   className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${

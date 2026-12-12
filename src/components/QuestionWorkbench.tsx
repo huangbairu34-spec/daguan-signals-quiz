@@ -5,6 +5,7 @@ import {
   StudyMode 
 } from '../types';
 import { getQuestionSourceCategory } from '../utils/sourceHelper';
+import { getReviewPriority } from '../utils/reviewPriority';
 import { QUESTION_VIDEO_MAP } from '../data/studyPlanData';
 import { MathRenderer } from './MathRenderer';
 import { TopicDrawer } from './TopicDrawer';
@@ -43,7 +44,7 @@ import confetti from 'canvas-confetti';
 interface QuestionWorkbenchProps {
   questions: Question[];
   progress: Record<string, UserQuestionProgress>;
-  onAnswerQuestion: (questionId: string, answer: string | string[], isCorrect: boolean) => void;
+  onAnswerQuestion: (questionId: string, answer: string | string[], isCorrect: boolean, isRetest?: boolean) => void;
   onToggleFavorite: (questionId: string) => void;
   onToggleMastered: (questionId: string) => void;
   onSaveNote: (questionId: string, note: string) => void;
@@ -56,6 +57,7 @@ interface QuestionWorkbenchProps {
   onSelectMode?: (mode: StudyMode) => void;
   onBackToHome?: () => void;
   planLabel?: string;
+  retestMode?: boolean;
 }
 
 export const QuestionWorkbench: React.FC<QuestionWorkbenchProps> = ({
@@ -73,7 +75,8 @@ export const QuestionWorkbench: React.FC<QuestionWorkbenchProps> = ({
   onToggleTheme,
   onSelectMode,
   onBackToHome,
-  planLabel
+  planLabel,
+  retestMode = false
 }) => {
   // Drawer state for Two-Level Menu (Image 2)
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false);
@@ -101,6 +104,20 @@ export const QuestionWorkbench: React.FC<QuestionWorkbenchProps> = ({
   const [showNote, setShowNote] = useState<boolean>(false);
   const [showKnowledgePoints, setShowKnowledgePoints] = useState<boolean>(false);
   const [copyToast, setCopyToast] = useState<boolean>(false);
+
+  // Fill-in-the-blank training mode (hides A/B/C/D options on computation/fill-in questions so you train real exam solving!)
+  const [fillBlankMode, setFillBlankMode] = useState<boolean>(() => {
+    const saved = localStorage.getItem('daguan_fill_blank_mode_v1');
+    return saved !== 'false'; // Default ON
+  });
+
+  const toggleFillBlankMode = () => {
+    setFillBlankMode(prev => {
+      const next = !prev;
+      localStorage.setItem('daguan_fill_blank_mode_v1', String(next));
+      return next;
+    });
+  };
 
   // Stopwatch timer
   const [timerSeconds, setTimerSeconds] = useState<number>(0);
@@ -167,33 +184,70 @@ export const QuestionWorkbench: React.FC<QuestionWorkbenchProps> = ({
 
   const currentQ = filteredQuestions[currentIndex] || null;
   const currentProgress = currentQ ? progress[currentQ.id] : undefined;
+  const currentPriority = useMemo(() => getReviewPriority(currentProgress), [currentProgress]);
+
+  // Session-local attempts: ALL modes open previously-done questions as blank until answered or "答案" clicked!
+  const [sessionAttempts, setSessionAttempts] = useState<Record<string, { answer: string | string[]; isCorrect: boolean }>>({});
+
+  // Reset session attempts whenever entering/exiting retestMode
+  useEffect(() => {
+    setSessionAttempts({});
+  }, [retestMode]);
+
+  const currentRetestAttempt = currentQ ? sessionAttempts[currentQ.id] : undefined;
+  const isEffectiveAnswered = Boolean(currentRetestAttempt);
+
+  // Auto-keep options visible only for judgment or "以下/下列..." conceptual choice stems
+  const needsOptionsToRead = Boolean(
+    currentQ &&
+    (currentQ.type === 'judgment' ||
+      /以下|下列|说法正确|说法错误|正确的是|错误的是|哪一项|哪一个/.test(currentQ.stem))
+  );
+  const shouldHideOptions =
+    fillBlankMode &&
+    !needsOptionsToRead &&
+    Boolean(currentQ?.options && currentQ.options.length > 0);
+
+  // Resolve full standard answer text (critical for fill-in-the-blank mode where A/B/C/D are hidden!)
+  const standardAnswerDisplay = useMemo(() => {
+    if (!currentQ) return '';
+    const ansKeys = Array.isArray(currentQ.answer)
+      ? currentQ.answer.map(a => String(a).toUpperCase())
+      : [String(currentQ.answer).toUpperCase()];
+    if (currentQ.options && currentQ.options.length > 0) {
+      const matched = currentQ.options.filter(o => ansKeys.includes(o.key.toUpperCase()));
+      if (matched.length > 0) {
+        return matched.map(o => o.text).join(' ； ');
+      }
+    }
+    return Array.isArray(currentQ.answer) ? currentQ.answer.join(', ') : String(currentQ.answer);
+  }, [currentQ]);
 
   // Local selection state for option answering
   const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
   const [noteText, setNoteText] = useState<string>('');
 
-  // Sync state when question changes
+  // Sync state when question changes: ALWAYS start blank unless already answered in THIS session
   useEffect(() => {
     if (currentQ) {
       setNoteText(currentProgress?.note || '');
-      // If already answered, show analysis/answer automatically
-      if (currentProgress?.answered) {
+      const attempt = sessionAttempts[currentQ.id];
+      if (attempt) {
         setShowAnswer(true);
+        setSelectedOptions(
+          Array.isArray(attempt.answer)
+            ? attempt.answer
+            : attempt.answer
+            ? [attempt.answer]
+            : []
+        );
       } else {
         setShowAnswer(false);
         setShowAnalysis(false);
-      }
-      if (currentProgress?.selectedAnswer) {
-        setSelectedOptions(
-          Array.isArray(currentProgress.selectedAnswer)
-            ? currentProgress.selectedAnswer
-            : [currentProgress.selectedAnswer]
-        );
-      } else {
         setSelectedOptions([]);
       }
     }
-  }, [currentQ?.id, currentProgress]);
+  }, [currentQ?.id, sessionAttempts]);
 
   // Handle select option
   const handleSelectOption = (key: string) => {
@@ -210,7 +264,8 @@ export const QuestionWorkbench: React.FC<QuestionWorkbenchProps> = ({
         ? currentQ.answer.map(a => a.toUpperCase())
         : [String(currentQ.answer).toUpperCase()];
       const isCorrect = correctAnswers.includes(key.toUpperCase());
-      onAnswerQuestion(currentQ.id, key, isCorrect);
+      setSessionAttempts(prev => ({ ...prev, [currentQ.id]: { answer: key, isCorrect } }));
+      onAnswerQuestion(currentQ.id, key, isCorrect, retestMode);
       setShowAnswer(true);
       if (isCorrect) {
         confetti({ particleCount: 40, spread: 60, origin: { y: 0.8 } });
@@ -226,7 +281,8 @@ export const QuestionWorkbench: React.FC<QuestionWorkbenchProps> = ({
       : [String(currentQ.answer).toUpperCase()];
     const userSorted = [...selectedOptions].map(a => a.toUpperCase()).sort();
     const isCorrect = JSON.stringify(userSorted) === JSON.stringify(correctAnswers);
-    onAnswerQuestion(currentQ.id, userSorted, isCorrect);
+    setSessionAttempts(prev => ({ ...prev, [currentQ.id]: { answer: userSorted, isCorrect } }));
+    onAnswerQuestion(currentQ.id, userSorted, isCorrect, retestMode);
     setShowAnswer(true);
     if (isCorrect) {
       confetti({ particleCount: 50, spread: 70, origin: { y: 0.8 } });
@@ -249,8 +305,10 @@ export const QuestionWorkbench: React.FC<QuestionWorkbenchProps> = ({
   // Bottom action: 掌握
   const handleMarkMastered = () => {
     if (!currentQ) return;
+    const ans = selectedOptions.length > 0 ? selectedOptions[0] : (Array.isArray(currentQ.answer) ? currentQ.answer[0] : currentQ.answer);
+    setSessionAttempts(prev => ({ ...prev, [currentQ.id]: { answer: ans, isCorrect: true } }));
     onToggleMastered(currentQ.id);
-    onAnswerQuestion(currentQ.id, selectedOptions.length > 0 ? selectedOptions[0] : (Array.isArray(currentQ.answer) ? currentQ.answer[0] : currentQ.answer), true);
+    onAnswerQuestion(currentQ.id, ans, true, retestMode);
     setShowAnswer(true);
     confetti({ particleCount: 50, spread: 80, origin: { y: 0.7 } });
   };
@@ -258,7 +316,9 @@ export const QuestionWorkbench: React.FC<QuestionWorkbenchProps> = ({
   // Bottom action: 不会 (加入错题本)
   const handleMarkWrong = () => {
     if (!currentQ) return;
-    onAnswerQuestion(currentQ.id, selectedOptions.length > 0 ? selectedOptions[0] : '', false);
+    const ans = selectedOptions.length > 0 ? selectedOptions[0] : '';
+    setSessionAttempts(prev => ({ ...prev, [currentQ.id]: { answer: ans, isCorrect: false } }));
+    onAnswerQuestion(currentQ.id, ans, false, retestMode);
     setShowAnswer(true);
     setShowAnalysis(true);
   };
@@ -286,6 +346,11 @@ export const QuestionWorkbench: React.FC<QuestionWorkbenchProps> = ({
   // Reset current question
   const handleResetCurrent = () => {
     if (!currentQ) return;
+    setSessionAttempts(prev => {
+      const next = { ...prev };
+      delete next[currentQ.id];
+      return next;
+    });
     setSelectedOptions([]);
     setShowAnswer(false);
     setShowAnalysis(false);
@@ -405,6 +470,20 @@ export const QuestionWorkbench: React.FC<QuestionWorkbenchProps> = ({
           >
             <MessageSquare className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">辅导</span>
+          </button>
+
+          {/* ✍️ 填空无选项训练模式切换 */}
+          <button
+            onClick={toggleFillBlankMode}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all ${
+              fillBlankMode
+                ? 'bg-blue-50 dark:bg-blue-950/60 border-blue-300 dark:border-blue-700/70 text-blue-700 dark:text-blue-300'
+                : 'bg-slate-100 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+            }`}
+            title={fillBlankMode ? '当前为真题填空训练模式（计算/填空题隐藏选项防猜题），点击可显示选项' : '点击切换为真题填空训练模式（隐藏选项防猜题）'}
+          >
+            <Edit3 className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">{fillBlankMode ? '填空模式' : '选项模式'}</span>
           </button>
 
           {/* 黑暗 / 光明两种模式切换 (Requested Light & Dark Theme Toggle) */}
@@ -534,7 +613,10 @@ export const QuestionWorkbench: React.FC<QuestionWorkbenchProps> = ({
                     <div className="grid grid-cols-5 gap-2">
                       {filteredQuestions.map((q, idx) => {
                         const p = progress[q.id];
+                        const attempt = sessionAttempts[q.id];
                         const isCur = idx === currentIndex;
+                        const pickerAnswered = retestMode ? Boolean(attempt) : Boolean(p?.answered);
+                        const pickerCorrect = retestMode ? Boolean(attempt?.isCorrect) : Boolean(p?.isCorrect);
                         return (
                           <button
                             key={q.id}
@@ -545,8 +627,8 @@ export const QuestionWorkbench: React.FC<QuestionWorkbenchProps> = ({
                             className={`h-9 rounded-xl text-xs font-mono font-bold transition-all ${
                               isCur
                                 ? 'bg-blue-600 text-white shadow-sm'
-                                : p?.answered
-                                ? p.isCorrect
+                                : pickerAnswered
+                                ? pickerCorrect
                                   ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800/60'
                                   : 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-300 dark:border-rose-800/60'
                                 : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -619,6 +701,50 @@ export const QuestionWorkbench: React.FC<QuestionWorkbenchProps> = ({
               </div>
             )}
 
+            {/* Blank Retest Mode Status Banner */}
+            {retestMode && (
+              <div className={`flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl border text-xs font-medium ${
+                !currentRetestAttempt
+                  ? 'bg-amber-50/90 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-200'
+                  : currentRetestAttempt.isCorrect
+                  ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-200'
+                  : 'bg-rose-50/90 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800/70 text-rose-800 dark:text-rose-200'
+              }`}>
+                <div className="flex items-center gap-2">
+                  {!currentRetestAttempt ? (
+                    <>
+                      <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+                      <span>
+                        <strong>错题空白重测模式</strong> · 已隐藏历史记录与答案；做对即移出错题，若仍做错将自动排入<strong>明日继续推送</strong>。
+                      </span>
+                    </>
+                  ) : currentRetestAttempt.isCorrect ? (
+                    <>
+                      <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                      <span>
+                        <strong>重测通过！</strong>本题已攻克并移出明日推送队列。
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <AlertCircle className="w-4 h-4 shrink-0 text-rose-600 dark:text-rose-400" />
+                      <span>
+                        <strong>本题仍未做对</strong> · 已自动排入<strong>明日（次日 00:00）继续推送重测</strong>，建议结合上方视频时间戳复盘解析！
+                      </span>
+                    </>
+                  )}
+                </div>
+                {onSelectMode && (
+                  <button
+                    onClick={() => onSelectMode('wrong')}
+                    className="font-semibold underline shrink-0"
+                  >
+                    返回错题本
+                  </button>
+                )}
+              </div>
+            )}
+
             {/* Video Timestamp Review Bar (from 10-Day Study Plan) */}
             {QUESTION_VIDEO_MAP[currentQ.id] && (
               <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-900/60 text-xs">
@@ -665,6 +791,24 @@ export const QuestionWorkbench: React.FC<QuestionWorkbenchProps> = ({
                   <span key={i} className={i < currentQ.difficulty ? 'text-amber-400' : 'text-slate-300 dark:text-slate-700'}>★</span>
                 ))}
               </div>
+
+              {/* Non-spoiler Historical Performance Pill */}
+              {currentPriority.answerCount > 0 && (
+                <span
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${
+                    currentPriority.level === 'P0'
+                      ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/60'
+                      : currentPriority.level === 'P1'
+                      ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'
+                      : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
+                  }`}
+                  title="后台累计作答统计（不剧透答案）"
+                >
+                  <span>{currentPriority.label}</span>
+                  <span>·</span>
+                  <span>历史 {currentPriority.answerCount} 次 / 错 {currentPriority.wrongCount} 次 ({currentPriority.accuracy}%)</span>
+                </span>
+              )}
             </div>
 
             {/* Question Stem (Large, airy, centered LaTeX typography) */}
@@ -672,12 +816,28 @@ export const QuestionWorkbench: React.FC<QuestionWorkbenchProps> = ({
               <MathRenderer content={currentQ.stem} />
             </div>
 
-            {/* Options List (for Objective Questions) */}
-            {currentQ.options && currentQ.options.length > 0 && (
+            {/* Fill-in-the-blank prompt when options are intentionally hidden */}
+            {shouldHideOptions && (
+              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-dashed border-slate-300 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <strong className="text-blue-600 dark:text-blue-400">✍️ 填空训练模式（已隐藏选项防猜题）</strong>
+                  ：请在草稿纸或右上角「演算」写出完整结果，再点下方 <strong>「答案」</strong> 核对，并用 <strong>「✓ 掌握 / ⊗ 不会」</strong> 记录后台战绩。
+                </div>
+                <button
+                  onClick={toggleFillBlankMode}
+                  className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-blue-500 font-semibold shrink-0 transition-colors"
+                >
+                  临时显示选项
+                </button>
+              </div>
+            )}
+
+            {/* Options List (for Objective Questions, hidden in Fill-in-the-Blank Mode) */}
+            {!shouldHideOptions && currentQ.options && currentQ.options.length > 0 && (
               <div className="space-y-3 pt-2">
                 {currentQ.options.map((opt) => {
                   const isSelected = selectedOptions.includes(opt.key);
-                  const isAnswered = Boolean(currentProgress?.answered);
+                  const isAnswered = isEffectiveAnswered || showAnswer;
 
                   const correctAnswers = Array.isArray(currentQ.answer) 
                     ? currentQ.answer.map(a => a.toUpperCase())
@@ -796,15 +956,24 @@ export const QuestionWorkbench: React.FC<QuestionWorkbenchProps> = ({
             {/* Detailed Analysis & Standard Answer Card (Expanded when 📖 解析 or 👁 答案 is clicked) */}
             {(showAnalysis || showAnswer) && (
               <div className="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-inner space-y-4 animate-fadeIn">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
                     <span className="font-bold text-sm text-slate-800 dark:text-slate-100">
                       大观园权威详解与步骤推演
                     </span>
                   </div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">
-                    标准参考答案: <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400 text-sm tracking-wide">{Array.isArray(currentQ.answer) ? currentQ.answer.join(', ') : currentQ.answer}</span>
+                  <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2 flex-wrap">
+                    <span>标准参考答案:</span>
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400 text-sm">
+                      {shouldHideOptions ? (
+                        <MathRenderer content={standardAnswerDisplay} inline />
+                      ) : (
+                        <span className="font-mono tracking-wide">
+                          {Array.isArray(currentQ.answer) ? currentQ.answer.join(', ') : currentQ.answer}
+                        </span>
+                      )}
+                    </span>
                   </div>
                 </div>
 
@@ -902,7 +1071,7 @@ export const QuestionWorkbench: React.FC<QuestionWorkbenchProps> = ({
           <button
             onClick={handleMarkWrong}
             className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl transition-all font-semibold ${
-              currentProgress && currentProgress.isCorrect === false
+              Boolean(currentRetestAttempt && !currentRetestAttempt.isCorrect)
                 ? 'bg-rose-500 text-white shadow-sm font-bold'
                 : 'text-slate-600 dark:text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 border border-slate-200 dark:border-slate-800'
             }`}

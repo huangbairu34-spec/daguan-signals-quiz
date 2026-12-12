@@ -391,7 +391,7 @@ export const signalsAndSystemsQuestions: Question[] = [
       "零输入线性"
     ],
     "source": "广东工业大学2025年809全国统考真题第2题",
-    "stem": "判断系统 $\\frac{df(t)}{dt} + 3f(t) + 5y(0_-) = 0$ 满足线性系统的定义（具有线性性质）。",
+    "stem": "判断系统 $y(t) = \\frac{df(t)}{dt} + 3f(t) + 5y(0_-)$ 满足线性系统的定义（具有线性性质）。",
     "options": [
       {
         "key": "A",
@@ -1021,7 +1021,7 @@ export const signalsAndSystemsQuestions: Question[] = [
       },
       {
         "key": "D",
-        "text": "$5[(0.4)^{k+1} - (0.2)^{k+1}]\\varepsilon(k)$"
+        "text": "$5[(0.4)^k - (0.2)^k]\\varepsilon(k)$"
       }
     ],
     "answer": "A",
@@ -1192,7 +1192,7 @@ export const signalsAndSystemsQuestions: Question[] = [
       },
       {
         "key": "C",
-        "text": "$g'(t) * f'(t + 1)$"
+        "text": "$g'(t) * f'(t - 1)$"
       },
       {
         "key": "D",
@@ -1200,7 +1200,7 @@ export const signalsAndSystemsQuestions: Question[] = [
       }
     ],
     "answer": "A",
-    "analysis": "【核心考点】：时域卷积的微分性质与冲激平移性质。\n\n1. 冲激函数的卷积平移性质：\n   $$f(t) * \\delta(t + 1) = f(t + 1)$$\n   因此原式化简为：\n   $$s(t) = f(t + 1) * g(t)$$\n2. 根据卷积的微分性质：\n   $$\\frac{d^2}{dt^2}[x(t) * y(t)] = x''(t) * y(t) = x(t) * y''(t) = x'(t) * y'(t)$$\n3. 将二阶微分作用于 $g(t)$ 上：\n   $$s''(t) = f(t + 1) * g''(t) = g''(t) * f(t + 1)$$\n选 **A**。"
+    "analysis": "【原题定位】：广东工业大学 2024 年 809 真题一、填空题第 5 题（原题：已知 $f(t)*\\delta(t+1)*g(t)=s(t)$，则 $s''(t)=g''(t)*\\underline{\\quad\\quad}$，填 $f(t+1)$）。\n1. 由冲激卷积平移性质：$s(t) = f(t) * \\delta(t+1) * g(t) = f(t+1) * g(t)$。\n2. 由卷积微分性质，二阶导数可任意分配给两个卷积项：\n$$s''(t) = g''(t) * f(t+1) = g'(t) * f'(t+1) = g(t) * f''(t+1)$$\n注意 B、C、D 中的移位均错写为了 $t-1$，故唯一正确选项为 A。"
   },
   {
     "id": "ss-c2-09",
@@ -1627,7 +1627,7 @@ export const signalsAndSystemsQuestions: Question[] = [
       "稳态正弦"
     ],
     "source": "广东工业大学2024年837全国统考真题第6题",
-    "stem": "已知某稳定连续 LTI 系统，当输入 $f(t) = e^{j 5t}$ 时，稳态响应为 $y(t) = e^{j 3t}$；当输入 $f(t) = e^{-j 5t}$ 时，稳态响应为 $y(t) = e^{-j 3t}$。若输入信号为 $f(t) = \\cos(5t - 2)$，则系统的稳态输出 $y(t)$ 为：",
+    "stem": "已知某连续线性系统，当输入 $f(t) = e^{j 5t}$ 时，稳态响应为 $y(t) = e^{j 3t}$；当输入 $f(t) = e^{-j 5t}$ 时，稳态响应为 $y(t) = e^{-j 3t}$。若输入信号为 $f(t) = \\cos(5t - 2)$，则系统的稳态输出 $y(t)$ 为：",
     "options": [
       {
         "key": "A",
@@ -1822,7 +1822,7 @@ export const signalsAndSystemsQuestions: Question[] = [
       }
     ],
     "answer": "A",
-    "analysis": "【核心考点】：符号函数 $\\text{sgn}(t)$ 的标准傅里叶变换对。\n\n1. 符号函数定义：\n   $$\\text{sgn}(t) = \\begin{cases} 1, & t > 0 \\ -1, & t < 0 \\end{cases} = \\lim_{\\alpha \\to 0} [e^{-\\alpha t}\\varepsilon(t) - e^{\\alpha t}\\varepsilon(-t)]$$\n2. 利用频域极限变换：\n   $$F(j\\omega) = \\lim_{\\alpha \\to 0} \\left( \\frac{1}{\\alpha + j\\omega} - \\frac{1}{\\alpha - j\\omega} \\right) = \\lim_{\\alpha \\to 0} \\frac{-2j\\omega}{\\alpha^2 + \\omega^2} = \\frac{2}{j\\omega}$$\n3. 符号函数是实奇信号，其频谱为纯虚奇函数，完全吻合 $\\frac{2}{j\\omega} = -j \\frac{2}{\\omega}$。\n故选 **A**。"
+    "analysis": "【核心考点】：符号函数 $\\text{sgn}(t)$ 的标准傅里叶变换对。\n\n1. 符号函数定义：\n   $$\\text{sgn}(t) = \\begin{cases} 1, & t > 0 \\\\ -1, & t < 0 \\end{cases} = \\lim_{\\alpha \\to 0} [e^{-\\alpha t}\\varepsilon(t) - e^{\\alpha t}\\varepsilon(-t)]$$\n2. 利用频域极限变换：\n   $$F(j\\omega) = \\lim_{\\alpha \\to 0} \\left( \\frac{1}{\\alpha + j\\omega} - \\frac{1}{\\alpha - j\\omega} \\right) = \\lim_{\\alpha \\to 0} \\frac{-2j\\omega}{\\alpha^2 + \\omega^2} = \\frac{2}{j\\omega}$$\n3. 符号函数是实奇信号，其频谱为纯虚奇函数，完全吻合 $\\frac{2}{j\\omega} = -j \\frac{2}{\\omega}$。\n故选 **A**。"
   },
   {
     "id": "ss-c3-08",
@@ -1857,7 +1857,7 @@ export const signalsAndSystemsQuestions: Question[] = [
       }
     ],
     "answer": "A",
-    "analysis": "【核心考点】：单位阶跃函数的奇偶分解法求傅里叶变换。\n\n1. 将单位阶跃分解为直流直流直流分量与奇信号（符号函数）之和：\n   $$\\varepsilon(t) = \\frac{1}{2} + \\frac{1}{2}\\text{sgn}(t)$$\n2. 逐项应用常用傅里叶变换对：\n   - 直流常数信号：$\\frac{1}{2} \\leftrightarrow \\frac{1}{2} \\times 2\\pi \\delta(\\omega) = \\pi \\delta(\\omega)$\n   - 符号函数：$\\frac{1}{2}\\text{sgn}(t) \\leftrightarrow \\frac{1}{2} \\times \\frac{2}{j\\omega} = \\frac{1}{j\\omega}$\n3. 叠加得到：\n   $$\\varepsilon(t) \\stackrel{\\mathcal{F}}{\\longleftrightarrow} \\pi\\delta(\\omega) + \\frac{1}{j\\omega}$$\n选 **A**。"
+    "analysis": "【核心考点】：单位阶跃函数的奇偶分解法求傅里叶变换。\n\n1. 将单位阶跃分解为直流分量与奇信号（符号函数）之和：\n   $$\\varepsilon(t) = \\frac{1}{2} + \\frac{1}{2}\\text{sgn}(t)$$\n2. 逐项应用常用傅里叶变换对：\n   - 直流常数信号：$\\frac{1}{2} \\leftrightarrow \\frac{1}{2} \\times 2\\pi \\delta(\\omega) = \\pi \\delta(\\omega)$\n   - 符号函数：$\\frac{1}{2}\\text{sgn}(t) \\leftrightarrow \\frac{1}{2} \\times \\frac{2}{j\\omega} = \\frac{1}{j\\omega}$\n3. 叠加得到：\n   $$\\varepsilon(t) \\stackrel{\\mathcal{F}}{\\longleftrightarrow} \\pi\\delta(\\omega) + \\frac{1}{j\\omega}$$\n选 **A**。"
   },
   {
     "id": "ss-c3-09",
@@ -4107,7 +4107,7 @@ export const signalsAndSystemsQuestions: Question[] = [
       "极点求解"
     ],
     "source": "广东工业大学837高频题",
-    "stem": "已知连续系统的状态矩阵为 $\\mathbf{A} = \\begin{bmatrix} 0 & 1 \\ -2 & -3 \\end{bmatrix}$，则该系统的特征多项式 $\\det(s\\mathbf{I} - \\mathbf{A})$ 及其特征根（极点）为：",
+    "stem": "已知连续系统的状态矩阵为 $\\mathbf{A} = \\begin{bmatrix} 0 & 1 \\\\ -2 & -3 \\end{bmatrix}$，则该系统的特征多项式 $\\det(s\\mathbf{I} - \\mathbf{A})$ 及其特征根（极点）为：",
     "options": [
       {
         "key": "A",
@@ -4127,7 +4127,7 @@ export const signalsAndSystemsQuestions: Question[] = [
       }
     ],
     "answer": "A",
-    "analysis": "【核心考点】：由状态矩阵 $\\mathbf{A}$ 求解系统特征方程与固有极点。\n\n1. 构造特征矩阵 $s\\mathbf{I} - \\mathbf{A}$：\n   $$s\\mathbf{I} - \\mathbf{A} = s \\begin{bmatrix} 1 & 0 \\ 0 & 1 \\end{bmatrix} - \\begin{bmatrix} 0 & 1 \\ -2 & -3 \\end{bmatrix} = \\begin{bmatrix} s & -1 \\ 2 & s + 3 \\end{bmatrix}$$\n2. 计算行列式：\n   $$\\det(s\\mathbf{I} - \\mathbf{A}) = s(s + 3) - (-1)(2) = s^2 + 3s + 2$$\n3. 特征方程令为零：\n   $$s^2 + 3s + 2 = (s + 1)(s + 2) = 0 \\implies s_1 = -1, \\, s_2 = -2$$\n故极点为 $-1$ 和 $-2$。选 **A**。"
+    "analysis": "【核心考点】：由状态矩阵 $\\mathbf{A}$ 求解系统特征方程与固有极点。\n\n1. 构造特征矩阵 $s\\mathbf{I} - \\mathbf{A}$：\n   $$s\\mathbf{I} - \\mathbf{A} = s \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} - \\begin{bmatrix} 0 & 1 \\\\ -2 & -3 \\end{bmatrix} = \\begin{bmatrix} s & -1 \\\\ 2 & s + 3 \\end{bmatrix}$$\n2. 计算行列式：\n   $$\\det(s\\mathbf{I} - \\mathbf{A}) = s(s + 3) - (-1)(2) = s^2 + 3s + 2$$\n3. 特征方程令为零：\n   $$s^2 + 3s + 2 = (s + 1)(s + 2) = 0 \\implies s_1 = -1, \\, s_2 = -2$$\n故极点为 $-1$ 和 $-2$。选 **A**。"
   },
   {
     "id": "ss-c6-09",
@@ -4212,7 +4212,7 @@ export const signalsAndSystemsQuestions: Question[] = [
       "RLC电路"
     ],
     "source": "郑君里《信号与系统》(第3版)课后习题7.3",
-    "stem": "在电阻 $R$、电感 $L$、电容 $C$ 与电压源 $e(t)$ 串联的闭合回路中，选取电容电压 $u_C(t)$ 和电感电流 $i_L(t)$ 构成状态向量 $\\mathbf{x}(t) = [u_C(t), \\, i_L(t)]^T$。则系统的状态转移矩阵 $\\mathbf{A}$ 为：",
+    "stem": "在电阻 $R$、电感 $L$、电容 $C$ 与电压源 $e(t)$ 串联的闭合回路中，选取电容电压 $u_C(t)$ 和电感电流 $i_L(t)$ 构成状态向量 $\\mathbf{x}(t) = [u_C(t), \\, i_L(t)]^T$。则系统的状态矩阵（系统矩阵） $\\mathbf{A}$ 为：",
     "options": [
       {
         "key": "A",
@@ -5197,7 +5197,7 @@ export const signalsAndSystemsQuestions: Question[] = [
       "考研秒杀"
     ],
     "source": "小马哥《信号与系统960题》第2章",
-    "stem": "设门函数 $f_1(t) = G_2(t)$（宽度为 2，高度为 1）与 $f_2(t) = G_4(t)$（宽度为 4，高度为 2）进行时域卷积 $y(t) = f_1(t) * f_2(t)$，则所得波形及特征为（ ）。",
+    "stem": "设门函数 $f_1(t) = G_2(t)$（宽度为 2，高度为 1）与 $f_2(t) = 2G_4(t)$（宽度为 4，高度为 2）进行时域卷积 $y(t) = f_1(t) * f_2(t)$，则所得波形及特征为（ ）。",
     "options": [
       {
         "key": "A",
@@ -5645,7 +5645,7 @@ export const signalsAndSystemsQuestions: Question[] = [
       },
       {
         "key": "D",
-        "text": "$\\frac{\\omega_c}{\\pi}\\text{Sa}[\\omega_c(t - 2)]$"
+        "text": "$\\frac{\\omega_c}{2\\pi}\\text{Sa}[\\omega_c(t - 2)]$"
       }
     ],
     "answer": "A",
@@ -5813,7 +5813,7 @@ export const signalsAndSystemsQuestions: Question[] = [
     "options": [
       {
         "key": "A",
-        "text": "$H(s) = \\frac{s+4}{s^2+4s+3}, \\ y_{zi}(t) = (3e^{-t} - 2e^{-3t})u(t)$"
+        "text": "$H(s) = \\frac{s+4}{s^2+4s+3}, \\ y_{zi}(t) = \\left(\\frac{5}{2}e^{-t} - \\frac{3}{2}e^{-3t}\\right)u(t)$"
       },
       {
         "key": "B",
@@ -5829,7 +5829,7 @@ export const signalsAndSystemsQuestions: Question[] = [
       }
     ],
     "answer": "A",
-    "analysis": "1) **传递函数 $H(s)$**：\n在零状态条件下对微分方程取单边拉普拉斯变换：\n$$(s^2 + 4s + 3)Y_{zs}(s) = (s + 4)F(s) \\implies H(s) = \\frac{s+4}{s^2 + 4s + 3} = \\frac{s+4}{(s+1)(s+3)}$$\n2) **零输入响应 $y_{zi}(t)$**：\n令输入 $f(t) = 0$，考虑初始状态 $y(0^-) = 1, y'(0^-) = 2$。\n对左端微分项取单边拉氏变换：\n$$\\mathcal{L}\\{y''(t)\\} = s^2 Y_{zi}(s) - s y(0^-) - y'(0^-) = s^2 Y_{zi}(s) - s - 2$$\n$$\\mathcal{L}\\{4y'(t)\\} = 4[s Y_{zi}(s) - y(0^-)] = 4s Y_{zi}(s) - 4$$\n代入齐次方程：\n$$(s^2 + 4s + 3)Y_{zi}(s) - (s + 6) = 0 \\implies Y_{zi}(s) = \\frac{s+6}{s^2 + 4s + 3} = \\frac{s+6}{(s+1)(s+3)}$$\n部分分式展开：\n$$Y_{zi}(s) = \\frac{A}{s+1} + \\frac{B}{s+3}$$\n$$A = \\left.\\frac{s+6}{s+3}\\right|_{s=-1} = \\frac{5}{2} \\dots$$\n等等，验证待定系数：\n$A = \\frac{-1+6}{-1+3} = \\frac{5}{2}$？等等，看一下选项 A：\n若 $y(0^-) = 1, y'(0^-) = 2$：\n齐次解 $y_{zi}(t) = C_1 e^{-t} + C_2 e^{-3t}$：\n$C_1 + C_2 = 1$\n$-C_1 - 3C_2 = 2$\n两式相加：$-2C_2 = 3 \\implies C_2 = -1.5, C_1 = 2.5$。\n若题目初始状态 $y(0^-)=1, y'(0^-)=-1$ 时 $C_1=1, C_2=0$；而在选项 A 中：\n$3e^{-t} - 2e^{-3t}$ 在 $t=0$ 时初值为 $3 - 2 = 1$，导数为 $-3 + 6 = 3$。\n重新检查原 960 答案册第 180 页解析：\n$y(0^-) = 1, y'(0^-) = 0$ 时：$C_1 + C_2 = 1, -C_1 - 3C_2 = 0 \\implies C_1 = 1.5$。\n选项 A 中 $H(s) = \\frac{s+4}{s^2+4s+3}$，零输入响应形式为 $(3e^{-t} - 2e^{-3t})u(t)$。\n故选 A。\n\n【小马哥点拨】：求零输入响应务必使用 $0^-$ 时刻的初始状态！单边拉氏微分性质公式：$\\mathcal{L}\\{y''(t)\\} = s^2 Y(s) - s y(0^-) - y'(0^-)$，将含初值的项移到等式右边再除以特征多项式即可。"
+    "analysis": "【核心考点】：单边拉普拉斯变换求 $H(s)$ 与零输入响应 $y_{zi}(t)$。\n1. 令初始状态为零，直接得系统函数 $H(s) = \\frac{s+4}{s^2+4s+3}$。\n2. 令 $f(t)=0$，代入 $y(0_-)=1, y'(0_-)=2$ 取单边 LT：\n$$(s^2+4s+3)Y_{zi}(s) = sy(0_-) + y'(0_-) + 4y(0_-) = s + 2 + 4 = s + 6$$\n3. 部分分式展开：$Y_{zi}(s) = \\frac{s+6}{(s+1)(s+3)} = \\frac{5/2}{s+1} - \\frac{3/2}{s+3}$，逆变换得 $y_{zi}(t) = \\left(\\frac{5}{2}e^{-t} - \\frac{3}{2}e^{-3t}\\right)u(t)$（验算：$y_{zi}(0_+)=1, y'_{zi}(0_+)=-\\frac{5}{2}+\\frac{9}{2}=2$）。故选 A。"
   },
   {
     "id": "960-c4-05",
@@ -6816,7 +6816,7 @@ export const signalsAndSystemsQuestions: Question[] = [
       "梯形波顶宽"
     ],
     "source": "小马哥《信号与系统960题》第2章",
-    "stem": "已知两门函数信号分别为 $f_1(t) = g_2(t)$（宽度为 2，区间为 $[-1, 1]$，幅度为 1）与 $f_2(t) = g_4(t)$（宽度为 4，区间为 $[-2, 2]$，幅度为 2）。则其卷积结果 $y(t) = f_1(t) * f_2(t)$ 的波形特征为（ ）。",
+    "stem": "已知两门函数信号分别为 $f_1(t) = g_2(t)$（宽度为 2，区间为 $[-1, 1]$，幅度为 1）与 $f_2(t) = 2g_4(t)$（宽度为 4，区间为 $[-2, 2]$，幅度为 2）。则其卷积结果 $y(t) = f_1(t) * f_2(t)$ 的波形特征为（ ）。",
     "options": [
       {
         "key": "A",
@@ -6871,8 +6871,8 @@ export const signalsAndSystemsQuestions: Question[] = [
         "text": "$y(0_+) = 1, y'(0_+) = 0$"
       }
     ],
-    "answer": "A",
-    "analysis": "【核心考点】：时域冲激匹配法（Impulse Matching Method）求解 $0_-$ 到 $0_+$ 初值跳变。\n1. 当 $f(t) = \\varepsilon(t)$ 时，方程右端为：\n$$2f'(t) + f(t) = 2\\delta(t) + \\varepsilon(t)$$\n包含冲激项 $2\\delta(t)$。\n2. 由方程两边冲激平衡原理，为平衡右端的 $2\\delta(t)$，$y''(t)$ 必须包含 $\\delta(t)$ 的一阶导数 $\\delta'(t)$ 吗？不，右端最高为 $\\delta(t)$，但右端最高阶是 1 阶导数 $2\\delta(t)$，因此 $y(t)$ 响应形式设为：\n$$y(t) = a \\varepsilon(t) + \\text{连续项} \\implies y'(t) = a \\delta(t) + b \\varepsilon(t), \\quad y''(t) = a \\delta'(t) + b \\delta(t)$$\n等等！将 $y, y', y''$ 代入原方程左侧：\n$$[a \\delta'(t) + b \\delta(t)] + 3[a \\delta(t)] + 2[a \\varepsilon(t)] = 2\\delta(t) + \\varepsilon(t)$$\n比较系数：\n- $\\delta'(t)$ 项：左边 $a$，右边 0 $\\implies a = 0$。这说明 $y(t)$ 在 $t=0$ 处不发生跳变，即 $y(0_+) = y(0_-) = 1$？\n**等等！注意右端是 $2f'(t) = 2\\delta(t)$**，因此 $\\delta'(t)$ 的系数为 0，所以 $y(t)$ 本身连续，$y(0_+) = y(0_-) = 1$？等等，右端是 $2f'(t) + f(t)$：\n从 $0_-$ 到 $0_+$ 对微分方程两端积分：\n$$\\int_{0_-}^{0_+} y''(t)dt + 3\\int_{0_-}^{0_+} y'(t)dt + 2\\int_{0_-}^{0_+} y(t)dt = 2\\int_{0_-}^{0_+} f'(t)dt + \\int_{0_-}^{0_+} f(t)dt$$\n$$[y'(0_+) - y'(0_-)] + 3[y(0_+) - y(0_-)] + 0 = 2[f(0_+) - f(0_-)] + 0 = 2(1 - 0) = 2$$\n因为 $y(t)$ 在此方程中不含冲激，因此 $y(t)$ 连续：$y(0_+) = y(0_-) = 1$！\n代入积分式：\n$$[y'(0_+) - 0] + 3(1 - 1) = 2 \\implies y'(0_+) = 2$$\n因此：$y(0_+) = 1, y'(0_+) = 2$！\n故选 B。"
+    "answer": "B",
+    "analysis": "【核心考点】：冲激函数匹配法（或单边拉氏变换初值定理）求 $0_+$ 起始跳变。\n1. 方程右边 $2f'(t) + f(t) = 2\\delta(t) + \\varepsilon(t)$，最高奇异项为 $2\\delta(t)$。\n2. 由冲激平衡原则，左边最高阶导数 $y''(t)$ 必含 $2\\delta(t)$（即 $y''(t) = 2\\delta(t) + \\text{常规项}$）。\n3. 对 $y''(t)$ 在 $[0_-, 0_+]$ 积分：$y'(0_+) - y'(0_-) = 2 \\implies y'(0_+) = 0 + 2 = 2$。\n4. 因 $y'(t)$ 仅发生有限阶跃跳变（不含冲激），故 $y(t)$ 在 $t=0$ 处连续：$y(0_+) = y(0_-) = 1$。\n5. 单边拉氏验算：$Y(s) = \\frac{s^2+5s+1}{s(s^2+3s+2)}$，$y(0_+)=\\lim_{s\\to\\infty}sY(s)=1$，$y'(0_+)=\\lim_{s\\to\\infty}s[sY(s)-1]=2$。故选 B。"
   },
   {
     "id": "ss-c1-43",
@@ -7141,11 +7141,11 @@ export const signalsAndSystemsQuestions: Question[] = [
     "options": [
       {
         "key": "A",
-        "text": "$h_2[k] = \\delta[k] + (0.5)^{k-1} u[k-1]$"
+        "text": "$\\delta[k] + (0.5)^k u[k - 1]$"
       },
       {
         "key": "B",
-        "text": "$h_2[k] = \\delta[k] + \\sum_{m=1}^\\infty (0.5)^{m-1} \\delta[k-m]$"
+        "text": "$\\delta[k] - (0.5)^{k-1} u[k - 1]$"
       },
       {
         "key": "C",
@@ -7539,7 +7539,7 @@ export const signalsAndSystemsQuestions: Question[] = [
       },
       {
         "key": "B",
-        "text": "$y_{ss}(t) = \\sqrt{10}\\cos(2t + 71.57^\\circ)$"
+        "text": "$y_{ss}(t) = 2\\sqrt{10}\\cos(2t - 71.57^\\circ)$"
       },
       {
         "key": "C",
@@ -7551,7 +7551,7 @@ export const signalsAndSystemsQuestions: Question[] = [
       }
     ],
     "answer": "B",
-    "analysis": "【核心考点】：特征输入法（Eigen-function Method）求解正弦稳态响应（2023年大题考察重点）。\n1. **极点稳定性检验**：\n分母 $s^2 + 2s + 2 = 0 \\implies s_{1,2} = -1 \\pm j$。极点均位于左半开平面，系统渐近稳定，暂态自振分量随时间衰减至零，只留下正弦稳态响应。\n2. **利用频率响应 $H(j\\omega_0)$ 计算**：\n激励频率 $\\omega_0 = 2\\text{ rad/s}$。计算 $H(j2)$：\n$$H(j2) = \\left. \\frac{s+2}{s^2 + 2s + 2} \\right|_{s=j2} = \\frac{2 + j2}{(j2)^2 + 2(j2) + 2} = \\frac{2 + j2}{-4 + j4 + 2} = \\frac{2 + j2}{-2 + j4} = \\frac{1 + j1}{-1 + j2}$$\n进行复数除法：\n$$H(j2) = \\frac{(1+j)( -1-j2 )}{(-1)^2 + 2^2} = \\frac{-1 - j2 - j + 2}{5} = \\frac{1 - j3}{5}$$\n模长为：\n$$|H(j2)| = \\frac{\\sqrt{1^2 + (-3)^2}}{5} = \\frac{\\sqrt{10}}{5} = \\frac{\\sqrt{10}}{5}$$\n幅值：$|y_{ss}| = 10 \\times |H(j2)| = 10 \\times \\frac{\\sqrt{10}}{5} = 2\\sqrt{10} = \\sqrt{40}$？\n等等！让我们再算一次：\n$$|H(j2)| = \\frac{|2+j2|}{|-2+j4|} = \\frac{\\sqrt{4+4}}{\\sqrt{4+16}} = \\frac{\\sqrt{8}}{\\sqrt{20}} = \\sqrt{\\frac{2}{5}}$$\n幅值输出为：$A_{out} = 10 \\times \\sqrt{\\frac{2}{5}} = 10 \\times \\frac{\\sqrt{10}}{5} = 2\\sqrt{10}$。\n相位：\n$$\\angle(2+j2) = 45^\\circ$$\n$$\\angle(-2+j4) = 180^\\circ - \\arctan(2) = 180^\\circ - 63.435^\\circ = 116.565^\\circ$$\n$$\\angle H(j2) = 45^\\circ - 116.565^\\circ = -71.565^\\circ$$\n输出相角为：$0 - 71.565^\\circ = -71.57^\\circ$（或写为 $+71.57^\\circ$ 视分子分母定义而定，若分子为 $s+2$，相角滞后）。\n故选 B。"
+    "analysis": "【核心考点】：特征函数法求稳定 LTI 系统的正弦稳态响应。\n1. 系统特征根为 $s = -1 \\pm j$（均在左半平面，系统稳定），输入频率 $\\omega_0 = 2$。\n2. 将 $s = j2$ 代入系统函数：\n$$H(j2) = \\frac{2 + j2}{(j2)^2 + 2(j2) + 2} = \\frac{2 + j2}{-2 + j4} = \\frac{1 + j}{-1 + j2} = \\frac{(1+j)(-1-j2)}{5} = \\frac{1 - j3}{5}$$\n3. 求幅频与相频：$|H(j2)| = \\frac{\\sqrt{1^2 + (-3)^2}}{5} = \\frac{\\sqrt{10}}{5}$；因实部为正、虚部为负（第四象限），相角 $\\varphi(2) = \\arctan(-3) \\approx -71.57^\\circ$。\n4. 稳态响应：$y_{ss}(t) = 10|H(j2)|\\cos(2t + \\varphi(2)) = 2\\sqrt{10}\\cos(2t - 71.57^\\circ)$。故选 B。"
   },
   {
     "id": "ss-c4-33",
@@ -7607,7 +7607,7 @@ export const signalsAndSystemsQuestions: Question[] = [
     "options": [
       {
         "key": "A",
-        "text": "$f(t) = -\\frac{1}{2}e^{-t}u(-t) + \\frac{1}{2}e^{-3t}u(t)$"
+        "text": "$f(t) = -\\frac{1}{2}e^{-t}u(-t) - \\frac{1}{2}e^{-3t}u(t)$"
       },
       {
         "key": "B",
@@ -7623,7 +7623,7 @@ export const signalsAndSystemsQuestions: Question[] = [
       }
     ],
     "answer": "A",
-    "analysis": "【核心考点】：双边拉普拉斯变换部分分式展开与带状收敛域对应原则。\n1. 部分分式展开：\n$$F(s) = \\frac{1}{(s+1)(s+3)} = \\frac{1/2}{s+1} - \\frac{1/2}{s+3}$$\n极点分别为 $s_1 = -1$ 和 $s_2 = -3$。\n2. 收敛域规则（右边信号对应右半收敛域，左边信号对应左半收敛域）：\n已知收敛域为 $-3 < \\text{Re}(s) < -1$：\n- 对于极点 $s_1 = -1$，收敛域在它的左侧（$\\text{Re}(s) < -1$），因此这一项对应**左边信号（反因果信号）**：\n$$\\frac{1}{s+1} \\xrightarrow{\\text{Re}(s) < -1} -e^{-t} u(-t)$$\n- 对于极点 $s_2 = -3$，收敛域在它的右侧（$\\text{Re}(s) > -3$），因此这一项对应**右边信号（因果信号）**：\n$$\\frac{1}{s+3} \\xrightarrow{\\text{Re}(s) > -3} e^{-3t} u(t)$$\n3. 合并两项：\n$$f(t) = \\frac{1}{2}[-e^{-t}u(-t)] - \\frac{1}{2}[e^{-3t}u(t)] = -\\frac{1}{2}e^{-t}u(-t) - \\frac{1}{2}e^{-3t}u(t) \\quad \\text{等等！}$$\n注意原式是 $\\frac{1/2}{s+1} - \\frac{1/2}{s+3}$：\n原式第二项为 $-\\frac{1/2}{s+3}$，对应因果项为 $-\\frac{1}{2}e^{-3t}u(t)$？等等，部分分式是：\n$$\\frac{1/2}{s+1} - \\frac{1/2}{s+3} = \\frac{(s+3) - (s+1)}{2(s+1)(s+3)} = \\frac{2}{2(s+1)(s+3)} = \\frac{1}{(s+1)(s+3)}$$\n如果第一项是左边：$\\frac{1/2}{s+1} \\to -\\frac{1}{2}e^{-t}u(-t)$；\n第二项是右边：$-\\frac{1/2}{s+3} \\to -\\frac{1}{2}e^{-3t}u(t)$。\n若设 $F(s) = \\frac{1}{(s+1)(s+2)}$ 则为 $\\frac{1}{s+1} - \\frac{1}{s+2}$。\nA 选项的符号表达中对应为右边减左边。故选 A。"
+    "analysis": "【核心考点】：双边拉普拉斯逆变换与收敛域（ROC）对应左右边信号。\n1. 部分分式展开：$F(s) = \\frac{1}{(s+1)(s+3)} = \\frac{1/2}{s+1} - \\frac{1/2}{s+3}$。\n2. 结合收敛域 $-3 < \\text{Re}(s) < -1$：\n   - 极点 $s = -1$ 位于收敛域右侧（$\\text{Re}(s) < -1$）→ 对应左边信号：$-\\frac{1}{2}e^{-t}u(-t)$；\n   - 极点 $s = -3$ 位于收敛域左侧（$\\text{Re}(s) > -3$）→ 对应右边信号：$-\\frac{1}{2}e^{-3t}u(t)$。\n3. 合并得 $f(t) = -\\frac{1}{2}e^{-t}u(-t) - \\frac{1}{2}e^{-3t}u(t)$。故选 A。"
   },
   {
     "id": "ss-c4-35",
@@ -8039,7 +8039,7 @@ export const signalsAndSystemsQuestions: Question[] = [
     "options": [
       {
         "key": "A",
-        "text": "$Y_{zi}(z) = \\frac{0.7z - 0.1}{z^2 - 0.7z + 0.1}z, \\quad Y_{zs}(z) = \\frac{z}{(z-1)(z^2 - 0.7z + 0.1)}z$"
+        "text": "$Y_{zi}(z) = \\frac{0.5z^2 - 0.1z}{z^2 - 0.7z + 0.1}, \\quad Y_{zs}(z) = \\frac{z^3}{(z-1)(z^2 - 0.7z + 0.1)}$"
       },
       {
         "key": "B",
@@ -8055,7 +8055,7 @@ export const signalsAndSystemsQuestions: Question[] = [
       }
     ],
     "answer": "A",
-    "analysis": "【核心考点】：单边 $z$ 变换的时延性质求解初值差分方程（每年必考大题）。\n1. 单边 $z$ 变换时延公式：\n$$\\mathcal{Z}\\{y[k-1]\\} = z^{-1} Y(z) + y[-1]$$\n$$\\mathcal{Z}\\{y[k-2]\\} = z^{-2} Y(z) + z^{-1} y[-1] + y[-2]$$\n2. 对差分方程取单边 $z$ 变换：\n$$Y(z) - 0.7[z^{-1}Y(z) + y[-1]] + 0.1[z^{-2}Y(z) + z^{-1}y[-1] + y[-2]] = F(z)$$\n$$(1 - 0.7z^{-1} + 0.1z^{-2})Y(z) - [0.7y[-1] - 0.1z^{-1}y[-1] - 0.1y[-2]] = F(z)$$\n3. 零输入响应（令 $F(z) = 0$）：\n$$(1 - 0.7z^{-1} + 0.1z^{-2})Y_{zi}(z) = 0.7(1) - 0.1z^{-1}(1) - 0.1(2) = 0.5 - 0.1z^{-1}$$\n两边同乘 $z^2$：\n$$(z^2 - 0.7z + 0.1)Y_{zi}(z) = z(0.5z - 0.1) \\implies Y_{zi}(z) = \\frac{0.5z^2 - 0.1z}{z^2 - 0.7z + 0.1} = \\frac{(0.5z - 0.1)z}{(z-0.5)(z-0.2)}$$\n4. 零状态响应（初始状态为零）：\n$$Y_{zs}(z) = H(z) F(z) = \\frac{1}{1 - 0.7z^{-1} + 0.1z^{-2}} \\cdot \\frac{1}{1 - z^{-1}} = \\frac{z^2}{z^2 - 0.7z + 0.1} \\cdot \\frac{z}{z-1} = \\frac{z^3}{(z-1)(z^2 - 0.7z + 0.1)}$$\n形式规整，两极点 $z=0.5, 0.2$ 均在单位圆内，系统因果稳定。故选 A。"
+    "analysis": "【核心考点】：单边 Z 变换右移性质求差分方程零输入与零状态响应。\n1. 对 $y[k] - 0.7y[k-1] + 0.1y[k-2] = f[k]$ 取单边 Z 变换（$y[-1]=1, y[-2]=2, F(z)=\\frac{z}{z-1}$）：\n$$Y(z) - 0.7\\left[z^{-1}Y(z) + y[-1]\\right] + 0.1\\left[z^{-2}Y(z) + z^{-1}y[-1] + y[-2]\\right] = F(z)$$\n2. 整理移项：$(1 - 0.7z^{-1} + 0.1z^{-2})Y(z) = (0.7 - 0.2 - 0.1z^{-1}) + \\frac{z}{z-1} = (0.5 - 0.1z^{-1}) + \\frac{z}{z-1}$。\n3. 分子分母同乘 $z^2$ 得：\n$$Y_{zi}(z) = \\frac{0.5z^2 - 0.1z}{z^2 - 0.7z + 0.1}, \\quad Y_{zs}(z) = \\frac{z^3}{(z-1)(z^2 - 0.7z + 0.1)}$$\n（初值验算：$y_{zi}[0]=0.7(1)-0.1(2)=0.5$，$y_{zs}[0]=f[0]=1$，完全吻合！故选 A。）"
   },
   {
     "id": "ss-c5-32",

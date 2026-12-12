@@ -34,6 +34,7 @@ interface HomeDashboardProps {
   isDark: boolean;
   onToggleTheme: () => void;
   onStartPractice: (chapter?: string, subTopic?: string, questionId?: string) => void;
+  onStartRetest?: (questionIds: string[], startQuestionId?: string, label?: string) => void;
   onSelectMode: (mode: StudyMode) => void;
   wrongCount: number;
   favoriteCount: number;
@@ -47,6 +48,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   isDark,
   onToggleTheme,
   onStartPractice,
+  onStartRetest,
   onSelectMode,
   wrongCount,
   favoriteCount,
@@ -112,6 +114,27 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
 
   const masteredCount = useMemo(() => {
     return questions.filter(q => progress[q.id]?.isMastered).length;
+  }, [questions, progress]);
+
+  // Due today wrong questions vs scheduled for tomorrow push
+  const retestPushInfo = useMemo(() => {
+    const now = Date.now();
+    const dueIds: string[] = [];
+    let pushedFromPastCount = 0;
+    let tomorrowCount = 0;
+    questions.forEach(q => {
+      const p = progress[q.id];
+      if (!p || p.isCorrect !== false || p.isMastered) return;
+      if (p.nextReviewDate && now < p.nextReviewDate) {
+        tomorrowCount++;
+      } else {
+        dueIds.push(q.id);
+        if (p.nextReviewDate && now >= p.nextReviewDate) {
+          pushedFromPastCount++;
+        }
+      }
+    });
+    return { dueIds, pushedFromPastCount, tomorrowCount };
   }, [questions, progress]);
 
   const coveragePercent = totalQuestions > 0 ? Math.round((totalAnswered / totalQuestions) * 100) : 0;
@@ -655,39 +678,59 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             <div className="p-6 rounded-3xl bg-white dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800/80 shadow-xs flex flex-col justify-between space-y-6">
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-slate-700 dark:text-slate-300 text-sm">到期复习</span>
+                  <span className="font-bold text-slate-700 dark:text-slate-300 text-sm">今日错题推送 · 空白重测</span>
                   <button 
                     onClick={() => onSelectMode('wrong')}
                     className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
                   >
-                    复习计划
+                    管理错题本
                   </button>
                 </div>
 
-                <div className="py-2 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-                  {wrongCount > 0 ? (
-                    <div className="flex items-center gap-2 text-rose-500 font-bold">
-                      <AlertCircle className="w-4 h-4 shrink-0" />
-                      <span>待巩固复测错题 {wrongCount} 道，建议今日完成彻底消灭！</span>
+                <div className="py-2 text-slate-600 dark:text-slate-300 text-sm leading-relaxed space-y-1.5">
+                  {retestPushInfo.dueIds.length > 0 ? (
+                    <>
+                      <div className="flex items-center gap-2 text-rose-500 font-bold">
+                        <AlertCircle className="w-4 h-4 shrink-0" />
+                        <span>今日待空白重测 {retestPushInfo.dueIds.length} 道错题（以未做状态呈现）</span>
+                      </div>
+                      {retestPushInfo.pushedFromPastCount > 0 && (
+                        <div className="text-xs text-amber-600 dark:text-amber-400 font-semibold">
+                          含前期重测未通过、今日自动推送的 {retestPushInfo.pushedFromPastCount} 道顽固错题
+                        </div>
+                      )}
+                    </>
+                  ) : retestPushInfo.tomorrowCount > 0 ? (
+                    <div className="text-amber-600 dark:text-amber-400 font-semibold">
+                      今日重测已清零！有 {retestPushInfo.tomorrowCount} 道未通过错题已排入明日自动推送。
                     </div>
                   ) : (
                     <span>暂无到期复习题目，状态绝佳！</span>
                   )}
                 </div>
 
-                <div className="text-xs text-slate-500 dark:text-slate-400">
-                  今日已完成 <strong className="font-mono text-slate-800 dark:text-white font-bold text-sm">{todayCount}</strong> 题
+                <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                  <span>今日已完成 <strong className="font-mono text-slate-800 dark:text-white font-bold text-sm">{todayCount}</strong> 题</span>
+                  {retestPushInfo.tomorrowCount > 0 && (
+                    <span>· 明日续推 <strong className="font-mono text-amber-500 font-bold">{retestPushInfo.tomorrowCount}</strong> 题</span>
+                  )}
                 </div>
               </div>
 
-              <div>
-                {wrongCount > 0 ? (
+              <div className="flex flex-wrap items-center gap-2.5">
+                {retestPushInfo.dueIds.length > 0 ? (
                   <button
-                    onClick={() => onSelectMode('wrong')}
+                    onClick={() => {
+                      if (onStartRetest) {
+                        onStartRetest(retestPushInfo.dueIds, retestPushInfo.dueIds[0], '今日错题空白重测');
+                      } else {
+                        onSelectMode('wrong');
+                      }
+                    }}
                     className="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-md shadow-rose-600/20 active:scale-95 transition-all flex items-center gap-2"
                   >
                     <RotateCcw className="w-4 h-4" />
-                    <span>立即开始错题复测</span>
+                    <span>立即空白重测 ({retestPushInfo.dueIds.length} 题)</span>
                   </button>
                 ) : (
                   <button

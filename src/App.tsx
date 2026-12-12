@@ -36,6 +36,7 @@ export const App: React.FC = () => {
   const [activeSubTopic, setActiveSubTopic] = useState<string | undefined>(undefined);
   const [planQuestionIds, setPlanQuestionIds] = useState<string[] | undefined>(undefined);
   const [planLabel, setPlanLabel] = useState<string | undefined>(undefined);
+  const [retestMode, setRetestMode] = useState<boolean>(false);
 
   // Modals
   const [isStatsOpen, setIsStatsOpen] = useState<boolean>(false);
@@ -87,13 +88,36 @@ export const App: React.FC = () => {
     saveStoredProgress(newProgress);
   }, []);
 
-  // Answer a question
-  const handleAnswerQuestion = useCallback((questionId: string, answer: string | string[], isCorrect: boolean) => {
+  // Answer a question (supports blank retest mode with next-day push scheduling)
+  const handleAnswerQuestion = useCallback((questionId: string, answer: string | string[], isCorrect: boolean, isRetest?: boolean) => {
     const prev = progress[questionId] || {
       answered: false,
       answerCount: 0,
       wrongCount: 0
     };
+
+    // If still wrong during a retest, schedule it for tomorrow 00:00:00 push
+    let nextReviewDate = prev.nextReviewDate;
+    if (isCorrect) {
+      nextReviewDate = undefined;
+    } else if (isRetest) {
+      const tomorrow = new Date();
+      tomorrow.setHours(24, 0, 0, 0);
+      nextReviewDate = tomorrow.getTime();
+    } else {
+      // Fresh wrong answer in normal mode -> available immediately for today's retest
+      nextReviewDate = undefined;
+    }
+
+    const prevCorrectCount =
+      typeof prev.correctCount === 'number'
+        ? prev.correctCount
+        : Math.max(0, (prev.answerCount || 0) - (prev.wrongCount || 0));
+    const prevHistory = prev.attemptHistory || [];
+    const nextHistory = [
+      ...prevHistory,
+      { time: Date.now(), isCorrect, answer }
+    ].slice(-20);
 
     const updated: Record<string, UserQuestionProgress> = {
       ...progress,
@@ -105,7 +129,11 @@ export const App: React.FC = () => {
         lastAnsweredTime: Date.now(),
         answerCount: prev.answerCount + 1,
         wrongCount: isCorrect ? prev.wrongCount : prev.wrongCount + 1,
-        isMastered: isCorrect ? prev.isMastered : false
+        correctCount: isCorrect ? prevCorrectCount + 1 : prevCorrectCount,
+        attemptHistory: nextHistory,
+        isMastered: isCorrect ? prev.isMastered : false,
+        nextReviewDate,
+        retestCount: isRetest ? (prev.retestCount || 0) + 1 : prev.retestCount
       }
     };
 
@@ -194,6 +222,7 @@ export const App: React.FC = () => {
 
   // Start practice from Home Dashboard or Tree
   const handleStartPractice = useCallback((chapter?: string, subTopic?: string, questionId?: string) => {
+    setRetestMode(false);
     setPlanQuestionIds(undefined);
     setPlanLabel(undefined);
     setActiveChapter(chapter);
@@ -203,7 +232,8 @@ export const App: React.FC = () => {
   }, []);
 
   // Start ordered practice from 10-Day Study Plan
-  const handleStartDayPractice = useCallback((questionIds: string[], startQuestionId?: string, label?: string) => {
+  const handleStartDayPractice = useCallback((questionIds: string[], startQuestionId?: string, label?: string, asRetest?: boolean) => {
+    setRetestMode(Boolean(asRetest));
     setPlanQuestionIds(questionIds);
     setPlanLabel(label);
     setActiveChapter(undefined);
@@ -212,10 +242,23 @@ export const App: React.FC = () => {
     setCurrentMode('chapter');
   }, []);
 
-  // Jump from wrong book or elsewhere to practice
+  // Start blank wrong-question retest session (hides history & schedules tomorrow push if wrong again)
+  const handleStartRetest = useCallback((questionIds: string[], startQuestionId?: string, label?: string) => {
+    if (!questionIds || questionIds.length === 0) return;
+    setRetestMode(true);
+    setPlanQuestionIds(questionIds);
+    setPlanLabel(label || '错题空白重测');
+    setActiveChapter(undefined);
+    setActiveSubTopic(undefined);
+    setActiveQuestionId(startQuestionId || questionIds[0]);
+    setCurrentMode('chapter');
+  }, []);
+
+  // Jump from wrong book to blank retest for that question
   const handleJumpToPractice = (questionId: string) => {
-    setPlanQuestionIds(undefined);
-    setPlanLabel(undefined);
+    setRetestMode(true);
+    setPlanQuestionIds([questionId]);
+    setPlanLabel('错题空白重测');
     setActiveChapter(undefined);
     setActiveSubTopic(undefined);
     setActiveQuestionId(questionId);
@@ -238,6 +281,7 @@ export const App: React.FC = () => {
         <Navbar
           currentMode={currentMode}
           onSelectMode={(mode) => {
+            setRetestMode(false);
             setActiveQuestionId(undefined);
             setPlanQuestionIds(undefined);
             setPlanLabel(undefined);
@@ -266,7 +310,9 @@ export const App: React.FC = () => {
             isDark={isDark}
             onToggleTheme={() => setIsDark(d => !d)}
             onStartPractice={handleStartPractice}
+            onStartRetest={handleStartRetest}
             onSelectMode={(mode) => {
+              setRetestMode(false);
               setActiveQuestionId(undefined);
               setCurrentMode(mode);
             }}
@@ -298,15 +344,18 @@ export const App: React.FC = () => {
             initialChapter={activeChapter}
             initialSubTopic={activeSubTopic}
             planLabel={planLabel}
+            retestMode={retestMode}
             isDark={isDark}
             onToggleTheme={() => setIsDark(d => !d)}
             onSelectMode={(mode) => {
+              setRetestMode(false);
               setActiveQuestionId(undefined);
               setPlanQuestionIds(undefined);
               setPlanLabel(undefined);
               setCurrentMode(mode);
             }}
             onBackToHome={() => {
+              setRetestMode(false);
               setPlanQuestionIds(undefined);
               setPlanLabel(undefined);
               setCurrentMode('home');
@@ -349,6 +398,7 @@ export const App: React.FC = () => {
             progress={progress}
             onToggleMastered={handleToggleMastered}
             onJumpToPractice={handleJumpToPractice}
+            onStartRetest={handleStartRetest}
             onClearWrongStatus={handleClearWrongStatus}
           />
         )}

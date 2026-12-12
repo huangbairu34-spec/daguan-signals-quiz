@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Question, UserQuestionProgress } from '../types';
 import { exportQuestionsToAnkiTsv } from '../utils/storage';
 import { getQuestionSourceCategory, STANDARD_SOURCES } from '../utils/sourceHelper';
+import { getReviewPriority } from '../utils/reviewPriority';
 import { MathRenderer } from './MathRenderer';
 import { 
   AlertCircle, 
@@ -10,7 +11,9 @@ import {
   RotateCcw, 
   Check, 
   Trash2,
-  FileSpreadsheet
+  FileSpreadsheet,
+  CalendarClock,
+  Play
 } from 'lucide-react';
 
 interface WrongBookViewProps {
@@ -18,6 +21,7 @@ interface WrongBookViewProps {
   progress: Record<string, UserQuestionProgress>;
   onToggleMastered: (questionId: string) => void;
   onJumpToPractice: (questionId: string) => void;
+  onStartRetest: (questionIds: string[], startQuestionId?: string, label?: string) => void;
   onClearWrongStatus: (questionId: string) => void;
 }
 
@@ -25,15 +29,18 @@ export const WrongBookView: React.FC<WrongBookViewProps> = ({
   questions,
   progress,
   onToggleMastered,
-  onJumpToPractice,
+  onStartRetest,
   onClearWrongStatus
 }) => {
   const [selectedSource, setSelectedSource] = useState<string>('ALL');
   const [onlyUnmastered, setOnlyUnmastered] = useState<boolean>(true);
+  const [scheduleTab, setScheduleTab] = useState<'due' | 'tomorrow' | 'all'>('due');
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
-  // All wrong questions
-  const wrongQuestions = useMemo(() => {
+  const nowTs = Date.now();
+
+  // Base filtered wrong questions (before schedule tab)
+  const baseWrongQuestions = useMemo(() => {
     return questions.filter(q => {
       const p = progress[q.id];
       if (!p || p.isCorrect !== false) return false;
@@ -42,6 +49,34 @@ export const WrongBookView: React.FC<WrongBookViewProps> = ({
       return true;
     });
   }, [questions, progress, selectedSource, onlyUnmastered]);
+
+  // Split into Due Today (including overdue pushes from yesterday) vs Scheduled for Tomorrow
+  const dueTodayQuestions = useMemo(() => {
+    return baseWrongQuestions.filter(q => {
+      const nextDate = progress[q.id]?.nextReviewDate;
+      return !nextDate || nowTs >= nextDate;
+    });
+  }, [baseWrongQuestions, progress, nowTs]);
+
+  const tomorrowQuestions = useMemo(() => {
+    return baseWrongQuestions.filter(q => {
+      const nextDate = progress[q.id]?.nextReviewDate;
+      return Boolean(nextDate && nowTs < nextDate);
+    });
+  }, [baseWrongQuestions, progress, nowTs]);
+
+  const wrongQuestions = useMemo(() => {
+    const list =
+      scheduleTab === 'due'
+        ? dueTodayQuestions
+        : scheduleTab === 'tomorrow'
+        ? tomorrowQuestions
+        : baseWrongQuestions;
+    // Always sort by review priority descending (most missed / urgent first)
+    return [...list].sort(
+      (a, b) => getReviewPriority(progress[b.id]).score - getReviewPriority(progress[a.id]).score
+    );
+  }, [scheduleTab, dueTodayQuestions, tomorrowQuestions, baseWrongQuestions, progress]);
 
   const masteredCount = useMemo(() => {
     return questions.filter(q => {
@@ -73,29 +108,41 @@ export const WrongBookView: React.FC<WrongBookViewProps> = ({
               </h1>
             </div>
             <p className="text-slate-400 text-sm max-w-2xl leading-relaxed">
-              集中攻克做题薄弱盲区。系统根据您的做题历史自动汇聚错题，支持标记“已彻底掌握”归档，并可一键导出为 Anki 记忆闪卡，随时随地利用碎片时间复习背诵。
+              集中攻克做题薄弱盲区。<strong>重测模式自动以「未做空白状态」呈现</strong>，避免剧透答案；若重做仍做错，系统会自动排入<strong>明日（次日 00:00）继续推送</strong>，直到彻底消灭！
             </p>
           </div>
 
-          {/* Quick Anki Export Button */}
+          {/* Primary Blank Retest CTA + Quick Anki Export */}
           <div className="flex flex-wrap items-center gap-3">
             <button
-              onClick={() => exportQuestionsToAnkiTsv(wrongQuestions)}
-              disabled={wrongQuestions.length === 0}
+              onClick={() => onStartRetest(dueTodayQuestions.map(q => q.id), dueTodayQuestions[0]?.id, '今日错题空白重测')}
+              disabled={dueTodayQuestions.length === 0}
+              className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition-all shadow-md shadow-rose-600/25 active:translate-y-0.5 disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <Play className="w-4 h-4 fill-current" />
+              <span>开始今日空白重测 ({dueTodayQuestions.length} 题)</span>
+            </button>
+            <button
+              onClick={() => exportQuestionsToAnkiTsv(baseWrongQuestions)}
+              disabled={baseWrongQuestions.length === 0}
               className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700/80 font-semibold text-xs flex items-center gap-2 transition-all shadow-sm active:translate-y-0.5 disabled:opacity-40 disabled:cursor-not-allowed"
               title="导出当前筛选出的错题为 Anki 格式"
             >
               <FileSpreadsheet className="w-4 h-4 text-rose-400" />
-              <span>导出为 Anki 闪卡卡片</span>
+              <span>导出 Anki 闪卡</span>
             </button>
           </div>
         </div>
 
         {/* Mini Stats Bar */}
-        <div className="pt-5 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-xl">
+        <div className="pt-5 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl">
           <div className="p-3.5 rounded-2xl bg-slate-850/70 border border-slate-800/80">
-            <div className="text-[11px] text-slate-400 font-medium">当前待攻克</div>
-            <div className="text-2xl font-black text-rose-400 font-mono mt-0.5">{wrongQuestions.length}</div>
+            <div className="text-[11px] text-slate-400 font-medium">今日待重测</div>
+            <div className="text-2xl font-black text-rose-400 font-mono mt-0.5">{dueTodayQuestions.length}</div>
+          </div>
+          <div className="p-3.5 rounded-2xl bg-slate-850/70 border border-slate-800/80">
+            <div className="text-[11px] text-slate-400 font-medium">明日继续推送</div>
+            <div className="text-2xl font-black text-amber-400 font-mono mt-0.5">{tomorrowQuestions.length}</div>
           </div>
           <div className="p-3.5 rounded-2xl bg-slate-850/70 border border-slate-800/80">
             <div className="text-[11px] text-slate-400 font-medium">已攻破掌握</div>
@@ -108,10 +155,45 @@ export const WrongBookView: React.FC<WrongBookViewProps> = ({
         </div>
       </div>
 
-      {/* Filter Bar */}
+      {/* Filter Bar + Schedule Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-sm">
-        <div className="flex items-center gap-3">
-          <Filter className="w-4 h-4 text-rose-400" />
+        <div className="flex flex-wrap items-center gap-3">
+          {/* Schedule Tabs */}
+          <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-950/80 border border-slate-800">
+            <button
+              onClick={() => setScheduleTab('due')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                scheduleTab === 'due'
+                  ? 'bg-rose-600 text-white'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              今日待重测 ({dueTodayQuestions.length})
+            </button>
+            <button
+              onClick={() => setScheduleTab('tomorrow')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1 ${
+                scheduleTab === 'tomorrow'
+                  ? 'bg-amber-600 text-white'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <CalendarClock className="w-3.5 h-3.5" />
+              明日推送 ({tomorrowQuestions.length})
+            </button>
+            <button
+              onClick={() => setScheduleTab('all')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                scheduleTab === 'all'
+                  ? 'bg-blue-600 text-white'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              全部 ({baseWrongQuestions.length})
+            </button>
+          </div>
+
+          <Filter className="w-4 h-4 text-rose-400 ml-1" />
           <select
             value={selectedSource}
             onChange={(e) => setSelectedSource(e.target.value)}
@@ -123,19 +205,19 @@ export const WrongBookView: React.FC<WrongBookViewProps> = ({
             ))}
           </select>
 
-          <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer ml-2">
+          <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer ml-1">
             <input
               type="checkbox"
               checked={onlyUnmastered}
               onChange={(e) => setOnlyUnmastered(e.target.checked)}
               className="rounded bg-slate-800 border-slate-700 text-rose-500 focus:ring-0"
             />
-            <span>仅显示未掌握题目</span>
+            <span>仅显示未掌握</span>
           </label>
         </div>
 
         <div className="text-xs text-slate-400 font-mono">
-          共收录 <strong className="text-rose-400 font-bold">{wrongQuestions.length}</strong> 道错题
+          当前列表 <strong className="text-rose-400 font-bold">{wrongQuestions.length}</strong> 道
         </div>
       </div>
 
@@ -143,6 +225,7 @@ export const WrongBookView: React.FC<WrongBookViewProps> = ({
       <div className="space-y-4">
         {wrongQuestions.map((q, idx) => {
           const p = progress[q.id];
+          const priority = getReviewPriority(p);
           const isExpanded = expandedId === q.id;
 
           return (
@@ -158,9 +241,34 @@ export const WrongBookView: React.FC<WrongBookViewProps> = ({
                     {getQuestionSourceCategory(q.source)}
                   </span>
                   <span className="text-xs text-slate-400">{q.chapter}</span>
-                  {p?.wrongCount && p.wrongCount > 1 && (
-                    <span className="px-2 py-0.5 rounded-md bg-rose-950/90 text-rose-300 border border-rose-800/80 text-[11px] font-bold">
-                      曾错 {p.wrongCount} 次
+                  <span className={`px-2 py-0.5 rounded-md text-[11px] font-bold border ${
+                    priority.level === 'P0'
+                      ? 'bg-rose-950/90 text-rose-300 border-rose-800/80'
+                      : 'bg-amber-950/90 text-amber-300 border-amber-800/80'
+                  }`}>
+                    {priority.label} · 错{priority.wrongCount}/总{priority.answerCount}次 ({priority.accuracy}%)
+                  </span>
+                  {priority.recentTrend.length > 0 && (
+                    <span className="inline-flex items-center gap-1 text-[10px] font-mono text-slate-400" title="最近作答轨迹（从左到右）">
+                      近期:
+                      {priority.recentTrend.map((ok, i) => (
+                        <span
+                          key={i}
+                          className={`w-2 h-2 rounded-full ${ok ? 'bg-emerald-500' : 'bg-rose-500'}`}
+                        />
+                      ))}
+                    </span>
+                  )}
+                  {p?.nextReviewDate && nowTs < p.nextReviewDate && (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-950/90 text-amber-300 border border-amber-700/70 text-[11px] font-bold">
+                      <CalendarClock className="w-3 h-3" />
+                      已排入明日推送
+                    </span>
+                  )}
+                  {p?.nextReviewDate && nowTs >= p.nextReviewDate && (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-600/20 text-rose-300 border border-rose-500/40 text-[11px] font-bold">
+                      <CalendarClock className="w-3 h-3" />
+                      今日到期推送
                     </span>
                   )}
                 </div>
@@ -179,12 +287,12 @@ export const WrongBookView: React.FC<WrongBookViewProps> = ({
                   </button>
 
                   <button
-                    onClick={() => onJumpToPractice(q.id)}
+                    onClick={() => onStartRetest(wrongQuestions.map(item => item.id), q.id, '错题空白重测')}
                     className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition-all shadow-sm active:translate-y-0.5"
-                    title="跳转到做题台进行重做练习"
+                    title="以未做空白状态进入做题台重测"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
-                    <span>进入重测</span>
+                    <span>空白重测</span>
                   </button>
 
                   <button
@@ -214,26 +322,29 @@ export const WrongBookView: React.FC<WrongBookViewProps> = ({
                 </div>
               )}
 
-              {/* Footer info & Toggle Analysis */}
+              {/* Footer info & Toggle Analysis (Answer hidden by default to prevent spoilers before retest!) */}
               <div className="pt-2 flex flex-wrap items-center justify-between gap-3 text-xs border-t border-slate-800/80">
-                <div className="flex items-center gap-4 text-slate-400">
-                  <span>正确答案: <strong className="text-emerald-400 font-mono text-sm tracking-wide">{Array.isArray(q.answer) ? q.answer.join(', ') : q.answer}</strong></span>
-                  {p?.selectedAnswer && (
-                    <span>您的曾选: <strong className="text-rose-400 font-mono">{Array.isArray(p.selectedAnswer) ? p.selectedAnswer.join(', ') : p.selectedAnswer}</strong></span>
-                  )}
+                <div className="text-slate-400">
+                  答案已默认隐藏防剧透 · 点击上方「空白重测」可直接以未做状态重做
                 </div>
 
                 <button
                   onClick={() => setExpandedId(isExpanded ? null : q.id)}
                   className="text-xs text-blue-400 hover:text-blue-300 font-semibold"
                 >
-                  {isExpanded ? '收起解析 ▲' : '查看完整解析 ▼'}
+                  {isExpanded ? '收起答案与解析 ▲' : '查看答案与解析 ▼'}
                 </button>
               </div>
 
               {/* Expanded Analysis */}
               {isExpanded && (
-                <div className="p-4 rounded-xl bg-slate-925 border border-slate-800 text-xs md:text-sm text-slate-200 leading-relaxed animate-fadeIn shadow-inner space-y-2">
+                <div className="p-4 rounded-xl bg-slate-925 border border-slate-800 text-xs md:text-sm text-slate-200 leading-relaxed animate-fadeIn shadow-inner space-y-3">
+                  <div className="flex flex-wrap items-center gap-4 text-xs pb-2 border-b border-slate-800/80 text-slate-400">
+                    <span>正确答案: <strong className="text-emerald-400 font-mono text-sm tracking-wide">{Array.isArray(q.answer) ? q.answer.join(', ') : q.answer}</strong></span>
+                    {p?.selectedAnswer && (
+                      <span>您的曾选: <strong className="text-rose-400 font-mono">{Array.isArray(p.selectedAnswer) ? p.selectedAnswer.join(', ') : p.selectedAnswer}</strong></span>
+                    )}
+                  </div>
                   <div className="font-bold text-slate-100 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-blue-500"></span>
                     <span>大观园权威解题步骤：</span>

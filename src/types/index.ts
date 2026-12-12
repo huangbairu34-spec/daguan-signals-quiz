@@ -20,6 +20,12 @@ export interface Question {
   source?: string;         // 题目出处
 }
 
+export interface AttemptRecord {
+  time: number;
+  isCorrect: boolean;
+  answer: string | string[];
+}
+
 export interface UserQuestionProgress {
   answered: boolean;
   selectedAnswer?: string | string[];
@@ -27,9 +33,13 @@ export interface UserQuestionProgress {
   lastAnsweredTime?: number;
   answerCount: number;
   wrongCount: number;
+  correctCount?: number;          // 累计答对次数
+  attemptHistory?: AttemptRecord[]; // 历史作答轨迹（最近20次）
   isMastered?: boolean;
   isFavorite?: boolean;
   note?: string;
+  nextReviewDate?: number; // 次日 00:00:00 时间戳：重测仍错时自动排入明日推送
+  retestCount?: number;    // 错题重测次数
 }
 
 export interface SubjectStats {
